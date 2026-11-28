@@ -1506,27 +1506,28 @@ function renderManualSectionTasks(isAdmin, allSystems, myApps, userName) {
 function renderManualSectionCalendar(isAdmin, userName) {
   return `
     <div class="manual-view-section">
+      <!-- ENCABEZADO OFICIAL CALENDARIO -->
       <div class="manual-header-banner">
         <div class="mhb-title-row">
           <div class="mhb-icon-badge"><i data-lucide="calendar"></i></div>
           <div>
-            <h2>Cronograma Futurista & Calendario de Entregas (v3.5)</h2>
+            <h2>Cronograma Futurista & Calendario de Entregas · STF GROUP</h2>
             <p class="mhb-subtitle">
-              Sincronizado con la jornada laboral oficial de STF GROUP: Lunes a Sábado de 6:00 a.m. a 1:00 p.m. (7h/día), festivos colombianos y reprogramación interactiva.
+              Supervisión interactiva de fechas límite de entrega, reprogramación por arrastre (drag & drop) y sincronización con la jornada laboral oficial STF (Lunes a Sábado 6:00 a.m. – 1:00 p.m., 7h/día).
             </p>
           </div>
         </div>
       </div>
 
-      <!-- FIGURA 4.1: VISTA MENSUAL PREDETERMINADA -->
+      <!-- FIGURA 4.1: VISTA MENSUAL PREDETERMINADA CON NAVEGACIÓN Y FILTROS -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/calendario_vista_mes.png" alt="Calendario de Entregas STF - Vista Mes" class="msc-img" title="Clic para ampliar en tamaño completo" />
-          <div class="msc-badge-overlay">📸 Figura 4.1 · Vista Mensual (Predeterminada al Ingresar)</div>
+          <img src="assets/manual/calendario_admin_grid.png?v=1" alt="Cronograma Futurista y Calendario de Entregas STF - Vista Mes" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 4.1 · Cronograma Futurista, Filtros por Sistema/Ingeniero y Cuícula Mensual</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
-            <strong>Figura 4.1:</strong> Vista mensual con festivos de ley en Colombia (diagonales rojas: 2 y 16 de noviembre), día actual en vivo (caja amarilla: 27 de nov), domingos de descanso oficial y panel lateral con todo el equipo.
+            <strong>Figura 4.1:</strong> Vista mensual del calendario de entregas: panel lateral de proyectos (7 macro-sistemas) y equipo de ingeniería (5 desarrolladores), botón '+ Nueva Tarea', buscador rápido ⌘K, festivos colombianos (rayado rojo), día actual en vivo (caja amarilla: 28), domingos de descanso oficial y etiquetas interactivas de entregables.
           </div>
           <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
@@ -1534,28 +1535,33 @@ function renderManualSectionCalendar(isAdmin, userName) {
         </div>
       </div>
 
-      <!-- EXPLICACIÓN PASO A PASO: VISTA MES -->
+      <!-- GUÍA PASO A PASO: FIGURA 4.1 -->
       <div class="manual-guide-block">
-        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Convenciones y Navegación del Calendario</h3>
+        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Operatoria del Cronograma y Convenciones STF</h3>
         <div class="manual-steps-grid">
           <div class="manual-step-card">
             <div class="step-number">01</div>
             <div class="step-body">
-              <h4>Carga Automática Predeterminada</h4>
-              <p>Al abrir el calendario, el sistema inicia automáticamente en visual de <strong>MES</strong> y mostrando a <strong>Todo el Equipo</strong>, ofreciendo una panorámica de compromisos sin pasos previos ni filtros obligatorios.</p>
+              <h4>Panel Lateral Izquierdo: Proyectos y Equipo</h4>
+              <p>Permite aislar y enfocar la planificación en segundos:</p>
+              <ul>
+                <li><strong>Proyectos & Sistemas (+):</strong> Filtra las entregas de cualquiera de los 7 macro-sistemas (ej. <code>TORRE DE CONTROL (2)</code>, <code>CALIDAD (3)</code>, <code>TINTORERIA (2)</code> o <code>Todos los Sistemas (7)</code>). El botón <strong>'+'</strong> permite registrar un nuevo proyecto en el cronograma.</li>
+                <li><strong>Equipo de Desarrollo:</strong> Haz clic en <strong>'Todo el Equipo (5)'</strong> para ver el calendario consolidado, o selecciona a un ingeniero individual (<em>Jose Guzman, Juan David, Esteban Escobar, Jhon Eyder, Edwin Diaz</em>) para auditar su carga exclusiva.</li>
+                <li><strong>Insignia de Turno Oficial:</strong> Recuerda permanentemente la jornada reglamentaria: <code>Lunes a Sábado: 6:00am - 1:00pm (7h/día · Sin festivos)</code>.</li>
+              </ul>
             </div>
           </div>
 
           <div class="manual-step-card">
             <div class="step-number">02</div>
             <div class="step-body">
-              <h4>Convenciones de Color Oficiales STF</h4>
-              <p>Los días se identifican con un estricto código cromático:</p>
+              <h4>Barra Superior de Comando y Creación de Tareas</h4>
+              <p>Controles de búsqueda y acción rápida:</p>
               <ul>
-                <li><strong>Diagonales Rojas (Festivos):</strong> Días festivos de ley en Colombia (ej. <em>2 y 16 de Noviembre</em>). El sistema no computa horas laborales en estos días.</li>
-                <li><strong>Caja Amarilla:</strong> Indicador visual del <strong>Día Actual en Vivo (Hoy)</strong>.</li>
-                <li><strong>Gris Claro (Descanso):</strong> Domingos de descanso obligatorio.</li>
-                <li><strong>Verde / Etiquetas de Color:</strong> Entregables de software con hora límite y porcentaje.</li>
+                <li><strong>Botón '+ Nueva Tarea' (Azul Primario):</strong> Despliega el formulario para agendar una nueva entrega directamente en la fecha deseada.</li>
+                <li><strong>Buscador Predictivo (Buscar tarea... ⌘K):</strong> Permite localizar entregas al instante tecleando palabras clave o presionando el atajo de teclado <code>Ctrl+K</code> / <code>Cmd+K</code>.</li>
+                <li><strong>Selector de Pestañas:</strong> Alterna entre la visual en <code>Calendario de Entregas</code> y el formato tabular en <code>Lista de Tareas</code>.</li>
+                <li><strong>Navegador Temporal:</strong> Botones <code>< ></code> para avanzar o retroceder de mes, botón <code>Hoy</code> para centrar en la fecha actual y selector directo de vistas (<code>Día</code>, <code>Semana</code>, <code>Mes</code>).</li>
               </ul>
             </div>
           </div>
@@ -1563,8 +1569,41 @@ function renderManualSectionCalendar(isAdmin, userName) {
           <div class="manual-step-card">
             <div class="step-number">03</div>
             <div class="step-body">
-              <h4>Filtrar por Sistema o por Desarrollador</h4>
-              <p>En el panel izquierdo puedes hacer clic sobre cualquier proyecto (<em>Torre de Control, Laboratorio, Calidad...</em>) o sobre tu nombre (<em>${userName}</em>) para aislar únicamente tus entregas pactadas.</p>
+              <h4>Convención Visual Oficial STF GROUP</h4>
+              <p>El calendario aplica un código cromático estricto para facilitar el control visual:</p>
+              <ul>
+                <li><strong>Rojo Rayado (Festivos):</strong> Días festivos oficiales en Colombia (ej. <em>2 y 16 de Noviembre</em>). El motor descuenta automáticamente estos días del cómputo de horas hábiles.</li>
+                <li><strong>Amarillo Resaltado (Día Actual en Vivo):</strong> Recuadro con borde y fondo ámbar que indica la fecha de hoy (ej. <code>28 de Noviembre</code>).</li>
+                <li><strong>Verde / Etiquetas Activas:</strong> Días con tareas y compromisos de entrega programados (ej. día <code>27 de Noviembre</code>). Detalla la hora oficial (<code>01:00 PM</code>), el rango de fechas y la ponderación (<code>15%</code>).</li>
+                <li><strong>Gris con Rayado Diagonal (Domingos):</strong> Días no laborales de descanso reglamentario para el equipo.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">04</div>
+            <div class="step-body">
+              <h4>Reprogramación Interactiva por Arrastre (Drag & Drop)</h4>
+              <p>Facilidad de gestión exclusiva para la Dirección de Aplicativos:</p>
+              <ul>
+                <li><strong>Arrastrar y Soltar:</strong> Puedes hacer clic sobre cualquier etiqueta de entrega y arrastrarla a otro casillero del mes para cambiar la fecha límite oficial.</li>
+                <li><strong>Cálculo Automático de Plazos:</strong> Al soltar la etiqueta, el sistema recalcula en el acto los días hábiles restantes según la jornada STF (6:00 AM – 1:00 PM) y actualiza el semáforo de riesgo.</li>
+                <li><strong>Sincronización en la Nube:</strong> El nuevo vencimiento se persiste de inmediato en la hoja <code>CONTROL_TAREAS</code> de Google Sheets.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">05</div>
+            <div class="step-body">
+              <h4>Barra Inferior de Telemetría de Entregas</h4>
+              <p>En el pie del calendario se consolida el balance de compromisos del periodo visible:</p>
+              <ul>
+                <li><code>7 Entregas</code>: Volumen total de entregables programados en el mes.</li>
+                <li><code>0 Auditadas</code>: Entregas que ya cuentan con dictamen formal QA.</li>
+                <li><code>7 En Riesgo</code>: Tareas con desfase temporal que requieren seguimiento prioritario.</li>
+                <li><code>7 En Proceso</code>: Entregables en desarrollo activo dentro de la jornada fabril.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1574,7 +1613,7 @@ function renderManualSectionCalendar(isAdmin, userName) {
       <div class="manual-screenshot-card">
         <div class="msc-frame">
           <img src="assets/manual/calendario_vista_semana.jpg" alt="Calendario STF - Vista Semana" class="msc-img" title="Clic para ampliar en tamaño completo" />
-          <div class="msc-badge-overlay">📸 Figura 4.2 · Vista Semanal y Jornada STF (6am - 1pm)</div>
+          <div class="msc-badge-overlay">📸 Figura 4.2 · Vista Semanal y Jornada STF (6:00 AM - 1:00 PM)</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
@@ -1586,55 +1625,40 @@ function renderManualSectionCalendar(isAdmin, userName) {
         </div>
       </div>
 
-      <!-- EXPLICACIÓN PASO A PASO: VISTA SEMANA Y DÍA -->
+      <!-- EXPLICACIÓN VISTA SEMANA Y DÍA -->
       <div class="manual-guide-block">
-        <h3 class="manual-block-title"><i data-lucide="clock"></i> Horario Laboral STF y Reprogramación</h3>
+        <h3 class="manual-block-title"><i data-lucide="clock"></i> Horario Fabril STF y Vista Detallada</h3>
         <div class="manual-steps-grid">
           <div class="manual-step-card">
-            <div class="step-number">04</div>
+            <div class="step-number">06</div>
             <div class="step-body">
-              <h4>Jornada Laboral STF Oficial</h4>
+              <h4>Jornada Laboral STF Oficial (7h/día)</h4>
               <p>El calendario no utiliza horarios genéricos de oficina (8am-5pm), sino el turno industrial oficial de STF GROUP:</p>
               <ul>
-                <li><strong>Lunes a Sábado:</strong> 6:00 a.m. a 1:00 p.m. (7 horas hábiles por día).</li>
-                <li><strong>Límite Diario:</strong> Marca amarilla a la <code>01:00 PM (Fin STF)</code>.</li>
+                <li><strong>Lunes a Sábado:</strong> 6:00 a.m. a 1:00 p.m. (7 horas hábiles efectivas por día).</li>
+                <li><strong>Límite Diario:</strong> Marca amarilla a la <code>01:00 PM (Fin STF)</code>. Las horas posteriores no se computan como hábiles para entrega.</li>
               </ul>
             </div>
           </div>
 
           <div class="manual-step-card">
-            <div class="step-number">05</div>
+            <div class="step-number">07</div>
             <div class="step-body">
-              <h4>${isAdmin ? 'Reprogramación por Arrastre (Drag & Drop)' : 'Consultar Vista Diaria'}</h4>
-              <p>${isAdmin ? 'Como Super Administrador, puedes arrastrar cualquier tarjeta de entrega a otro día. La nueva fecha límite se sincroniza de inmediato en Google Sheets.' : 'Los desarrolladores pueden usar el botón <code>Día</code> para revisar en detalle la agenda horaria del día presente sin alterar las fechas maestras fijadas por la jefatura.'}</p>
+              <h4>${isAdmin ? 'Control de Fechas para el Administrador' : 'Consultar Vista Diaria y Semanal'}</h4>
+              <p>${isAdmin ? 'Como Super Administrador, cualquier ajuste en las fechas del calendario se refleja automáticamente en la bandeja de Tareas, el semáforo del Dashboard y los reportes ejecutivos.' : 'Los desarrolladores pueden usar el botón <code>Semana</code> o <code>Día</code> para revisar en detalle la agenda horaria de sus compromisos sin alterar las fechas maestras fijadas por la Dirección de Aplicativos.'}</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- FIGURA 4.3: VISTA DIARIA -->
-      <div class="manual-screenshot-card">
-        <div class="msc-frame">
-          <img src="assets/manual/calendario_vista_dia.jpg" alt="Calendario STF - Vista Día" class="msc-img" title="Clic para ampliar en tamaño completo" />
-          <div class="msc-badge-overlay">📸 Figura 4.3 · Vista Diaria con Detalle de Jornada</div>
-        </div>
-        <div class="msc-footer">
-          <div class="msc-caption">
-            <strong>Figura 4.3:</strong> Inspección puntual de la jornada diaria (6:00 AM - 1:00 PM) para consultar entregas específicas de la fecha seleccionada.
-          </div>
-          <button type="button" class="btn-zoom-img">
-            <i data-lucide="maximize-2"></i> Ver Imagen Completa
-          </button>
-        </div>
-      </div>
-
+      <!-- CALLOUT FINAL -->
       <div class="manual-callout ${isAdmin ? 'callout-admin' : 'callout-dev'}">
-        <div class="callout-icon"><i data-lucide="${isAdmin ? 'crown' : 'info'}"></i></div>
+        <div class="callout-icon"><i data-lucide="${isAdmin ? 'shield-check' : 'info'}"></i></div>
         <div class="callout-content">
-          <h4>${isAdmin ? 'Control de Fechas para el Administrador' : 'Compromisos de Entrega para el Desarrollador'}</h4>
+          <h4>${isAdmin ? 'Sincronización Total con la Dirección de Aplicativos' : 'Compromisos de Entrega del Desarrollador'}</h4>
           <p>
             ${isAdmin 
-              ? 'Todas las modificaciones que realices en el calendario recalculan automáticamente los días restantes en la vista de Tareas y el estado de riesgo en el Dashboard.' 
+              ? 'Todas las modificaciones realizadas en el cronograma recalculan automáticamente los días restantes en la vista de Tareas y el estado de riesgo en el Dashboard, garantizando que el equipo opere siempre sobre un calendario sincronizado.' 
               : 'Las fechas fijadas en tu calendario representan los compromisos oficiales de entrega ante la Dirección de Aplicativos. El sistema te alertará automáticamente cuando falten 4 días para el vencimiento.'}
           </p>
         </div>
@@ -1643,8 +1667,7 @@ function renderManualSectionCalendar(isAdmin, userName) {
   `;
 }
 
-// ============================================================================
-// APARTADO 7: MESA DE AYUDA Y SOPORTE TÉCNICO DE PLANTA
+
 // ============================================================================
 function renderManualSectionSupport(isAdmin, userName, myApps) {
   return `
