@@ -597,7 +597,7 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
       <!-- CAPTURA 1.3: MODAL DE MEDICIÓN DE VELOCIDAD POR CALENDARIO -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/dashboard_admin_modal_velocidad.png?v=3" alt="Modal de Auditoría Ágil y Calendario de Medición de Velocidad" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <img src="assets/manual/dashboard_admin_modal_velocidad.png?v=4" alt="Modal de Auditoría Ágil y Calendario de Medición de Velocidad" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
           <div class="msc-badge-overlay">📸 Figura 1.3 · Modal de Auditoría Ágil: Calendario de Medición de Velocidad</div>
         </div>
         <div class="msc-footer">
