@@ -1523,7 +1523,7 @@ function renderManualSectionCalendar(isAdmin, userName) {
       <!-- FIGURA 4.1: VISTA MES DEV -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/calendario_admin_mes.png?v=1" alt="Calendario de Entregas STF - Vista Mes" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <img src="assets/manual/calendario_admin_mes.png?v=2" alt="Calendario de Entregas STF - Vista Mes" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
           <div class="msc-badge-overlay">📸 Figura 4.1 · Vista Mensual de Entregas y Festivos STF</div>
         </div>
         <div class="msc-footer">
@@ -1606,7 +1606,7 @@ function renderManualSectionCalendar(isAdmin, userName) {
       <!-- FIGURA 4.1: VISTA MENSUAL PREDETERMINADA -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/calendario_admin_mes.png?v=1" alt="Cronograma Futurista y Calendario de Entregas STF - Vista Mes" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <img src="assets/manual/calendario_admin_mes.png?v=2" alt="Cronograma Futurista y Calendario de Entregas STF - Vista Mes" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
           <div class="msc-badge-overlay">📸 Figura 4.1 · Cronograma Futurista, Filtros por Sistema/Ingeniero y Cuadrícula Mensual</div>
         </div>
         <div class="msc-footer">
@@ -1696,7 +1696,7 @@ function renderManualSectionCalendar(isAdmin, userName) {
       <!-- FIGURA 4.2: VISTA SEMANAL CON TURNO INDUSTRIAL -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/calendario_admin_semana.png?v=1" alt="Calendario STF - Vista Semana" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <img src="assets/manual/calendario_admin_semana.png?v=2" alt="Calendario STF - Vista Semana" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
           <div class="msc-badge-overlay">📸 Figura 4.2 · Vista Semanal, Jornada STF (6:00 AM – 1:00 PM) y Retrasos Críticos</div>
         </div>
         <div class="msc-footer">
@@ -1751,7 +1751,7 @@ function renderManualSectionCalendar(isAdmin, userName) {
       <!-- FIGURA 4.3: VISTA DIARIA -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/calendario_admin_dia.png?v=1" alt="Calendario STF - Vista Día" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <img src="assets/manual/calendario_admin_dia.png?v=2" alt="Calendario STF - Vista Día" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
           <div class="msc-badge-overlay">📸 Figura 4.3 · Vista Diaria de Operación y Agenda Puntual de Entregas</div>
         </div>
         <div class="msc-footer">
@@ -1789,7 +1789,7 @@ function renderManualSectionCalendar(isAdmin, userName) {
       <!-- FIGURA 4.4: MODAL DE BITÁCORA Y NOVEDADES DE TAREA -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/calendario_admin_modal_tarea.png?v=1" alt="Modal de Bitácora y Novedades de Tarea" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <img src="assets/manual/calendario_admin_modal_tarea.png?v=2" alt="Modal de Bitácora y Novedades de Tarea" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
           <div class="msc-badge-overlay">📸 Figura 4.4 · Modal de Bitácora, Cita de Entrega y Novedades de Tarea (Super Administrador)</div>
         </div>
         <div class="msc-footer">

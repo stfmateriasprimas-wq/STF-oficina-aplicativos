@@ -19732,8 +19732,8 @@ body.dark-mode .msc-frame {
   object-fit: contain;
   border-radius: 0;
   cursor: zoom-in;
+  image-rendering: high-quality;
   image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
   transition: opacity 0.2s ease;
 }
 .msc-img:hover {
