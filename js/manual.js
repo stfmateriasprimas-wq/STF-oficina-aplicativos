@@ -1301,69 +1301,204 @@ function renderManualSectionTasks(isAdmin, allSystems, myApps, userName) {
     `;
   }
 
-  // VISTA DEL SUPER ADMINISTRADOR
+    // ==========================================================================
+  // VISTA DEL SUPER ADMINISTRADOR (OFICINA DE APLICATIVOS)
+  // ==========================================================================
   return `
     <div class="manual-view-section">
+      <!-- ENCABEZADO OFICIAL ADMINISTRADOR -->
       <div class="manual-header-banner">
         <div class="mhb-title-row">
           <div class="mhb-icon-badge"><i data-lucide="check-square"></i></div>
           <div>
             <h2>Integraciones Operativas, Control de Tareas & Dictamen QA · Administrador</h2>
             <p class="mhb-subtitle">
-              Supervisión de entregables, asignación con ponderación porcentual, cálculo de días transcurridos vs deadline y dictámenes formales de calidad.
+              Supervisión de entregables, asignación de tareas con ponderación porcentual, cálculo automático de días transcurridos vs deadline y auditoría técnica de efectividad por desarrollador.
             </p>
           </div>
         </div>
       </div>
 
+      <!-- FIGURA 3.1: BANDEJA GLOBAL DE SUPERVISIÓN Y CARPETAS DE DESARROLLADORES -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/tareas_dev.jpg" alt="Bandeja de Tareas y Auditoría QA" class="msc-img" title="Clic para ampliar" />
-          <div class="msc-badge-overlay">📸 Figura 3.1 · Bandeja de Tareas y Auditoría QA</div>
+          <img src="assets/manual/tareas_admin_carpetas.png?v=1" alt="Bandeja de Tareas del Administrador - Carpetas Plegadas" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 3.1 · Bandeja de Supervisión, Botón de Integración y 5 Carpetas de Desarrolladores</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
-            <strong>Figura 3.1:</strong> Bandeja de Tareas del Desarrollador con filtros de estado (*Todas, En Desarrollo, En Riesgo, Auditadas*) y convenciones del semáforo.
+            <strong>Figura 3.1:</strong> Vista general del centro de comando de tareas: botón '+ Asignar Integración', pestañas de estado (Todas, En Desarrollo, En Riesgo/Vencidas, Auditadas), convenciones del semáforo y las 5 carpetas de desarrolladores con indicadores de carga y vencimientos.
           </div>
-          <button type="button" class="btn-zoom-img" onclick="openManualImageViewer('assets/manual/tareas_dev.jpg', 'Figura 3.1 · Bandeja de Tareas del Desarrollador')">
+          <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
           </button>
         </div>
       </div>
 
+      <!-- GUÍA PASO A PASO: FIGURA 3.1 -->
       <div class="manual-guide-block">
-        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Guía Paso a Paso para el Administrador</h3>
+        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Comando de Supervisión y Carpetas de Desarrolladores</h3>
         <div class="manual-steps-grid">
           <div class="manual-step-card">
             <div class="step-number">01</div>
             <div class="step-body">
-              <h4>Cómo Asignar una Nueva Tarea</h4>
-              <p>Haz clic en el botón <code>+ Asignar Tarea</code> en el encabezado superior. Selecciona el aplicativo, el desarrollador responsable, el peso porcentual (%) y la fecha límite oficial.</p>
+              <h4>Botón '+ Asignar Integración' y Creación Rápida</h4>
+              <p>En el extremo superior derecho, el Administrador cuenta con el botón azul <strong>'+ Asignar Integración'</strong>. Permite desplegar el modal de delegación técnica para asignar una tarea a cualquier programador, vinculándola a un aplicativo, asignando un peso ponderado (ej. 15%) y definiendo la fecha límite formal.</p>
             </div>
           </div>
 
           <div class="manual-step-card">
             <div class="step-number">02</div>
             <div class="step-body">
-              <h4>Emitir Dictamen de Calidad QA</h4>
-              <p>Cuando un programador pasa una tarea a <em>Pruebas QA</em>, audita el módulo en planta y selecciona la calificación formal (<em>Sobresaliente 100, Aprobado 85, Con Observaciones 70 o No Conforme</em>). El resultado se sincroniza en vivo con la hoja <code>CONTROL_TAREAS</code> de Google Sheets.</p>
+              <h4>Filtros de Estado de Tareas</h4>
+              <p>Segmenta los requerimientos operativos de la planta:</p>
+              <ul>
+                <li><strong>Todas las Tareas (7):</strong> Inventario global de entregables activos y cerrados.</li>
+                <li><strong>En Desarrollo (7):</strong> Tareas que se encuentran en programación activa.</li>
+                <li><strong>En Riesgo / Vencidas (7):</strong> Entregables cuya fecha límite ha expirado y requieren priorización inmediata.</li>
+                <li><strong>Auditadas & Calificadas (0):</strong> Tareas que ya recibieron dictamen QA formal por la Dirección de Aplicativos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">03</div>
+            <div class="step-body">
+              <h4>Convenciones del Semáforo STF</h4>
+              <p>Código visual intuitivo para rápida toma de decisiones:</p>
+              <ul>
+                <li><strong>● Amarillo (Asignada / En Proceso):</strong> Tarea en ejecución normal dentro del plazo pactado.</li>
+                <li><strong>● Verde (Auditada / Cumplida):</strong> Tarea validada con dictamen técnico formal.</li>
+                <li><strong>● Rojo (En Riesgo / Vencida):</strong> Alerta de desfase temporal que requiere intervención o reprogramación.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">04</div>
+            <div class="step-body">
+              <h4>Estructura de las 5 Carpetas de Desarrolladores</h4>
+              <p>Cada miembro del equipo de ingeniería dispone de una carpeta independiente que consolida su carga de trabajo:</p>
+              <ul>
+                <li><strong>Jose Guzman:</strong> 0 tareas asignadas · 0/0 Cumplidas (0%) · Badge: <em>Sin tareas</em>.</li>
+                <li><strong>Juan David:</strong> 3 tareas asignadas · 0/3 Cumplidas (0%) · Badge rojo: <em>3 Vencidas</em>.</li>
+                <li><strong>Esteban Escobar:</strong> 2 tareas asignadas · 0/2 Cumplidas (0%) · Badge rojo: <em>2 Vencidas</em>.</li>
+                <li><strong>Jhon Eyder (Mocho):</strong> 2 tareas asignadas · 0/2 Cumplidas (0%) · Badge rojo: <em>2 Vencidas</em>.</li>
+                <li><strong>Edwin Diaz:</strong> 0 tareas asignadas · 0/0 Cumplidas (0%) · Badge: <em>Sin tareas</em>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">05</div>
+            <div class="step-body">
+              <h4>Controles 'Expandir Todo' y 'Colapsar Todo'</h4>
+              <p>En el encabezado de carpetas se ubican los botones de acción masiva: <strong>'Expandir Todo'</strong> para abrir simultáneamente todas las carpetas y auditar la totalidad de tareas de la planta, y <strong>'Colapsar Todo'</strong> para regresar a la vista panorámica ejecutiva sin scroll innecesario.</p>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- FIGURA 3.2: CARPETA DESPLEGADA Y GESTIÓN DE TAREAS INDIVIDUALES -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/tareas_admin_desplegada.png?v=1" alt="Carpeta Desplegada de Tareas del Administrador" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 3.2 · Despliegue de Carpeta, Alertas de Desfase y Calificación de Efectividad</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 3.2:</strong> Carpeta de Jhon Eyder (Mocho) desplegada: tarjetas de tareas asignadas para TINTORERIA con badges de desfase (+1d háb.), pesos ponderados (15%), barras de avance temporal, botones de observaciones y botón primario 'Calificar Efectividad'.
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- GUÍA PASO A PASO: FIGURA 3.2 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="sliders"></i> Paso a Paso: Anatomía de Tarea, Observaciones y Calificación QA</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">06</div>
+            <div class="step-body">
+              <h4>Anatomía de la Tarjeta de Tarea</h4>
+              <p>Al hacer clic en <strong>'Ver Tareas ▾'</strong> en cualquier carpeta, se listan los entregables correspondientes. Cada tarjeta detalla:</p>
+              <ul>
+                <li><strong>Insignia de Aplicativo:</strong> Código del sistema (ej. <code>• TINTORERIA</code>).</li>
+                <li><strong>Número de Identificador:</strong> Número correlativo (ej. <code>#1</code> o <code>#2</code>).</li>
+                <li><strong>Título y Estado:</strong> Nombre de la tarea (ej. <em>'validacion de modulo de inventario'</em> o <em>'implementacion de dasboart de control de piso'</em>) con la leyenda <em>En desarrollo activo en planta</em>.</li>
+                <li><strong>Desarrollador y Peso:</strong> Responsable asignado junto con su peso porcentual (<code>Peso 15%</code>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">07</div>
+            <div class="step-body">
+              <h4>Motor de Cálculo Dinámico de Fechas y Desfase</h4>
+              <p>El sistema audita automáticamente el tiempo de vida de la tarea:</p>
+              <ul>
+                <li><strong>Rango Fechas:</strong> Fechas asignada vs entrega (ej. <code>28 de nov → 27 de nov</code>).</li>
+                <li><strong>Alerta de Vencimiento:</strong> Badge rojo <code>Vencida hace 1 d</code> y pill superior <code>Desfase (+1d háb.)</code> para rápida detección de cuellos de botella.</li>
+                <li><strong>Barra de Progreso Temporal:</strong> Indica el tiempo consumido (<code>Día 1 de 1 (100%)</code>) y el <code>Avance esperado: 100%</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">08</div>
+            <div class="step-body">
+              <h4>Acciones Rápidas: Eliminar y Anular/Rechazar</h4>
+              <p>En la esquina superior derecha de cada tarjeta, el Administrador dispone de dos iconos de gestión directa:</p>
+              <ul>
+                <li><strong>Icono Papelera:</strong> Elimina la tarea si fue asignada por error o duplicada.</li>
+                <li><strong>Icono X Roja:</strong> Anula o rechaza el requerimiento técnico, notificando al programador.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">09</div>
+            <div class="step-body">
+              <h4>Botón 'Ver Observaciones' (Bitácora Técnica)</h4>
+              <p>Al pulsar <strong>'Ver Observaciones'</strong> (con contador de notas, ej. <code>Ver Observaciones (2)</code>):</p>
+              <ul>
+                <li>Abre la bitácora técnica de comentarios e intercambios entre el Administrador y el programador.</li>
+                <li>Permite registrar instrucciones técnicas adicionales, aclaraciones sobre la fórmula o ajustes de UI/UX sin perder el historial.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">10</div>
+            <div class="step-body">
+              <h4>Botón 'Calificar Efectividad' y Dictamen Formal QA</h4>
+              <p>Al pulsar el botón azul <strong>'Calificar Efectividad'</strong>, el Administrador abre el modal formal de dictamen:</p>
+              <ul>
+                <li>Permite seleccionar la nota técnica de auditoría: <strong>Sobresaliente (100)</strong>, <strong>Aprobado (85)</strong>, <strong>Con Observaciones (70)</strong> o <strong>No Conforme</strong>.</li>
+                <li>Esta calificación se sincroniza inmediatamente con la hoja <code>CONTROL_TAREAS</code> de Google Sheets.</li>
+                <li>Impacta de forma directa y automática en el <strong>40% de efectividad</strong> de la ficha del desarrollador en el módulo de Equipo.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CALLOUT FINAL ADMINISTRADOR -->
       <div class="manual-callout callout-admin">
-        <div class="callout-icon"><i data-lucide="eye"></i></div>
+        <div class="callout-icon"><i data-lucide="shield-check"></i></div>
         <div class="callout-content">
-          <h4>Inspeccionar la Bandeja del Desarrollador</h4>
+          <h4>Auditoría Continua y Sincronización en la Nube</h4>
           <p>
-            Usa el botón <strong>"👁️ Ver como Desarrollador"</strong> para verificar cómo ve Jose Guzman su bandeja cuando no tiene tareas pendientes o cuando tiene tareas activas asignadas.
+            Cualquier cambio de estado, observación registrada o dictamen de efectividad emitido en esta sección se respalda al instante en Google Sheets. Esta trazabilidad garantiza que la Dirección de Aplicativos disponga de métricas auditables y transparentes para el balanceo de carga y los comités de entrega.
           </p>
         </div>
       </div>
     </div>
   `;
 }
+
 
 // ============================================================================
 // APARTADO 4: CRONOGRAMA FUTURISTA & CALENDARIO STF
