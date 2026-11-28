@@ -1504,30 +1504,114 @@ function renderManualSectionTasks(isAdmin, allSystems, myApps, userName) {
 // APARTADO 4: CRONOGRAMA FUTURISTA & CALENDARIO STF
 // ============================================================================
 function renderManualSectionCalendar(isAdmin, userName) {
-  return `
+  if (!isAdmin) {
+    // VISTA DEL DESARROLLADOR
+    return `
     <div class="manual-view-section">
-      <!-- ENCABEZADO OFICIAL CALENDARIO -->
       <div class="manual-header-banner">
         <div class="mhb-title-row">
           <div class="mhb-icon-badge"><i data-lucide="calendar"></i></div>
           <div>
-            <h2>Cronograma Futurista & Calendario de Entregas · STF GROUP</h2>
+            <h2>Cronograma Futurista & Calendario de Entregas · Vista Desarrollador</h2>
             <p class="mhb-subtitle">
-              Supervisión interactiva de fechas límite de entrega, reprogramación por arrastre (drag & drop) y sincronización con la jornada laboral oficial STF (Lunes a Sábado 6:00 a.m. – 1:00 p.m., 7h/día).
+              Sincronizado con la jornada laboral oficial de STF GROUP: Lunes a Sábado de 6:00 a.m. a 1:00 p.m. (7h/día), festivos colombianos y compromisos de entrega para <strong>${userName}</strong>.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- FIGURA 4.1: VISTA MENSUAL PREDETERMINADA CON NAVEGACIÓN Y FILTROS -->
+      <!-- FIGURA 4.1: VISTA MES DEV -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/calendario_admin_grid.png?v=1" alt="Cronograma Futurista y Calendario de Entregas STF - Vista Mes" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
-          <div class="msc-badge-overlay">📸 Figura 4.1 · Cronograma Futurista, Filtros por Sistema/Ingeniero y Cuícula Mensual</div>
+          <img src="assets/manual/calendario_admin_mes.png?v=1" alt="Calendario de Entregas STF - Vista Mes" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 4.1 · Vista Mensual de Entregas y Festivos STF</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
-            <strong>Figura 4.1:</strong> Vista mensual del calendario de entregas: panel lateral de proyectos (7 macro-sistemas) y equipo de ingeniería (5 desarrolladores), botón '+ Nueva Tarea', buscador rápido ⌘K, festivos colombianos (rayado rojo), día actual en vivo (caja amarilla: 28), domingos de descanso oficial y etiquetas interactivas de entregables.
+            <strong>Figura 4.1:</strong> Vista mensual con festivos de ley en Colombia (diagonales rojas: 2 y 16 de noviembre), día actual en vivo (caja amarilla: 28), domingos de descanso oficial y panel lateral con todo el equipo.
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- EXPLICACIÓN PASO A PASO: DEV -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Convenciones y Navegación del Calendario</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">01</div>
+            <div class="step-body">
+              <h4>Carga Automática Predeterminada</h4>
+              <p>Al abrir el calendario, el sistema inicia automáticamente en visual de <strong>MES</strong> y mostrando a <strong>Todo el Equipo</strong>, ofreciendo una panorámica de compromisos sin pasos previos ni filtros obligatorios.</p>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">02</div>
+            <div class="step-body">
+              <h4>Convenciones de Color Oficiales STF</h4>
+              <p>Los días se identifican con un estricto código cromático:</p>
+              <ul>
+                <li><strong>Diagonales Rojas (Festivos):</strong> Días festivos de ley en Colombia (ej. <em>2 y 16 de Noviembre</em>). El sistema no computa horas laborales en estos días.</li>
+                <li><strong>Caja Amarilla:</strong> Indicador visual del <strong>Día Actual en Vivo (Hoy)</strong>.</li>
+                <li><strong>Gris Claro (Descanso):</strong> Domingos de descanso obligatorio.</li>
+                <li><strong>Verde / Etiquetas de Color:</strong> Entregables de software con hora límite y porcentaje.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">03</div>
+            <div class="step-body">
+              <h4>Filtrar por Sistema o por Desarrollador</h4>
+              <p>En el panel izquierdo puedes hacer clic sobre cualquier proyecto (<em>Torre de Control, Laboratorio, Calidad...</em>) o sobre tu nombre (<em>${userName}</em>) para aislar únicamente tus entregas pactadas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="manual-callout callout-dev">
+        <div class="callout-icon"><i data-lucide="info"></i></div>
+        <div class="callout-content">
+          <h4>Compromisos de Entrega del Desarrollador</h4>
+          <p>
+            Las fechas fijadas en tu calendario representan los compromisos oficiales de entrega ante la Dirección de Aplicativos. El sistema te alertará automáticamente cuando falten 4 días para el vencimiento.
+          </p>
+        </div>
+      </div>
+    </div>
+    `;
+  }
+
+  // ==========================================================================
+  // VISTA DEL SUPER ADMINISTRADOR (OFICINA DE APLICATIVOS)
+  // ==========================================================================
+  return `
+    <div class="manual-view-section">
+      <!-- ENCABEZADO OFICIAL ADMINISTRADOR -->
+      <div class="manual-header-banner">
+        <div class="mhb-title-row">
+          <div class="mhb-icon-badge"><i data-lucide="calendar"></i></div>
+          <div>
+            <h2>Cronograma Futurista & Calendario de Entregas · Supervisión de Operaciones (Administración)</h2>
+            <p class="mhb-subtitle">
+              Supervisión interactiva de fechas límite de entrega, reprogramación por arrastre (drag & drop), jornada laboral oficial STF (Lunes a Sábado 6:00 a.m. – 1:00 p.m., 7h/día) y bitácora técnica de novedades.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIGURA 4.1: VISTA MENSUAL PREDETERMINADA -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/calendario_admin_mes.png?v=1" alt="Cronograma Futurista y Calendario de Entregas STF - Vista Mes" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 4.1 · Cronograma Futurista, Filtros por Sistema/Ingeniero y Cuadrícula Mensual</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 4.1:</strong> Vista mensual del calendario: panel lateral de proyectos (7 macro-sistemas) y equipo de ingeniería (5 desarrolladores), botón '+ Nueva Tarea', buscador predictivo ⌘K, festivos colombianos (rayado rojo), día actual en vivo (caja amarilla: 28), domingos de descanso oficial y etiquetas interactivas de entregables.
           </div>
           <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
@@ -1537,12 +1621,12 @@ function renderManualSectionCalendar(isAdmin, userName) {
 
       <!-- GUÍA PASO A PASO: FIGURA 4.1 -->
       <div class="manual-guide-block">
-        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Operatoria del Cronograma y Convenciones STF</h3>
+        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Operatoria del Cronograma Mensual y Convenciones STF</h3>
         <div class="manual-steps-grid">
           <div class="manual-step-card">
             <div class="step-number">01</div>
             <div class="step-body">
-              <h4>Panel Lateral Izquierdo: Proyectos y Equipo</h4>
+              <h4>Panel Lateral Izquierdo: Filtros de Proyectos y Equipo</h4>
               <p>Permite aislar y enfocar la planificación en segundos:</p>
               <ul>
                 <li><strong>Proyectos & Sistemas (+):</strong> Filtra las entregas de cualquiera de los 7 macro-sistemas (ej. <code>TORRE DE CONTROL (2)</code>, <code>CALIDAD (3)</code>, <code>TINTORERIA (2)</code> o <code>Todos los Sistemas (7)</code>). El botón <strong>'+'</strong> permite registrar un nuevo proyecto en el cronograma.</li>
@@ -1612,12 +1696,12 @@ function renderManualSectionCalendar(isAdmin, userName) {
       <!-- FIGURA 4.2: VISTA SEMANAL CON TURNO INDUSTRIAL -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/calendario_vista_semana.jpg" alt="Calendario STF - Vista Semana" class="msc-img" title="Clic para ampliar en tamaño completo" />
-          <div class="msc-badge-overlay">📸 Figura 4.2 · Vista Semanal y Jornada STF (6:00 AM - 1:00 PM)</div>
+          <img src="assets/manual/calendario_admin_semana.png?v=1" alt="Calendario STF - Vista Semana" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 4.2 · Vista Semanal, Jornada STF (6:00 AM – 1:00 PM) y Retrasos Críticos</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
-            <strong>Figura 4.2:</strong> Visualización semanal con columnas de Lunes a Sábado de 6:00 a.m. a 1:00 p.m., marca visual de fin de jornada laboral a la 1:00 PM y domingo bloqueado como descanso.
+            <strong>Figura 4.2:</strong> Visualización semanal con columnas diarias de Lunes a Sábado de 6:00 a.m. a 1:00 p.m., cabecera destacada del sábado (SÁB 28 STF 6-1), tarjetas horarias rojas de entregas en retraso a la 1:00 PM (Jhon Eyder, Esteban Escobar) y domingo bloqueado como descanso oficial.
           </div>
           <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
@@ -1625,14 +1709,14 @@ function renderManualSectionCalendar(isAdmin, userName) {
         </div>
       </div>
 
-      <!-- EXPLICACIÓN VISTA SEMANA Y DÍA -->
+      <!-- GUÍA PASO A PASO: FIGURA 4.2 -->
       <div class="manual-guide-block">
-        <h3 class="manual-block-title"><i data-lucide="clock"></i> Horario Fabril STF y Vista Detallada</h3>
+        <h3 class="manual-block-title"><i data-lucide="clock"></i> Paso a Paso: Análisis de Horarios y Detección de Cuellos de Botella</h3>
         <div class="manual-steps-grid">
           <div class="manual-step-card">
             <div class="step-number">06</div>
             <div class="step-body">
-              <h4>Jornada Laboral STF Oficial (7h/día)</h4>
+              <h4>Jornada Fabril STF Oficial (6:00 AM – 1:00 PM)</h4>
               <p>El calendario no utiliza horarios genéricos de oficina (8am-5pm), sino el turno industrial oficial de STF GROUP:</p>
               <ul>
                 <li><strong>Lunes a Sábado:</strong> 6:00 a.m. a 1:00 p.m. (7 horas hábiles efectivas por día).</li>
@@ -1644,22 +1728,156 @@ function renderManualSectionCalendar(isAdmin, userName) {
           <div class="manual-step-card">
             <div class="step-number">07</div>
             <div class="step-body">
-              <h4>${isAdmin ? 'Control de Fechas para el Administrador' : 'Consultar Vista Diaria y Semanal'}</h4>
-              <p>${isAdmin ? 'Como Super Administrador, cualquier ajuste en las fechas del calendario se refleja automáticamente en la bandeja de Tareas, el semáforo del Dashboard y los reportes ejecutivos.' : 'Los desarrolladores pueden usar el botón <code>Semana</code> o <code>Día</code> para revisar en detalle la agenda horaria de sus compromisos sin alterar las fechas maestras fijadas por la Dirección de Aplicativos.'}</p>
+              <h4>Detección Visual de Entregas en Retraso a la 1:00 PM</h4>
+              <p>En la columna del viernes 27, las tarjetas rojas señalan los compromisos vencidos que requerían entrega al cierre del turno:</p>
+              <ul>
+                <li><code>01:00 PM RETRASO: validacion de modulo de inventario</code> (Jhon Eyder · 15%).</li>
+                <li><code>01:00 PM RETRASO: implementacion de dasboart de control de...</code> (Jhon Eyder · 15%).</li>
+                <li><code>01:00 PM RETRASO: REVISION DE LISTAS...</code> (Esteban Escobar · 15%).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">08</div>
+            <div class="step-body">
+              <h4>Navegación Semanal y Cabecera de Sábado</h4>
+              <p>El selector de rango permite inspeccionar bloques de 7 días (ej. <code>23 de nov – 29 de nov</code>). El día actual (sábado 28) cuenta con una cabecera azul prominente que indica el turno activo en planta (<code>SÁB 28 · STF (6-1)</code>).</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- CALLOUT FINAL -->
-      <div class="manual-callout ${isAdmin ? 'callout-admin' : 'callout-dev'}">
-        <div class="callout-icon"><i data-lucide="${isAdmin ? 'shield-check' : 'info'}"></i></div>
+      <!-- FIGURA 4.3: VISTA DIARIA -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/calendario_admin_dia.png?v=1" alt="Calendario STF - Vista Día" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 4.3 · Vista Diaria de Operación y Agenda Puntual de Entregas</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 4.3:</strong> Inspección puntual de la jornada diaria (28 de nov): franja laboral de 6:00 AM a 1:00 PM, tarjeta central informativa de disponibilidad del equipo y panel lateral sincronizado.
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- GUÍA PASO A PASO: FIGURA 4.3 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="sun"></i> Paso a Paso: Operatoria de la Vista Diaria</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">09</div>
+            <div class="step-body">
+              <h4>Enfoque Diario para el Comité de Planta</h4>
+              <p>Al seleccionar el botón <strong>'Día'</strong>, la pantalla se concentra exclusivamente en las 7 horas del día en curso (ej. <code>Jornada Diaria: 28 de nov · Horario laboral STF: 6:00 AM - 1:00 PM</code>). Ideal para las reuniones matutinas de alineación con operarios.</p>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">10</div>
+            <div class="step-body">
+              <h4>Verificación de Capacidad Disponible</h4>
+              <p>Cuando no existen entregables fijados para el día (como se observa en la figura: <em>'No hay entregas fijadas para este día'</em>), el Administrador puede aprovechar la jornada para reasignar recursos a aplicativos con desfase o realizar auditorías en planta.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIGURA 4.4: MODAL DE BITÁCORA Y NOVEDADES DE TAREA -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/calendario_admin_modal_tarea.png?v=1" alt="Modal de Bitácora y Novedades de Tarea" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 4.4 · Modal de Bitácora, Cita de Entrega y Novedades de Tarea (Super Administrador)</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 4.4:</strong> Ventana flotante de supervisión técnica al hacer clic en una entrega: metadatos del sistema (STF-TIN-06), cita formal de reunión a la 1:00 PM, requerimiento oficial (+15% impacto), bitácora de novedades categorizadas (Bloqueos, Avances, Ajustes), botón '+ Añadir Nota Admin' y botón 'Eliminar Tarea'.
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- GUÍA PASO A PASO: FIGURA 4.4 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="message-square"></i> Paso a Paso: Modal de Bitácora, Cita de Entrega y Novedades</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">11</div>
+            <div class="step-body">
+              <h4>Encabezado Técnico y Metadatos de la Tarea</h4>
+              <p>Al hacer clic sobre cualquier entrega en el calendario, se despliega esta ventana detallada que consolida:</p>
+              <ul>
+                <li><strong>Identificador y Título:</strong> Código del entregable (<code>[STF-TIN-06] validacion de modulo de inventario</code>).</li>
+                <li><strong>Sistema y Responsable:</strong> Sistema <code>TINTORERIA</code>, Desarrollador <code>Jhon Eyder (Mocho)</code>.</li>
+                <li><strong>Badges de Control:</strong> Ponderación (<code>Peso 15%</code>) y alerta de urgencia: <code>⚠️ Vencida hace 1 día hábil</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">12</div>
+            <div class="step-body">
+              <h4>Cita Formal de Revisión y Entrega</h4>
+              <p>Caja verde destacada que fija la reunión con el equipo de planta:</p>
+              <ul>
+                <li><strong>Fecha y Hora de Entrega:</strong> <code>Viernes, 27 de noviembre de 2026 · Hora: 01:00 PM</code>.</li>
+                <li><strong>Badge de Estado de Cita:</strong> <code>⚠️ Cita en Retraso</code> para coordinar reprogramación inmediata con el operario.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">13</div>
+            <div class="step-body">
+              <h4>Requerimiento Oficial y Alcance</h4>
+              <p>Caja azul que detalla la orden técnica de desarrollo:</p>
+              <ul>
+                <li><strong>Impacto en el Software:</strong> <code>Impacto: +15% al aplicativo</code>.</li>
+                <li><strong>Instrucción Técnica:</strong> <em>'En desarrollo activo en planta'</em>, indicando fechas de inicio (<code>28 de nov</code>) y límite pactado.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">14</div>
+            <div class="step-body">
+              <h4>Bitácora de Novedades y Botón '+ Añadir Nota Admin'</h4>
+              <p>Historial inmutable de comunicación bidireccional:</p>
+              <ul>
+                <li><strong>Filtros de Novedades:</strong> <code>Total: 2</code>, <code>Bloqueos: 0</code>, <code>Avances: 1</code>, <code>Ajustes: 1</code>.</li>
+                <li><strong>Botón '+ Añadir Nota Admin':</strong> Permite al Administrador ingresar una directriz técnica o comentario formal que se notifica de inmediato al desarrollador.</li>
+                <li><strong>Lectura de Notas:</strong> Se visualiza el autor (<em>Jhon Eyder</em>), tipo de nota (<em>Ajuste Técnico</em>), fecha/hora (<em>2026-11-23 09:11</em>) y el mensaje (<em>'ok pendiente por revisar'</em>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">15</div>
+            <div class="step-body">
+              <h4>Acciones de Cierre y Eliminación Segura</h4>
+              <p>En el pie del modal se localizan los controles finales:</p>
+              <ul>
+                <li><strong>Contador de Historial:</strong> <code>2 observación(es) en historial de esta tarea · Sincronizado en tiempo real</code>.</li>
+                <li><strong>Botón 'Eliminar Tarea' (Rojo):</strong> Exclusivo del Administrador. Permite suprimir la tarea con confirmación de seguridad.</li>
+                <li><strong>Botón 'Cerrar Ventana':</strong> Cierra el modal sin alterar la información.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CALLOUT FINAL ADMINISTRADOR -->
+      <div class="manual-callout callout-admin">
+        <div class="callout-icon"><i data-lucide="shield-check"></i></div>
         <div class="callout-content">
-          <h4>${isAdmin ? 'Sincronización Total con la Dirección de Aplicativos' : 'Compromisos de Entrega del Desarrollador'}</h4>
+          <h4>Sincronización Total con la Dirección de Aplicativos</h4>
           <p>
-            ${isAdmin 
-              ? 'Todas las modificaciones realizadas en el cronograma recalculan automáticamente los días restantes en la vista de Tareas y el estado de riesgo en el Dashboard, garantizando que el equipo opere siempre sobre un calendario sincronizado.' 
-              : 'Las fechas fijadas en tu calendario representan los compromisos oficiales de entrega ante la Dirección de Aplicativos. El sistema te alertará automáticamente cuando falten 4 días para el vencimiento.'}
+            Todas las modificaciones realizadas en el cronograma (arrastre de fechas, creación de tareas, notas de bitácora o cambios de horario) recalculan automáticamente los días restantes en la vista de Tareas y el estado de riesgo en el Dashboard, garantizando que el equipo opere siempre sobre un calendario sincronizado en Google Sheets.
           </p>
         </div>
       </div>
@@ -1668,6 +1886,8 @@ function renderManualSectionCalendar(isAdmin, userName) {
 }
 
 
+// ============================================================================
+// APARTADO 7: MESA DE AYUDA Y SOPORTE TÉCNICO DE PLANTA
 // ============================================================================
 function renderManualSectionSupport(isAdmin, userName, myApps) {
   return `
