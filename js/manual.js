@@ -541,205 +541,30 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
 // APARTADO 2: PORTAFOLIO DE SISTEMAS INDUSTRIALES & FASES
 // ============================================================================
 function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
-  if (!isAdmin) {
-    // VISTA DEL DESARROLLADOR: MIS APLICATIVOS ASIGNADOS
-    return `
-      <div class="manual-view-section">
-        <div class="manual-header-banner">
-          <div class="mhb-title-row">
-            <div class="mhb-icon-badge"><i data-lucide="layers"></i></div>
-            <div>
-              <h2>Mis Aplicativos Asignados · Portafolio y Macro-Etapas</h2>
-              <p class="mhb-subtitle">
-                Supervisión visual para <strong>${userName}</strong>: control de sistemas a cargo en la cadena textil, estado por macro-etapas (*En Construcción, Puesta en Planta, En Producción*) y líneas de tiempo de fases.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- FIGURA 2.1: ACORDEÓN CERRADO & KPIS SUPERIORES -->
-        <div class="manual-screenshot-card">
-          <div class="msc-frame">
-            <img src="assets/manual/aplicativos_acordeon_cerrado.jpg" alt="Mis Aplicativos Asignados - Vista Acordeón Plegado" class="msc-img" title="Clic para ampliar en tamaño completo" />
-            <div class="msc-badge-overlay">📸 Figura 2.1 · KPIs de Cobertura y Acordeón Inicial Plegado</div>
-          </div>
-          <div class="msc-footer">
-            <div class="msc-caption">
-              <strong>Figura 2.1:</strong> Las 4 tarjetas de métricas industriales (Cobertura, Despliegue, Efectividad y Foco Crítico), filtros por área textil y los 3 macro-bloques colapsados por defecto para máxima ergonomía visual.
-            </div>
-            <button type="button" class="btn-zoom-img">
-              <i data-lucide="maximize-2"></i> Ver Imagen Completa
-            </button>
-          </div>
-        </div>
-
-        <!-- EXPLICACIÓN PASO A PASO: FIGURA 2.1 -->
-        <div class="manual-guide-block">
-          <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Estructura y Navegación del Portafolio</h3>
-          <div class="manual-steps-grid">
-            <div class="manual-step-card">
-              <div class="step-number">01</div>
-              <div class="step-body">
-                <h4>Las 4 Tarjetas de Salud Industrial</h4>
-                <p>En la parte superior se resumen tus indicadores de planta:</p>
-                <ul>
-                  <li><strong>Cobertura de Planta:</strong> Conteo de sistemas a cargo (ej. <em>3 Mis Sistemas · 100% Cadena Textil & Confección</em>).</li>
-                  <li><strong>Despliegue Productivo:</strong> Sistemas que ya operan en vivo en planta (ej. <em>1 en Producción · SLA 99.8%</em>).</li>
-                  <li><strong>Efectividad de Entregas:</strong> Porcentaje de cumplimiento de plazos (ej. <em>100.0% En Tiempo · 5 de 6 dentro del cronograma</em>).</li>
-                  <li><strong>Foco Crítico de Atención:</strong> Alertas tempranas de módulos que requieren sincronización (ej. <em>0 En Riesgo</em>).</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="manual-step-card">
-              <div class="step-number">02</div>
-              <div class="step-body">
-                <h4>Filtros por Categoría y Buscador en Vivo</h4>
-                <p>Puedes filtrar tus sistemas según el área de planta textil:</p>
-                <ul>
-                  <li>Pestañas: <code>Todos (3)</code>, <code>Grupal (0)</code>, <code>Manufactura (1)</code>, <code>Textil (0)</code>, <code>Talleres (1)</code>, <code>Calidad (0)</code>.</li>
-                  <li>Buscador reactivo con tecla rápida <code>⌘K</code> para localizar cualquier sistema por nombre o código STF.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="manual-step-card">
-              <div class="step-number">03</div>
-              <div class="step-body">
-                <h4>¿Por qué inician cerrados los bloques?</h4>
-                <p>Por norma de diseño de STF GROUP, cada vez que ingresas al módulo de aplicativos, los 3 bloques (<em>1. En Construcción, 2. Puesta en Planta, 3. En Producción</em>) <strong>inician siempre plegados</strong>. Esto permite una vista panorámica limpia sin scroll innecesario. Haz clic en <strong>"Desplegar sistemas ▾"</strong> en el bloque que desees consultar.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- FIGURA 2.2: ETAPA 1 Y 2 ABIERTAS -->
-        <div class="manual-screenshot-card">
-          <div class="msc-frame">
-            <img src="assets/manual/aplicativos_etapas_abiertas.jpg" alt="Etapas En Construcción y Puesta en Planta desplegadas" class="msc-img" title="Clic para ampliar en tamaño completo" />
-            <div class="msc-badge-overlay">📸 Figura 2.2 · Despliegue de En Construcción y Puesta en Planta</div>
-          </div>
-          <div class="msc-footer">
-            <div class="msc-caption">
-              <strong>Figura 2.2:</strong> Detalle de GEO UBICACION TALLERES (Fase 2 de 6, 10% Avance) y OFICINA - APLICATIVOS (Fase 6 de 6, 100% Avance) con sus líneas de tiempo interactivas y botones de acción rápida.
-            </div>
-            <button type="button" class="btn-zoom-img">
-              <i data-lucide="maximize-2"></i> Ver Imagen Completa
-            </button>
-          </div>
-        </div>
-
-        <!-- EXPLICACIÓN PASO A PASO: FIGURA 2.2 -->
-        <div class="manual-guide-block">
-          <h3 class="manual-block-title"><i data-lucide="git-pull-request"></i> Paso a Paso: Líneas de Tiempo de Fases y Acciones</h3>
-          <div class="manual-steps-grid">
-            <div class="manual-step-card">
-              <div class="step-number">04</div>
-              <div class="step-body">
-                <h4>Lectura de la Línea de Tiempo de Fases</h4>
-                <p>Cada tarjeta cuenta con una barra de progreso de 6 hitos con iconos dinámicos:</p>
-                <ul>
-                  <li><strong>Círculo Verde con Check:</strong> Fase completada y aprobada por auditoría QA.</li>
-                  <li><strong>Círculo Azul Numerado:</strong> Fase actual en desarrollo activo.</li>
-                  <li><strong>Círculo Gris:</strong> Fases futuras pendientes de iniciar.</li>
-                  <li>Por ejemplo: <em>GEO UBICACION TALLERES</em> se encuentra en <code>Fase 2 de 6 · Arquitectura & Mapas Satelitales (10% Avance)</code>.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="manual-step-card">
-              <div class="step-number">05</div>
-              <div class="step-body">
-                <h4>Alertas de Retraso y Semáforo de Fechas</h4>
-                <p>El sistema calcula los días hábiles restantes (excluyendo domingos y festivos colombianos):</p>
-                <ul>
-                  <li><strong>Badge Rojo (Retraso Crítico):</strong> Indica que la fecha límite se venció y el aplicativo requiere atención urgente.</li>
-                  <li><strong>Badge Gris/Azul (Fecha Límite):</strong> Indica el plazo pactado y los días hábiles disponibles (ej. <em>30 de dic · 26d hábiles</em>).</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="manual-step-card">
-              <div class="step-number">06</div>
-              <div class="step-body">
-                <h4>Botones de Acción en cada Tarjeta</h4>
-                <p>En el extremo derecho de cada aplicativo dispones de 3 acciones:</p>
-                <ul>
-                  <li><strong>↗ Web:</strong> Abre el aplicativo en vivo en el navegador para pruebas directas en planta.</li>
-                  <li><strong>👁️ Ver Fases:</strong> Abre el modal de auditoría de fases con los porcentajes matemáticos (10%, 15%, 30%, 25%, 18%, 2%).</li>
-                  <li><strong>Badge de Estado:</strong> Muestra la etapa actual (<em>Puesta en Planta</em>, <em>En Prueba</em>, <em>En Producción</em>).</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- FIGURA 2.3: ETAPA 3 EN PRODUCCIÓN -->
-        <div class="manual-screenshot-card">
-          <div class="msc-frame">
-            <img src="assets/manual/aplicativos_en_produccion.png" alt="Etapa En Producción desplegada (COLCHAS)" class="msc-img" title="Clic para ampliar en tamaño completo" />
-            <div class="msc-badge-overlay">📸 Figura 2.3 · Despliegue de Etapa 3: En Producción Continua</div>
-          </div>
-          <div class="msc-footer">
-            <div class="msc-caption">
-              <strong>Figura 2.3:</strong> Sistema COLCHAS (STF-COL-02 · Manufactura & Producción) en fase 6 de 6 con 98% de avance consolidado y estado oficial "En Producción".
-            </div>
-            <button type="button" class="btn-zoom-img">
-              <i data-lucide="maximize-2"></i> Ver Imagen Completa
-            </button>
-          </div>
-        </div>
-
-        <!-- EXPLICACIÓN PASO A PASO: FIGURA 2.3 -->
-        <div class="manual-guide-block">
-          <h3 class="manual-block-title"><i data-lucide="check-check"></i> Paso a Paso: Salida en Vivo y Certificación Final</h3>
-          <div class="manual-steps-grid">
-            <div class="manual-step-card">
-              <div class="step-number">07</div>
-              <div class="step-body">
-                <h4>Requisitos para Salida en Vivo (Producción)</h4>
-                <p>Para que un aplicativo pase a <strong>3. EN PRODUCCIÓN</strong>, debe haber superado exitosamente la <em>Fase 5: Pruebas QA con Operarios de Planta</em>. Una vez en este bloque, el sistema opera de forma continua y recibe tickets de soporte desde la mesa de ayuda.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="manual-callout callout-dev">
-          <div class="callout-icon"><i data-lucide="info"></i></div>
-          <div class="callout-content">
-            <h4>Ponderación Auditable y Trazabilidad</h4>
-            <p>
-              El avance promedio general (ej. <strong>69%</strong>) es el promedio ponderado exacto de todos tus aplicativos asignados en Google Sheets. Si necesitas cambiar la fecha límite o reportar una fase terminada, comunícalo a la Dirección de Aplicativos para que asigne el dictamen formal.
-            </p>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  // VISTA DEL ADMINISTRADOR (PORTAFOLIO GENERAL)
   return `
     <div class="manual-view-section">
+      <!-- ENCABEZADO OFICIAL -->
       <div class="manual-header-banner">
         <div class="mhb-title-row">
-          <div class="mhb-icon-badge"><i data-lucide="folder-git-2"></i></div>
+          <div class="mhb-icon-badge"><i data-lucide="layers"></i></div>
           <div>
-            <h2>Portafolio de Sistemas Industriales · Supervisión del Administrador</h2>
+            <h2>Portafolio de Sistemas Industriales · Oficina de Aplicativos</h2>
             <p class="mhb-subtitle">
-              Gestión centralizada del portafolio completo (${allSystems.length || 7} sistemas), marcas corporativas (*Studio F, ELA, Top Mark*), asignación de ingenieros y ciclo de vida de 6 fases.
+              Supervisión operativa de software de planta, control de ciclo de vida de 6 fases, seguimiento por macro-etapas (*En Construcción, Puesta en Planta, En Producción*) y efectividad de ingeniería.
             </p>
           </div>
         </div>
       </div>
 
+      <!-- CAPTURA 1: ACORDEÓN CERRADO & KPIS SUPERIORES -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/proyectos.png" alt="Portafolio de Sistemas STF GROUP" class="msc-img" title="Clic para ampliar" />
-          <div class="msc-badge-overlay">📸 Figura 2.1 · Portafolio General y Pipeline de Marcas</div>
+          <img src="assets/manual/aplicativos_acordeon_cerrado.png?v=3" alt="Portafolio de Sistemas Industriales - Vista Inicial Plegada" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 2.1 · KPIs de Cobertura y Acordeón Inicial Plegado</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
-            <strong>Figura 2.1:</strong> Vista general del portafolio agrupado por marcas corporativas y desglose de las 6 fases de desarrollo.
+            <strong>Figura 2.1:</strong> Las 4 tarjetas de métricas industriales (7 Macro-Sistemas, 4 en Producción, 100.0% En Tiempo, 0 En Riesgo), filtros por área técnica textil y los 3 macro-bloques de estado colapsados por defecto.
           </div>
           <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
@@ -747,26 +572,170 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
         </div>
       </div>
 
+      <!-- EXPLICACIÓN PASO A PASO: FIGURA 2.1 -->
       <div class="manual-guide-block">
-        <h3 class="manual-block-title"><i data-lucide="git-branch"></i> Las 6 Fases Oficiales de Ingeniería STF GROUP</h3>
-        <p>Todo aplicativo pasa por un ciclo de vida riguroso dividido en 6 etapas ponderadas matemáticamente:</p>
+        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Estructura y Navegación del Portafolio</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">01</div>
+            <div class="step-body">
+              <h4>Las 4 Tarjetas de Salud Industrial</h4>
+              <p>En el encabezado superior se consolidan los 4 indicadores clave de la operación:</p>
+              <ul>
+                <li><strong>Cobertura de Planta:</strong> Conteo global de sistemas (<code>7 Macro-Sistemas · 100% Cadena Textil & Confección</code>).</li>
+                <li><strong>Despliegue Productivo:</strong> Sistemas operando en vivo en planta (<code>4 en Producción · SLA 99.8% - CALIDAD, TINTORERÍA & COLCHAS</code>).</li>
+                <li><strong>Efectividad de Entregas:</strong> Porcentaje de cumplimiento de plazos (<code>100.0% En Tiempo · 5 de 6 dentro del cronograma</code>).</li>
+                <li><strong>Foco Crítico de Atención:</strong> Alertas tempranas de módulos con desfase o requerimientos pendientes (<code>0 En Riesgo</code>).</li>
+              </ul>
+            </div>
+          </div>
 
-        <div class="phases-breakdown-table">
-          <div class="phase-row"><span class="phase-badge phase-1">Fase 1 (10%)</span><strong>Levantamiento de Requerimientos:</strong> Definición de alcance con jefes de planta y operarios.</div>
-          <div class="phase-row"><span class="phase-badge phase-2">Fase 2 (15%)</span><strong>Arquitectura & Wireframes:</strong> Diseño de prototipos UX/UI y esquemas de base de datos.</div>
-          <div class="phase-row"><span class="phase-badge phase-3">Fase 3 (25%)</span><strong>Desarrollo Frontend:</strong> Interfaces interactivas HTML5/CSS3/JS responsivas para móviles y tablets.</div>
-          <div class="phase-row"><span class="phase-badge phase-4">Fase 4 (30%)</span><strong>Desarrollo Backend & Integraciones:</strong> Lógica Google Apps Script, endpoints JSONP y Sheets.</div>
-          <div class="phase-row"><span class="phase-badge phase-5">Fase 5 (10%)</span><strong>Pruebas QA & Auditoría:</strong> Validación de bugs, pruebas de carga y verificación con el Dirección de Aplicativos.</div>
-          <div class="phase-row"><span class="phase-badge phase-6">Fase 6 (10%)</span><strong>Puesta en Marcha (Producción):</strong> Despliegue en planta industrial y capacitación al personal.</div>
+          <div class="manual-step-card">
+            <div class="step-number">02</div>
+            <div class="step-body">
+              <h4>Filtros de Área Textil y Barra de Avance Ponderado</h4>
+              <p>Segmenta el portafolio según el proceso fabril:</p>
+              <ul>
+                <li><strong>Pestañas de Área:</strong> <code>Todos (7)</code>, <code>Grupal (0)</code>, <code>Manufactura (1)</code>, <code>Textil (2)</code>, <code>Talleres (1)</code>, <code>Calidad (1)</code>.</li>
+                <li><strong>Filtros de Etapa:</strong> <code>Todos los Sistemas (7)</code>, <code>1. En Construcción (2)</code>, <code>2. Puesta en Planta (1)</code>, <code>3. En Producción (4)</code>.</li>
+                <li><strong>Avance Ponderado General (56%):</strong> Promedio ponderado exacto sincronizado con Google Sheets.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">03</div>
+            <div class="step-body">
+              <h4>¿Por qué inician cerrados los 3 macro-bloques?</h4>
+              <p>Por directriz de ergonomía visual de STF GROUP, cada vez que ingresas al módulo, los 3 bloques inician <strong>siempre plegados</strong>. Esto proporciona una visión ejecutiva panorámica sin scroll innecesario. Haz clic en el botón <strong>"Desplegar sistemas ▾"</strong> del bloque que necesites consultar.</p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="manual-callout callout-admin">
-        <div class="callout-icon"><i data-lucide="eye"></i></div>
+      <!-- CAPTURA 2: ETAPA 1 EN CONSTRUCCIÓN DESPLEGADA -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/aplicativos_etapa_construccion.png?v=3" alt="Etapa 1 En Construcción desplegada (LABORATORIO y GEO UBICACION TALLERES)" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 2.2 · Despliegue de Etapa 1: En Construcción (Sistemas Activos y Retrasos)</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 2.2:</strong> Los 2 sistemas en desarrollo activo (LABORATORIO y GEO UBICACION TALLERES), líneas de tiempo de 6 fases, alertas de fecha límite y botones de acción (Web ↗, Auditar, Puesta en Planta).
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- EXPLICACIÓN PASO A PASO: FIGURA 2.2 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="git-pull-request"></i> Paso a Paso: Líneas de Tiempo de Fases, Alertas y Auditoría</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">04</div>
+            <div class="step-body">
+              <h4>Lectura de la Línea de Tiempo de 6 Fases</h4>
+              <p>Cada tarjeta representa un aplicativo y detalla sus 6 hitos con códigos de color dinámicos:</p>
+              <ul>
+                <li><strong>Círculo Verde con Check:</strong> Fase completada y certificada por QA (ej. <em>Fase 1: Levantamiento</em>).</li>
+                <li><strong>Círculo Azul Numerado:</strong> Fase actual en desarrollo activo (ej. <em>Fase 2 de 6 · Arquitectura & Mapas Satelitales</em>).</li>
+                <li><strong>Círculo Gris:</strong> Fases posteriores pendientes de iniciar (Desarrollo, Frontend, Pruebas QA, Despliegue).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">05</div>
+            <div class="step-body">
+              <h4>Semáforo de Fechas Límites y Retrasos Críticos</h4>
+              <p>El motor calcula automáticamente los días hábiles restantes:</p>
+              <ul>
+                <li><strong>Fecha Límite Regular:</strong> Plazo pactado con conteo regresivo de días hábiles (ej. <code>30 de nov (1d hábil)</code> en LABORATORIO).</li>
+                <li><strong>Retraso Crítico (Badge Rojo):</strong> Alerta visual cuando una fecha límite fue sobrepasada (ej. <code>15 de nov (Retraso Crítico)</code> en GEO UBICACION TALLERES), requiriendo reprogramación o refuerzo de recursos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">06</div>
+            <div class="step-body">
+              <h4>Botones de Acción en cada Tarjeta</h4>
+              <p>Opciones de interacción rápida situadas en el extremo derecho:</p>
+              <ul>
+                <li><strong>Botón Web ↗:</strong> Abre el aplicativo en vivo en el navegador para pruebas directas en planta.</li>
+                <li><strong>Botón Auditar:</strong> Abre el modal de dictamen técnico formal para certificar y ponderar las fases.</li>
+                <li><strong>Botón Puesta en Planta:</strong> Autoriza el paso a la siguiente macro-etapa cuando se alcanza el porcentaje de avance requerido.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAPTURA 3: ETAPAS 2 Y 3 DESPLEGADAS (PUESTA EN PLANTA Y EN PRODUCCIÓN) -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/aplicativos_etapas_planta_produccion.png?v=3" alt="Etapas 2 y 3 desplegadas (Puesta en Planta y En Producción)" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 2.3 · Despliegue de Etapas 2 y 3: Puesta en Planta y Producción Continua</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 2.3:</strong> Sistema OFICINA - APLICATIVOS (100% de avance en Puesta en Planta) y los 4 sistemas en producción continua (TORRE DE CONTROL, CALIDAD, TINTORERIA y COLCHAS) con sus ingenieros asignados y accesos a producción.
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- EXPLICACIÓN PASO A PASO: FIGURA 2.3 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="check-check"></i> Paso a Paso: Validación en Campo y Operación Continua</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">07</div>
+            <div class="step-body">
+              <h4>Etapa 2 · Puesta en Planta (Pruebas de Campo)</h4>
+              <p>Los sistemas en este bloque ya terminaron su programación y se encuentran en validación con los operarios:</p>
+              <ul>
+                <li><strong>OFICINA - APLICATIVOS:</strong> Sistema en Fase 6 de 6 (Salida en Vivo), con <strong>100% de avance</strong> a cargo de Jose Guzman.</li>
+                <li><strong>Botón Pasar a Producción:</strong> Permite certificar el paso a producción permanente tras la aprobación final.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">08</div>
+            <div class="step-body">
+              <h4>Etapa 3 · En Producción (Sistemas Operativos 24/7)</h4>
+              <p>Aplicativos de misión crítica desplegados y en operación continua en planta:</p>
+              <ul>
+                <li><strong>TORRE DE CONTROL (STF-TC-01):</strong> A cargo de Esteban Escobar · Acceso por SharePoint.</li>
+                <li><strong>CALIDAD (STF-CAL-05):</strong> A cargo de Juan David · Fase 5 de 6 (80% Avance).</li>
+                <li><strong>TINTORERIA (STF-TIN-06):</strong> A cargo de Jhon Eyder (Mocho) · Fase 5 de 6 (75% Avance).</li>
+                <li><strong>COLCHAS (STF-COL-02):</strong> A cargo de Jose Guzman · Fase 6 de 6 (98% Avance).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">09</div>
+            <div class="step-body">
+              <h4>Sincronización Cloud y Bitácora Inmutable</h4>
+              <p>Toda acción ejecutada en este portafolio (cambio de fechas, promoción de etapas, auditorías de fases) se replica automáticamente en la hoja <code>SISTEMAS_WEB</code> de Google Sheets, garantizando respaldo en la nube y trazabilidad total para la Dirección de Aplicativos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CALLOUT FINAL -->
+      <div class="manual-callout callout-dev">
+        <div class="callout-icon"><i data-lucide="shield-check"></i></div>
         <div class="callout-content">
-          <h4>Inspeccionar la Vista de tus Desarrolladores</h4>
+          <h4>Gobernanza de Fases y Ponderación Oficial</h4>
           <p>
-            Usa el botón superior <strong>"👁️ Ver como Desarrollador"</strong> para comprobar cómo Jose Guzman, Juan David o Esteban visualizan el acordeón de macro-etapas, las líneas de tiempo y las alertas de retraso crítico.
+            El avance porcentual de cada sistema se calcula según la ponderación matemática oficial de las 6 fases: <strong>Fase 1: 10%</strong>, <strong>Fase 2: 15%</strong>, <strong>Fase 3: 25%</strong>, <strong>Fase 4: 30%</strong>, <strong>Fase 5: 10%</strong> y <strong>Fase 6: 10%</strong> (Total 100%). Cada fase es auditada y certificada formalmente en la plataforma.
           </p>
         </div>
       </div>
