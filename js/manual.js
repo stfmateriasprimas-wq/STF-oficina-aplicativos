@@ -152,7 +152,7 @@ function renderManualNativeView() {
     { key: 'developers', label: '5. Equipo', icon: 'users' },
     { key: 'analytics', label: '6. Métricas', icon: 'bar-chart-2' },
     { key: 'support', label: '7. Soporte Técnico', icon: 'headphones' },
-    { key: 'sheets', label: '8. Google Sheets', icon: 'database' },
+    { key: 'sheets', label: '8. Ajustes & Cloud', icon: 'settings' },
     { key: 'intro', label: '9. Credenciales', icon: 'key-round' }
   ];
 
@@ -2521,22 +2521,24 @@ function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
 // APARTADO 8: BASE DE DATOS EN GOOGLE SHEETS & ARQUITECTURA
 // ============================================================================
 function renderManualSectionSheets(isAdmin) {
-  return `
+  if (!isAdmin) {
+    // VISTA DEL DESARROLLADOR: EXPLICACIÓN DE ARQUITECTURA CLOUD & SHEETS
+    return `
     <div class="manual-view-section">
       <div class="manual-header-banner">
         <div class="mhb-title-row">
           <div class="mhb-icon-badge"><i data-lucide="database"></i></div>
           <div>
-            <h2>Base de Datos Cloud en Google Sheets & Google Apps Script</h2>
+            <h2>Base de Datos Cloud en Google Sheets & Parámetros · Vista Desarrollador</h2>
             <p class="mhb-subtitle">
-              Estructura relacional de 6 hojas maestras conectadas en tiempo real sin servidores complejos.
+              Estructura relacional de hojas maestras conectadas en tiempo real sin servidores complejos: trazabilidad inmutable y sincronización automática de tus tareas.
             </p>
           </div>
         </div>
       </div>
 
       <div class="manual-guide-block">
-        <h3 class="manual-block-title"><i data-lucide="table"></i> Las 6 Hojas Maestras Oficiales de la Plataforma</h3>
+        <h3 class="manual-block-title"><i data-lucide="table"></i> Las Hojas Maestras Oficiales de la Plataforma</h3>
         <div class="manual-steps-grid">
           <div class="manual-step-card">
             <div class="step-number">01</div>
@@ -2562,32 +2564,214 @@ function renderManualSectionSheets(isAdmin) {
           <div class="manual-step-card">
             <div class="step-number">04</div>
             <div class="step-body">
-              <h4>SOLICITUDES_SOPORTE</h4>
-              <p>Tickets generados por operarios en planta con enlaces directos a Google Drive para las evidencias.</p>
-            </div>
-          </div>
-          <div class="manual-step-card">
-            <div class="step-number">05</div>
-            <div class="step-body">
-              <h4>HISTORIAL_OBSERVACIONES</h4>
-              <p>Bitácora de comentarios y justificaciones redactadas por los desarrolladores al atender tickets.</p>
-            </div>
-          </div>
-          <div class="manual-step-card">
-            <div class="step-number">06</div>
-            <div class="step-body">
               <h4>BITACORA_HISTORIAL</h4>
               <p>Registro inmutable de auditoría con fecha, hora, usuario y acción ejecutada para control de la Dirección de Aplicativos.</p>
             </div>
           </div>
         </div>
       </div>
+
+      <div class="manual-callout callout-dev">
+        <div class="callout-icon"><i data-lucide="shield-check"></i></div>
+        <div class="callout-content">
+          <h4>Sincronización Transparente</h4>
+          <p>
+            Tus avances de fase, tareas completadas y observaciones se guardan de forma instantánea en Google Sheets sin que tengas que realizar ninguna acción manual de guardado.
+          </p>
+        </div>
+      </div>
+    </div>
+    `;
+  }
+
+  // ==========================================================================
+  // VISTA DEL SUPER ADMINISTRADOR: CONFIGURACIÓN DEL SISTEMA & AJUSTES
+  // ==========================================================================
+  return `
+    <div class="manual-view-section">
+      <!-- ENCABEZADO OFICIAL ADMINISTRADOR -->
+      <div class="manual-header-banner">
+        <div class="mhb-title-row">
+          <div class="mhb-icon-badge"><i data-lucide="settings"></i></div>
+          <div>
+            <h2>Configuración del Sistema, Parámetros SDLC & Bóveda Cloud · STF GROUP (Administración)</h2>
+            <p class="mhb-subtitle">
+              Gobierno centralizado de parámetros de ingeniería: ponderación de fases SDLC, sincronización con las 5 hojas maestras de Google Sheets, calibración de metas de sprints y bóveda de respaldos JSON.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIGURA 8.1: GOBERNANZA SDLC Y MOTOR CLOUD GOOGLE SHEETS -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/ajustes_admin_gobernanza_sheets.png?v=1" alt="Configuración del Sistema - Gobernanza SDLC y Motor Cloud" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 8.1 · Gobernanza de Fases SDLC y Motor Cloud Google Sheets & Correos</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 8.1:</strong> Panel superior de Ajustes: las 4 tarjetas de control (Estándar SDLC 6 Fases 100%, Sincronización 5 Hojas Maestras, Benchmark 25 Mods/Mes, Alertas a 5 Días), Bloque 1 de Gobernanza de Fases (ponderaciones auditadas) y Bloque 2 de Motor Cloud (estado de sincronización de hojas y switches de automatización).
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- GUÍA PASO A PASO: FIGURA 8.1 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Gobernanza SDLC y Motor de Sincronización Cloud</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">01</div>
+            <div class="step-body">
+              <h4>Las 4 Tarjetas de Diagnóstico del Entorno</h4>
+              <p>En el encabezado superior se auditan los parámetros maestros:</p>
+              <ul>
+                <li><strong>Estándar SDLC Auditado:</strong> <code>6 Fases (100%)</code> con calidad mínima de 95% AQL.</li>
+                <li><strong>Sincronización Cloud:</strong> <code>5 Hojas Maestras</code> activas con enlace bidireccional permanente.</li>
+                <li><strong>Benchmark de Ingeniería:</strong> <code>25 Módulos / Mes</code> (Meta trimestral del 85% · 8 Mods/Sem).</li>
+                <li><strong>Motor Preventivo SLA & Correos:</strong> <code>Alerta a 5 Días</code> con notificaciones MailApp y campana activa.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">02</div>
+            <div class="step-body">
+              <h4>Bloque 1 · Gobernanza de Fases & Estándar SDLC</h4>
+              <p>Permite a la Dirección de Aplicativos calibrar el peso porcentual de cada etapa:</p>
+              <ul>
+                <li><strong>1. Levantamiento & Requisitos:</strong> <code>10 %</code> (Historias de usuario y criterios de aceptación).</li>
+                <li><strong>2. Arquitectura & Diseño UI/UX:</strong> <code>15 %</code> (Base de datos y wireframes).</li>
+                <li><strong>3. Desarrollo Backend & Lógica Core:</strong> <code>30 %</code> (APIs y fórmulas químicas/técnicas).</li>
+                <li><strong>4. Frontend & Integración de Interfaces:</strong> <code>25 %</code> (Pantallas y validaciones).</li>
+                <li><strong>5. Pruebas QA, Seguridad & UAT:</strong> <code>15 %</code> (Corrección de incidencias).</li>
+                <li><strong>6. Despliegue & Salida a Producción:</strong> <code>5 %</code> (Capacitación y salida en vivo).</li>
+                <li><strong>Botones de Acción:</strong> <strong>'Oficial'</strong> para restaurar la plantilla predeterminada y <strong>'Aplicar'</strong> (azul) para asentar la nueva ponderación matemática.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">03</div>
+            <div class="step-body">
+              <h4>Bloque 2 · Motor Cloud Google Sheets & Correos</h4>
+              <p>Supervisa el enlace con la base de datos en la nube:</p>
+              <ul>
+                <li><strong>Estado de las 5 Hojas Maestras:</strong> Indicadores verdes de sincronización para <code>USUARIOS</code>, <code>PORTAFOLIO_SISTEMAS</code>, <code>SISTEMAS_WEB</code>, <code>CONTROL_TAREAS</code> y <code>BITACORA_HISTORIAL</code> con marca de fecha/hora de última sincronización.</li>
+                <li><strong>Botón 'Sincronizar Todo hacia Sheets' (Azul):</strong> Envía de forma forzada todos los cambios locales a la nube.</li>
+                <li><strong>Botón 'Traer Datos de la Nube':</strong> Descarga los últimos datos actualizados por otros usuarios.</li>
+                <li><strong>Botón 'Webhook':</strong> Permite inspeccionar la URL del Google Apps Script desplegado.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">04</div>
+            <div class="step-body">
+              <h4>Switches de Automatización y Alertas</h4>
+              <p>Controles deslizantes de activación inmediata:</p>
+              <ul>
+                <li><strong>Notificaciones por Correo Corporativo (MailApp):</strong> Envía correos automáticos al programador cuando se le asigna o audita una tarea.</li>
+                <li><strong>Sincronización Cloud Instantánea (Auto-Sync):</strong> Respalda en segundo plano cada cambio de fase o tarea sin requerir clics adicionales.</li>
+                <li><strong>Alertas Preventivas en Campana de Supervisión:</strong> Activa avisos visuales en la campana superior para tareas próximas a vencer.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIGURA 8.2: METAS DE SPRINTS Y BÓVEDA DE RESPALDO -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/ajustes_admin_metas_boveda.png?v=1" alt="Metas de Sprints y Bóveda de Respaldo" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 8.2 · Metas de Sprints, Cuotas de Ingeniería y Bóveda de Respaldo JSON</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 8.2:</strong> Panel inferior de Ajustes: Bloque 3 (Metas de Sprints, Cuota Mensual Proporcional por Desarrollador y botón Guardar Metas) y Bloque 4 (Bóveda de Respaldo JSON, Exportación a Excel CSV, Restablecimiento de Fábrica y selector de Modo Claro/Oscuro).
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- GUÍA PASO A PASO: FIGURA 8.2 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="shield"></i> Paso a Paso: Metas de Ingeniería, Bóveda de Respaldo y Mantenimiento</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">05</div>
+            <div class="step-body">
+              <h4>Bloque 3 · Metas de Sprints, Benchmarks & Reglas SLA</h4>
+              <p>Calibración de umbrales que alimentan las gráficas del Dashboard:</p>
+              <ul>
+                <li><strong>Meta Mensual de Equipo:</strong> <code>25 Módulos / Mes</code>.</li>
+                <li><strong>Meta Semanal (Sprint):</strong> <code>8 Módulos / Sem</code>.</li>
+                <li><strong>Meta Global Trimestral (Q4):</strong> <code>85 % Avance Global</code>.</li>
+                <li><strong>Alerta Preventiva SLA & QA:</strong> <code>5 Días SLA</code> / <code>95 % QA Mín</code>.</li>
+                <li><strong>Botón 'Guardar Metas' (Azul):</strong> Aplica las nuevas metas con impacto en vivo en la Curva S y velocímetros.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">06</div>
+            <div class="step-body">
+              <h4>Cuota Mensual Proporcional por Desarrollador</h4>
+              <p>Distribución equitativa de la meta de 25 módulos mensuales entre los ingenieros:</p>
+              <ul>
+                <li><strong>Jose Guzman:</strong> <code>10 Mods/Mes</code> (Líder técnico de planta).</li>
+                <li><strong>Juan David:</strong> <code>6 Mods/Mes</code> (Especialista en Calidad & Corte).</li>
+                <li><strong>Jhon Eyder (Mocho):</strong> <code>6 Mods/Mes</code> (Especialista en Tintorería).</li>
+                <li><strong>Esteban Escobar:</strong> <code>5 Mods/Mes</code> (Torre de Control & Logística).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">07</div>
+            <div class="step-body">
+              <h4>Bloque 4 · Bóveda de Respaldo JSON y Exportación a Excel</h4>
+              <p>Mantenimiento y contingencia de la información:</p>
+              <ul>
+                <li><strong>Descargar Respaldo JSON:</strong> Genera un snapshot completo descargable con todos los sistemas, fases, tareas, calificaciones y usuarios.</li>
+                <li><strong>Restaurar / Importar JSON:</strong> Permite restaurar el sistema a partir de un archivo de respaldo previo en segundos.</li>
+                <li><strong>Exportar Inventario a Excel (CSV):</strong> Descarga una hoja de cálculo gerencial con los avances porcentuales, fechas límites y responsables para juntas de gerencia.</li>
+                <li><strong>Restablecer Datos Oficiales:</strong> Limpia la caché local y vuelve a sincronizar la base oficial certificada de STF GROUP.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">08</div>
+            <div class="step-body">
+              <h4>Selector de Tema Visual</h4>
+              <p>Permite alternar entre el <strong>'Modo Claro'</strong> estándar de alta luminosidad y el <strong>'Modo Oscuro'</strong> para jornadas nocturnas o ambientes de planta con baja iluminación.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CALLOUT FINAL ADMINISTRADOR -->
+      <div class="manual-callout callout-admin">
+        <div class="callout-icon"><i data-lucide="lock"></i></div>
+        <div class="callout-content">
+          <h4>Seguridad y Respaldo Continuo de STF GROUP</h4>
+          <p>
+            Los respaldos generados en la bóveda incluyen la totalidad de las ponderaciones de fases, historial de calificaciones QA, usuarios activos y enlaces a SharePoint y repositorios de software. Se recomienda realizar una descarga de respaldo JSON al término de cada sprint mensual.
+          </p>
+        </div>
+      </div>
     </div>
   `;
 }
 
+
 // ============================================================================
-// APARTADO 8: ACCESO, ROLES & SEGURIDAD
+// APARTADO 9: ACCESO, ROLES & SEGURIDAD
 // ============================================================================
 function renderManualSectionIntro(isAdmin, session, userName, myApps, totalApps) {
   return `
