@@ -725,16 +725,21 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
 // APARTADO 2: PORTAFOLIO DE SISTEMAS INDUSTRIALES & FASES
 // ============================================================================
 function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
-  return `
+  const total = allSystems.length || 7;
+  const myTotal = myApps.length || 3;
+
+  if (!isAdmin) {
+    // VISTA EXCLUSIVA DEL DESARROLLADOR
+    return `
     <div class="manual-view-section">
-      <!-- ENCABEZADO OFICIAL -->
+      <!-- ENCABEZADO OFICIAL DEV -->
       <div class="manual-header-banner">
         <div class="mhb-title-row">
           <div class="mhb-icon-badge"><i data-lucide="layers"></i></div>
           <div>
-            <h2>Portafolio de Sistemas Industriales · Oficina de Aplicativos</h2>
+            <h2>Portafolio de Sistemas Industriales · Vista Desarrollador</h2>
             <p class="mhb-subtitle">
-              Supervisión operativa de software de planta, control de ciclo de vida de 6 fases, seguimiento por macro-etapas (*En Construcción, Puesta en Planta, En Producción*) y efectividad de ingeniería.
+              Consulta de sistemas industriales de planta, seguimiento del ciclo de vida de 6 fases y visualización de aplicativos asignados a <strong>${userName}</strong>.
             </p>
           </div>
         </div>
@@ -758,7 +763,7 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
 
       <!-- EXPLICACIÓN PASO A PASO: FIGURA 2.1 -->
       <div class="manual-guide-block">
-        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Estructura y Navegación del Portafolio</h3>
+        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Navegación del Portafolio</h3>
         <div class="manual-steps-grid">
           <div class="manual-step-card">
             <div class="step-number">01</div>
@@ -800,12 +805,12 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
       <!-- CAPTURA 2: ETAPA 1 EN CONSTRUCCIÓN DESPLEGADA -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/aplicativos_etapa_construccion.png?v=3" alt="Etapa 1 En Construcción desplegada (LABORATORIO y GEO UBICACION TALLERES)" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <img src="assets/manual/aplicativos_etapa_construccion.png?v=3" alt="Etapa 1 En Construcción desplegada" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
           <div class="msc-badge-overlay">📸 Figura 2.2 · Despliegue de Etapa 1: En Construcción (Sistemas Activos y Retrasos)</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
-            <strong>Figura 2.2:</strong> Los 2 sistemas en desarrollo activo (LABORATORIO y GEO UBICACION TALLERES), líneas de tiempo de 6 fases, alertas de fecha límite y botones de acción (Web ↗, Auditar, Puesta en Planta).
+            <strong>Figura 2.2:</strong> Los 2 sistemas en desarrollo activo (LABORATORIO y GEO UBICACION TALLERES), líneas de tiempo de 6 fases, alertas de fecha límite y botones de acción (Web ↗, Auditar).
           </div>
           <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
@@ -849,8 +854,7 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
               <p>Opciones de interacción rápida situadas en el extremo derecho:</p>
               <ul>
                 <li><strong>Botón Web ↗:</strong> Abre el aplicativo en vivo en el navegador para pruebas directas en planta.</li>
-                <li><strong>Botón Auditar:</strong> Abre el modal de dictamen técnico formal para certificar y ponderar las fases.</li>
-                <li><strong>Botón Puesta en Planta:</strong> Autoriza el paso a la siguiente macro-etapa cuando se alcanza el porcentaje de avance requerido.</li>
+                <li><strong>Botón Auditar:</strong> Abre el modal de consulta técnica formal para revisar las fases certificadas.</li>
               </ul>
             </div>
           </div>
@@ -884,7 +888,6 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
               <p>Los sistemas en este bloque ya terminaron su programación y se encuentran en validación con los operarios:</p>
               <ul>
                 <li><strong>OFICINA - APLICATIVOS:</strong> Sistema en Fase 6 de 6 (Salida en Vivo), con <strong>100% de avance</strong> a cargo de Jose Guzman.</li>
-                <li><strong>Botón Pasar a Producción:</strong> Permite certificar el paso a producción permanente tras la aprobación final.</li>
               </ul>
             </div>
           </div>
@@ -895,10 +898,10 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
               <h4>Etapa 3 · En Producción (Sistemas Operativos 24/7)</h4>
               <p>Aplicativos de misión crítica desplegados y en operación continua en planta:</p>
               <ul>
-                <li><strong>TORRE DE CONTROL (STF-TC-01):</strong> A cargo de Esteban Escobar · Acceso por SharePoint.</li>
-                <li><strong>CALIDAD (STF-CAL-05):</strong> A cargo de Juan David · Fase 5 de 6 (80% Avance).</li>
-                <li><strong>TINTORERIA (STF-TIN-06):</strong> A cargo de Jhon Eyder (Mocho) · Fase 5 de 6 (75% Avance).</li>
-                <li><strong>COLCHAS (STF-COL-02):</strong> A cargo de Jose Guzman · Fase 6 de 6 (98% Avance).</li>
+                <li><strong>TORRE DE CONTROL (STF-TDC-01):</strong> A cargo de Juan David · Acceso por SharePoint.</li>
+                <li><strong>CALIDAD (STF-CAL-02):</strong> A cargo de Esteban Escobar · Acceso por SharePoint.</li>
+                <li><strong>TINTORERIA (STF-TIN-01):</strong> A cargo de Jhon Eyder (Mocho) · Acceso por SharePoint.</li>
+                <li><strong>COLCHAS (STF-COL-01):</strong> A cargo de Jose Guzman · 98% Avance · Acceso por SharePoint.</li>
               </ul>
             </div>
           </div>
@@ -907,7 +910,7 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
             <div class="step-number">09</div>
             <div class="step-body">
               <h4>Sincronización Cloud y Bitácora Inmutable</h4>
-              <p>Toda acción ejecutada en este portafolio (cambio de fechas, promoción de etapas, auditorías de fases) se replica automáticamente en la hoja <code>SISTEMAS_WEB</code> de Google Sheets, garantizando respaldo en la nube y trazabilidad total para la Dirección de Aplicativos.</p>
+              <p>Toda acción ejecutada en este portafolio se replica automáticamente en la hoja <code>SISTEMAS_WEB</code> de Google Sheets, garantizando respaldo en la nube y trazabilidad total.</p>
             </div>
           </div>
         </div>
@@ -919,7 +922,260 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
         <div class="callout-content">
           <h4>Gobernanza de Fases y Ponderación Oficial</h4>
           <p>
-            El avance porcentual de cada sistema se calcula según la ponderación matemática oficial de las 6 fases: <strong>Fase 1: 10%</strong>, <strong>Fase 2: 15%</strong>, <strong>Fase 3: 25%</strong>, <strong>Fase 4: 30%</strong>, <strong>Fase 5: 10%</strong> y <strong>Fase 6: 10%</strong> (Total 100%). Cada fase es auditada y certificada formalmente en la plataforma.
+            El avance porcentual de cada sistema se calcula según la ponderación matemática oficial de las 6 fases: <strong>Fase 1: 5%</strong>, <strong>Fase 2: 15%</strong>, <strong>Fase 3: 35%</strong>, <strong>Fase 4: 25%</strong>, <strong>Fase 5: 15%</strong> y <strong>Fase 6: 5%</strong> (Total 100%). Cada fase es auditada y certificada formalmente en la plataforma.
+          </p>
+        </div>
+      </div>
+    </div>
+    `;
+  }
+
+  // ==========================================================================
+  // VISTA DEL SUPER ADMINISTRADOR (OFICINA DE APLICATIVOS)
+  // ==========================================================================
+  return `
+    <div class="manual-view-section">
+      <!-- ENCABEZADO OFICIAL ADMINISTRADOR -->
+      <div class="manual-header-banner">
+        <div class="mhb-title-row">
+          <div class="mhb-icon-badge"><i data-lucide="shield-check"></i></div>
+          <div>
+            <h2>Portafolio de Sistemas Industriales · Supervisión del Portafolio de Planta (Administración)</h2>
+            <p class="mhb-subtitle">
+              Gobierno integral del portafolio (7 Macro-Sistemas): creación de aplicativos, asignación de tareas técnicas, auditoría ponderada de fases en tiempo real y certificación de etapas hacia producción continua.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAPTURA 1: PANEL ADMINISTRATIVO Y ETAPA 1 EN CONSTRUCCIÓN -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/aplicativos_admin_etapa1.png?v=1" alt="Portafolio Administrativo - Etapa 1 En Construcción" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 2.1 · Panel de Administración, Acciones Principales y Etapa 1: En Construcción</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 2.1:</strong> Botones superiores de comando (+ Nuevo Aplicativo, Asignar Tarea, Reporte Ejecutivo), indicadores clave de cobertura industrial, filtros por área de confección/textil y despliegue de la Etapa 1 con los sistemas LABORATORIO y GEO UBICACION TALLERES (alertas de retraso y acciones directas).
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- EXPLICACIÓN PASO A PASO: FIGURA 2.1 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Comandos de Administración y Etapa 1 (En Construcción)</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">01</div>
+            <div class="step-body">
+              <h4>Botones de Acción Superior del Administrador</h4>
+              <p>En el encabezado superior, el Administrador dispone de tres accesos estratégicos exclusivos:</p>
+              <ul>
+                <li><strong>Botón '+ Nuevo Aplicativo' (Azul Primario):</strong> Despliega el formulario modal para dar de alta un nuevo sistema en la planta, definiendo su código técnico (ej. <code>STF-LAB-03</code>), nombre, área fabril, ingeniero responsable, enlace web y repositorio.</li>
+                <li><strong>Botón 'Asignar Tarea':</strong> Permite delegar tareas técnicas o requerimientos específicos directamente a cualquier desarrollador del equipo con fecha límite.</li>
+                <li><strong>Botón 'Reporte Ejecutivo':</strong> Compila y genera de manera inmediata el informe ejecutivo consolidado en PDF con el estado actual de los 7 sistemas para la Dirección de Operaciones.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">02</div>
+            <div class="step-body">
+              <h4>Cuadro de Indicadores KPI Industriales</h4>
+              <p>Monitoreo en tiempo real de la capacidad instalada y salud del software:</p>
+              <ul>
+                <li><strong>Cobertura de Planta (7 Macro-Sistemas):</strong> 100% de cobertura en la cadena textil, confección y logística.</li>
+                <li><strong>Despliegue Productivo (4 en Producción):</strong> Sistemas con SLA del 99.8% activos en planta (Calidad, Tintorería, Colchas y Torre de Control).</li>
+                <li><strong>Efectividad de Entregas (100.0% En Tiempo):</strong> 5 de 6 entregables cumpliendo la planificación de sprints.</li>
+                <li><strong>Foco Crítico de Atención (0 En Riesgo):</strong> Detección temprana de desvíos técnicos o demoras de operarios.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">03</div>
+            <div class="step-body">
+              <h4>Filtros Multidimensionales y Búsqueda Predictiva</h4>
+              <p>Permite aislar y auditar cualquier subconjunto de sistemas:</p>
+              <ul>
+                <li><strong>Pills por Área:</strong> <code>Todos (7)</code>, <code>Grupal (0)</code>, <code>Manufactura (1)</code>, <code>Textil (2)</code>, <code>Talleres (1)</code>, <code>Calidad (1)</code>.</li>
+                <li><strong>Filtros por Estado:</strong> <code>Todos los Sistemas (7)</code>, <code>1. En Construcción (2)</code>, <code>2. Puesta en Planta (1)</code>, <code>3. En Producción (4)</code>.</li>
+                <li><strong>Buscador en Tiempo Real:</strong> Barra predictiva para localizar por código, nombre o responsable.</li>
+                <li><strong>Avance Promedio (56%):</strong> Barra ponderada global sincronizada en vivo con la nube.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">04</div>
+            <div class="step-body">
+              <h4>Supervisión de Etapa 1: En Construcción (2 Sistemas)</h4>
+              <p>Muestra los aplicativos en fase activa de desarrollo técnico:</p>
+              <ul>
+                <li><strong>LABORATORIO (STF-LAB-03 · Control Textil):</strong> A cargo de Edwin Diaz. Fase 2 de 6 (Arquitectura & Diseño UI/UX), avance del 5%, fecha límite 30 de nov (1d hábil). Estado: <em>En Tiempo</em>.</li>
+                <li><strong>GEO UBICACION TALLERES (STF-GEO-04 · Logística & Talleres):</strong> A cargo de Jose Guzman. Fase 2 de 6 (Arquitectura & Mapas Satelitales), avance del 10%. Muestra badge rojo de <strong>RETRASO CRÍTICO (15 de nov)</strong> para priorización de ingeniería.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">05</div>
+            <div class="step-body">
+              <h4>Acciones Rápidas en cada Tarjeta de Sistema</h4>
+              <p>En el extremo derecho de cada tarjeta, el Administrador tiene 3 botones funcionales:</p>
+              <ul>
+                <li><strong>Web ↗ (Verde Suave):</strong> Abre en una nueva pestaña el entorno web del aplicativo en ejecución para pruebas de campo.</li>
+                <li><strong>Auditar (Azul Intenso):</strong> Abre el modal interactivo de auditoría técnica y recálculo ponderado de las 6 fases (ver Figura 2.2).</li>
+                <li><strong>Puesta en Planta (Dorado):</strong> Permite autorizar la transición del aplicativo a la siguiente macro-etapa cuando se completan las fases de desarrollo.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">06</div>
+            <div class="step-body">
+              <h4>Mecanismo de Despliegue de Acordeones</h4>
+              <p>Para garantizar una visión limpia y ejecutiva, las tres etapas inician plegadas por defecto. Al pulsar <strong>'Desplegar sistemas ▾'</strong> se expande el bloque deseado; al pulsar <strong>'Ocultar sistemas ▴'</strong> se contrae nuevamente para optimizar el espacio de trabajo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAPTURA 2: MODAL DE AUDITORÍA DE FASES Y RECÁLCULO PONDERADO -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/aplicativos_admin_modal_fases.png?v=1" alt="Modal de Auditoría de Fases - LABORATORIO" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 2.2 · Modal de Auditoría de Fases y Recálculo Ponderado en Tiempo Real</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 2.2:</strong> Modal de Auditoría Técnica para LABORATORIO (STF-LAB-03): desglose de las 6 fases de desarrollo con sus porcentajes oficiales (Total 100%), recálculo matemático reactivo en vivo y botón 'Guardar Cambios' con sincronización inmediata a Google Sheets.
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- EXPLICACIÓN PASO A PASO: FIGURA 2.2 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="sliders"></i> Paso a Paso: Operatoria del Modal de Auditoría de Fases</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">07</div>
+            <div class="step-body">
+              <h4>Encabezado y Metadatos de Auditoría</h4>
+              <p>Al hacer clic en el botón <strong>'Auditar'</strong> de cualquier sistema, se despliega esta ventana flotante que consolida:</p>
+              <ul>
+                <li><strong>Identificación Técnica:</strong> Insignia con iniciales (<code>LAB</code>), código oficial (<code>STF-LAB-03</code>), área técnica (<code>Control Textil</code>) y enlace directo <code>Abrir Sistema Web ↗</code>.</li>
+                <li><strong>Tarjetas de Control:</strong> Desarrollador Responsable (<code>Edwin Diaz · Ingeniero Responsable</code>), Fecha Límite oficial (<code>30 de nov de 2026</code>), Estado de Salud (<code>En Tiempo</code>) y Avance Real actual (<code>5% · 1/6 Fases</code>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">08</div>
+            <div class="step-body">
+              <h4>Ponderación Matemática Oficial de las 6 Fases (100%)</h4>
+              <p>Cada fase cuenta con un peso porcentual riguroso y certificado:</p>
+              <ul>
+                <li><strong>1. Levantamiento & Requisitos (5%):</strong> Entrevistas con jefes de planta, definición de requerimientos y alcance.</li>
+                <li><strong>2. Arquitectura & Diseño UI/UX (15%):</strong> Diseño de interfaz, flujos de navegación y estructura de base de datos.</li>
+                <li><strong>3. Desarrollo Backend & Fórmulas (35%):</strong> Lógica de negocio, algoritmos técnicos, fórmulas químicas y APIs.</li>
+                <li><strong>4. Frontend & Reportes Técnicos (25%):</strong> Vistas operativas, tablas interactivas, dashboards y reportes en PDF/Excel.</li>
+                <li><strong>5. Pruebas QA (15%):</strong> Verificación de bugs, pruebas de estrés y validación funcional.</li>
+                <li><strong>6. Despliegue Final (5%):</strong> Puesta en marcha oficial, configuración en servidor y entrega formal.</li>
+                <li><strong>Ponderación Total:</strong> Exactamente <strong>100%</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">09</div>
+            <div class="step-body">
+              <h4>Recálculo Dinámico en Pantalla y Guardado en Cloud</h4>
+              <p>Interacción reactiva de alta precisión:</p>
+              <ul>
+                <li><strong>Recálculo Instantáneo:</strong> Cada vez que el Administrador marca o desmarca una casilla, la tarjeta superior de <strong>Avance Real</strong> recalcula de inmediato el porcentaje sumando los pesos activos y actualiza el contador (ej. de <code>1/6 Fases</code> a <code>2/6 Fases</code>).</li>
+                <li><strong>Botón 'Guardar Cambios' (Azul Primario):</strong> Envía de inmediato la nueva configuración a la hoja <code>SISTEMAS_WEB</code> de Google Sheets y a la base de datos local. Los cambios quedan asegurados en la nube y se reflejan en todo el sistema sin recargar la página.</li>
+                <li><strong>Botón 'Cerrar':</strong> Descarta modificaciones no guardadas y cierra la ventana modal con seguridad.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAPTURA 3: ETAPAS 2 Y 3 DESPLEGADAS (PUESTA EN PLANTA Y EN PRODUCCIÓN) -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/aplicativos_admin_etapas2_3.png?v=1" alt="Etapas 2 y 3 Desplegadas - Puesta en Planta y Producción Continua" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 2.3 · Despliegue de Etapas 2 y 3: Puesta en Planta y Producción Continua</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 2.3:</strong> Supervisión de la Etapa 2 (Puesta en Planta con OFICINA - APLICATIVOS al 100% y botón Pasar a Producción) y la Etapa 3 (En Producción con TORRE DE CONTROL, CALIDAD, TINTORERIA y COLCHAS, ingenieros a cargo, botones de auditoría y accesos a SharePoint).
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- EXPLICACIÓN PASO A PASO: FIGURA 2.3 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="check-check"></i> Paso a Paso: Validación en Campo, Producción y SharePoint</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">10</div>
+            <div class="step-body">
+              <h4>Etapa 2 · Puesta en Planta (Pruebas de Campo con Operarios)</h4>
+              <p>Etapa intermedia para certificar la estabilidad del software en el entorno real de fábrica:</p>
+              <ul>
+                <li><strong>OFICINA - APLICATIVOS (STF-OFA-01 · Productividad & Dirección):</strong> A cargo de Jose Guzman. Se encuentra en Fase 6 de 6 (Salida en Vivo & Certificación Final) con <strong>100% de avance</strong> y fecha límite al 30 de dic.</li>
+                <li><strong>Botón 'Pasar a Producción' (Verde Primario):</strong> Exclusivo del Administrador. Permite promover el sistema a la Etapa 3 una vez que los operarios y supervisores firman a conformidad las pruebas de campo.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">11</div>
+            <div class="step-body">
+              <h4>Etapa 3 · En Producción (Sistemas Operativos 24/7)</h4>
+              <p>Macro-sistemas consolidados que soportan la operación diaria de STF GROUP:</p>
+              <ul>
+                <li><strong>TORRE DE CONTROL (STF-TDC-01 · Operaciones & Logística):</strong> 100% Avance · A cargo de Juan David. Acceso directo a Web, Auditoría y repositorio en SharePoint.</li>
+                <li><strong>CALIDAD (STF-CAL-02 · Control Calidad Textil):</strong> 100% Avance · A cargo de Esteban Escobar. Supervisión de defectos y fichas técnicas.</li>
+                <li><strong>TINTORERIA (STF-TIN-01 · Procesos Húmedos & Tintorería):</strong> 100% Avance · A cargo de Jhon Eyder (Mocho). Control de recetas y lotes.</li>
+                <li><strong>COLCHAS (STF-COL-01 · Línea Hogar & Confección):</strong> 98% Avance · A cargo de Jose Guzman. Balanceo de líneas y módulos de costura.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">12</div>
+            <div class="step-body">
+              <h4>Integración con SharePoint y Documentación Corporativa</h4>
+              <p>En los sistemas en producción continua, el botón <strong>'SharePoint'</strong> conecta directamente con la carpeta oficial de Microsoft SharePoint de STF GROUP donde reposan:</p>
+              <ul>
+                <li>Manuales de usuario técnico y operativo en PDF.</li>
+                <li>Fichas de arquitectura de base de datos y esquemas de tablas.</li>
+                <li>Actas de entrega formal de software y certificaciones de auditoría QA.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CALLOUT FINAL ADMINISTRADOR -->
+      <div class="manual-callout callout-admin">
+        <div class="callout-icon"><i data-lucide="shield-check"></i></div>
+        <div class="callout-content">
+          <h4>Gobernanza de Calidad y Trazabilidad Total</h4>
+          <p>
+            Cada auditoría realizada por la Dirección de Aplicativos queda registrada con marca temporal inmutable en Google Sheets. El avance ponderado del <strong>56% global</strong> refleja con exactitud matemática el progreso de los 7 macro-sistemas, garantizando que ninguna etapa avance sin las validaciones de ingeniería correspondientes.
           </p>
         </div>
       </div>
@@ -927,8 +1183,7 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
   `;
 }
 
-// ============================================================================
-// APARTADO 3: CONTROL DE TAREAS EN VIVO & DICTAMEN QA
+
 // ============================================================================
 function renderManualSectionTasks(isAdmin, allSystems, myApps, userName) {
   if (!isAdmin) {
