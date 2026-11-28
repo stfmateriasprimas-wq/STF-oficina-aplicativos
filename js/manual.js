@@ -1890,17 +1890,17 @@ function renderManualSectionCalendar(isAdmin, userName) {
 // APARTADO 7: MESA DE AYUDA Y SOPORTE TÉCNICO DE PLANTA
 // ============================================================================
 function renderManualSectionSupport(isAdmin, userName, myApps) {
-  return `
+  if (!isAdmin) {
+    // VISTA DEL DESARROLLADOR: BANDEJA DE ATENCIÓN TÉCNICA
+    return `
     <div class="manual-view-section">
       <div class="manual-header-banner">
         <div class="mhb-title-row">
           <div class="mhb-icon-badge"><i data-lucide="headphones"></i></div>
           <div>
-            <h2>Mesa de Ayuda, Soporte Técnico de Planta & Evidencias Drive</h2>
+            <h2>Mesa de Ayuda, Soporte Técnico de Planta & Evidencias Drive · ${userName}</h2>
             <p class="mhb-subtitle">
-              ${isAdmin 
-                ? 'Supervisión de tickets de planta textil, depuración de incidencias y trazabilidad de SLA de respuesta.' 
-                : `Bandeja de atención técnica para ${userName}: recepción automática, visor de evidencias fotográficas en Drive y dictámenes.`}
+              Bandeja de atención técnica para ${userName}: recepción automática por aplicativo asignado, visor de evidencias fotográficas en Drive y dictámenes de solución.
             </p>
           </div>
         </div>
@@ -1909,7 +1909,7 @@ function renderManualSectionSupport(isAdmin, userName, myApps) {
       <!-- FIGURA 7.1: BANDEJA DEV -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/soporte_bandeja_dev.jpg" alt="Bandeja de Soporte Técnico del Desarrollador" class="msc-img" title="Clic para ampliar en tamaño completo" />
+          <img src="assets/manual/soporte_bandeja_dev.jpg" alt="Bandeja de Soporte Técnico del Desarrollador" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
           <div class="msc-badge-overlay">📸 Figura 7.1 · Bandeja de Soporte de Planta y Telemetría en Vivo</div>
         </div>
         <div class="msc-footer">
@@ -1922,7 +1922,7 @@ function renderManualSectionSupport(isAdmin, userName, myApps) {
         </div>
       </div>
 
-      <!-- EXPLICACIÓN PASO A PASO: BANDEJA Y TELEMETRÍA -->
+      <!-- EXPLICACIÓN PASO A PASO: DEV -->
       <div class="manual-guide-block">
         <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Telemetría y Recepción de Incidencias</h3>
         <div class="manual-steps-grid">
@@ -1933,7 +1933,7 @@ function renderManualSectionSupport(isAdmin, userName, myApps) {
               <p>En el extremo superior se visualiza la conexión con planta textil:</p>
               <ul>
                 <li><strong>Enlace Planta Industrial STF:</strong> Comunicación directa sin intermediarios.</li>
-                <li><strong>Terminales Conectadas:</strong> Número de computadores y tablets en planta interactuando con el sistema.</li>
+                <li><strong>Terminales Conectadas:</strong> Computadores y tablets en planta interactuando con el sistema.</li>
                 <li><strong>Protocolo SLA Activo:</strong> Cronómetro de respuesta en horas hábiles.</li>
                 <li><strong>Botón Sincronizar Planta:</strong> Fuerza la actualización inmediata trayendo nuevos tickets de Google Sheets.</li>
               </ul>
@@ -1944,7 +1944,7 @@ function renderManualSectionSupport(isAdmin, userName, myApps) {
             <div class="step-number">02</div>
             <div class="step-body">
               <h4>Auto-Enrutamiento por Aplicativo</h4>
-              <p>No tienes que clasificar manualmente los tickets. Si un operario reporta un problema en <em>COLCHAS, GEO UBICACIÓN o OFICINA</em>, el sistema lo dirige automáticamente a la bandeja del programador responsable.</p>
+              <p>Si un operario reporta una incidencia en <em>COLCHAS, GEO UBICACIÓN o OFICINA</em>, el sistema lo dirige automáticamente a la bandeja del programador responsable sin intervención manual.</p>
             </div>
           </div>
 
@@ -1964,20 +1964,154 @@ function renderManualSectionSupport(isAdmin, userName, myApps) {
         </div>
       </div>
 
-      <div class="manual-callout ${isAdmin ? 'callout-admin' : 'callout-dev'}">
+      <div class="manual-callout callout-dev">
         <div class="callout-icon"><i data-lucide="shield-alert"></i></div>
         <div class="callout-content">
-          <h4>${isAdmin ? 'Permiso de Eliminación (Exclusivo Administrador)' : 'Seguridad: ¿Por qué no veo el botón Eliminar?'}</h4>
+          <h4>Seguridad: ¿Por qué no veo el botón Eliminar?</h4>
           <p>
-            ${isAdmin 
-              ? 'Solo el Super Administrador tiene habilitada la pestaña <code>🗑️ Eliminadas</code> y los botones de borrado para depurar tickets de prueba o duplicados.' 
-              : 'Por auditoría de planta y bitácora industrial en STF GROUP, los desarrolladores <strong>no pueden eliminar tickets ni acceder a la papelera</strong>. Toda solicitud debe ser resuelta mediante Aceptación o Rechazo fundamentado.'}
+            Por auditoría de planta y bitácora industrial en STF GROUP, los desarrolladores <strong>no pueden eliminar tickets ni acceder a la papelera</strong>. Toda solicitud debe ser resuelta formalmente mediante Aceptación o Rechazo fundamentado.
+          </p>
+        </div>
+      </div>
+    </div>
+    `;
+  }
+
+  // ==========================================================================
+  // VISTA DEL SUPER ADMINISTRADOR (OFICINA DE APLICATIVOS)
+  // ==========================================================================
+  return `
+    <div class="manual-view-section">
+      <!-- ENCABEZADO OFICIAL ADMINISTRADOR -->
+      <div class="manual-header-banner">
+        <div class="mhb-title-row">
+          <div class="mhb-icon-badge"><i data-lucide="headphones"></i></div>
+          <div>
+            <h2>Mesa de Ayuda & Soporte Técnico · Supervisión Global de Planta (Administración)</h2>
+            <p class="mhb-subtitle">
+              Recepción centralizada de solicitudes reportadas desde planta (operarios y jefes de área), simulación de tickets, auto-enrutamiento inteligente hacia desarrolladores y auditoría de resolución.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIGURA 7.1: BANDEJA GLOBAL DE SOPORTE ADMIN -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/soporte_admin_bandeja.png?v=1" alt="Bandeja Global de Soporte Técnico del Administrador" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 7.1 · Bandeja Global de Soporte, Telemetría de Planta y Dictamen de Solicitudes</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 7.1:</strong> Consolidado administrativo de soporte: telemetría en vivo (7 terminales conectadas, protocolo SLA activo, botón Dejar en 0), botón '+ Nueva Solicitud (Simular Planta)', las 4 tarjetas de estado (Total 7, Pendientes 1, Aceptadas 4, Rechazadas 2), pestaña exclusiva 'Eliminadas' y tarjeta de solicitud AUDITORIA TECNICA (CORTE) auto-enrutada a Juan David.
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- GUÍA PASO A PASO: FIGURA 7.1 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Telemetría, Simulación y Dictámenes de Soporte</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">01</div>
+            <div class="step-body">
+              <h4>Cápsula de Telemetría en Vivo de Planta Textil</h4>
+              <p>Monitoreo de conectividad industrial en tiempo real situado en la franja superior:</p>
+              <ul>
+                <li><strong>Enlace Planta Industrial STF:</strong> Conexión continua con terminales de taller y líneas de costura.</li>
+                <li><strong>7 Terminales Conectadas:</strong> Número de estaciones de trabajo activas reportando datos.</li>
+                <li><strong>Protocolo SLA Activo:</strong> Temporizador oficial de respuesta en horas laborales.</li>
+                <li><strong>Botón 'Sincronizar Planta':</strong> Actualiza de inmediato las solicitudes desde Google Sheets.</li>
+                <li><strong>Botón 'Dejar en 0':</strong> Exclusivo del Administrador para resetear contadores de prueba.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">02</div>
+            <div class="step-body">
+              <h4>Botón '+ Nueva Solicitud (Simular Planta)'</h4>
+              <p>En el extremo superior derecho, el botón azul <strong>'+ Nueva Solicitud (Simular Planta)'</strong> permite al Administrador emitir un ticket de prueba como si fuera un operario en fábrica, facilitando la validación del enrutamiento automático hacia los ingenieros.</p>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">03</div>
+            <div class="step-body">
+              <h4>Las 4 Tarjetas de Estado Operativo</h4>
+              <p>Balance consolidado de atención a usuarios fabriles:</p>
+              <ul>
+                <li><strong>Total Solicitudes (7):</strong> Acumulado de requerimientos registrados en bitácora.</li>
+                <li><strong>Pendientes por Atender (1):</strong> Incidencias que esperan dictamen de la Dirección de Aplicativos o del ingeniero.</li>
+                <li><strong>Aceptadas en Solución (4):</strong> Solicitudes en curso de ajuste con respuesta enviada a planta.</li>
+                <li><strong>Rechazadas / No Aplica (2):</strong> Solicitudes desestimadas con causa técnica justificada.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">04</div>
+            <div class="step-body">
+              <h4>Pestañas de Estado y Acceso Exclusivo a 'Eliminadas'</h4>
+              <p>Filtros rápidos: <code>Todas (7)</code>, <code>Pendientes (1)</code>, <code>Aceptadas (4)</code>, <code>Rechazadas (2)</code> y la pestaña exclusiva <strong><code>Eliminadas (0)</code></strong>, que actúa como papelera de reciclaje accesible únicamente por el Super Administrador para depurar tickets erróneos o duplicados.</p>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">05</div>
+            <div class="step-body">
+              <h4>Filtro de Bandeja por Equipo y Búsqueda</h4>
+              <p>El desplegable <strong>'Bandeja: Todo el Equipo de Desarrollo (7) ▾'</strong> permite alternar entre la visión global de la compañía o aislar los tickets asignados a un programador específico. Además, la barra de búsqueda predictiva localiza por código de ticket (ej. <code>STF-SUP-8271</code>), operario o título.</p>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">06</div>
+            <div class="step-body">
+              <h4>Anatomía del Ticket de Soporte</h4>
+              <p>Cada tarjeta detalla con rigor técnico el reporte de la fábrica:</p>
+              <ul>
+                <li><strong>Insignias:</strong> Código (<code>STF-SUP-8271</code>), Sistema (<code>CALIDAD</code>), Tipo (<code>Actualización</code>) y Prioridad (<code>Normal</code>).</li>
+                <li><strong>Título y Solicitante:</strong> <em>AUDITORIA TECNICA (CORTE)</em> emitido por Francia Mosquera (Calidad Corte) con fecha, hora y correo electrónico.</li>
+                <li><strong>Reporte de Planta:</strong> Texto literal redactado por el operario describiendo la necesidad técnica.</li>
+                <li><strong>Desarrollador Auto-Asignado:</strong> Vinculado de forma automática a <code>Juan David</code> con la etiqueta <code>Asignado a CALIDAD</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">07</div>
+            <div class="step-body">
+              <h4>Botones de Dictamen y Notificación en Planta</h4>
+              <p>En el pie de la tarjeta, el Administrador y el programador disponen de acciones definitivas:</p>
+              <ul>
+                <li><strong>✓ Aceptar Solicitud (Verde):</strong> Aprueba la solicitud y pasa el requerimiento a desarrollo activo.</li>
+                <li><strong>✕ Rechazar Solicitud (Rojo):</strong> Desestima el ticket fundamentando la razón técnica.</li>
+                <li><strong>Eliminar (Icono Papelera):</strong> Permite borrar el ticket de forma segura (exclusivo Admin).</li>
+                <li><strong>Feedback en Tiempo Real:</strong> Toda resolución se notifica automáticamente en la pantalla del operario solicitante en planta.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CALLOUT FINAL ADMINISTRADOR -->
+      <div class="manual-callout callout-admin">
+        <div class="callout-icon"><i data-lucide="shield-check"></i></div>
+        <div class="callout-content">
+          <h4>Gobernanza de Soporte y SLA Textil</h4>
+          <p>
+            Cada ticket resuelto alimenta automáticamente los indicadores de eficiencia en el módulo de Métricas. El tiempo transcurrido desde la emisión hasta el dictamen queda registrado con marca temporal inmutable en Google Sheets, garantizando transparencia operativa y cumplimiento de los acuerdos de nivel de servicio (SLA) de STF GROUP.
           </p>
         </div>
       </div>
     </div>
   `;
 }
+
 
 // ============================================================================
 // APARTADO 6: EQUIPO DE APLICATIVOS & RENDIMIENTO DE INGENIERÍA
