@@ -1654,35 +1654,38 @@ function ensureManualImageViewerInDOM() {
   if (document.getElementById('manualImageViewerModal')) return;
 
   const modalHtml = `
-    <div id="manualImageViewerModal" class="miv-modal" role="dialog" aria-modal="true" aria-label="Visor 4K de Captura">
+    <div id="manualImageViewerModal" class="miv-modal" style="display:none;" role="dialog" aria-modal="true" aria-label="Visor 4K de Captura">
       <div class="miv-backdrop" onclick="closeManualImageViewer()"></div>
       <div class="miv-container">
         <div class="miv-topbar">
           <div class="miv-info">
-            <span class="miv-badge"><i data-lucide="sparkles"></i> 4K ULTRA HD</span>
+            <span class="miv-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              4K ULTRA HD
+            </span>
             <span class="miv-title" id="mivImageTitle">Captura de Pantalla</span>
           </div>
           <div class="miv-toolbar">
             <button type="button" class="miv-btn" onclick="zoomManualImage(-0.25)" title="Alejar (Zoom -)" aria-label="Alejar">
-              <i data-lucide="minus"></i>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </button>
             <span class="miv-zoom-level" id="mivZoomLevel" title="Nivel de Zoom actual">100%</span>
             <button type="button" class="miv-btn" onclick="zoomManualImage(0.25)" title="Acercar (Zoom +)" aria-label="Acercar">
-              <i data-lucide="plus"></i>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </button>
             <button type="button" class="miv-btn miv-btn-reset" onclick="resetManualImageZoom()" title="Restablecer tamaño (1:1 / Ajustar)">
-              <i data-lucide="rotate-ccw"></i>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
               <span>1:1</span>
             </button>
             <button type="button" class="miv-btn miv-btn-close" onclick="closeManualImageViewer()" title="Cerrar visor (Esc)" aria-label="Cerrar">
-              <i data-lucide="x"></i>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
         </div>
 
         <div class="miv-stage" id="mivStage">
           <div class="miv-drag-hint" id="mivDragHint">
-            <i data-lucide="move"></i>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
             <span>Arrastra libremente para desplazarte · Usa la rueda o botones para Zoom</span>
           </div>
           <div class="miv-canvas" id="mivCanvas">
@@ -1837,23 +1840,27 @@ function openManualImageViewer(src, title) {
   applyMivTransform();
 
   if (modal) {
+    modal.style.display = 'flex';
+    // Forzar reflow para animación fluida sin bloqueo
+    void modal.offsetWidth;
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
-  }
-
-  if (window.lucide && typeof window.lucide.createIcons === 'function') {
-    try {
-      window.lucide.createIcons();
-    } catch (err) {
-      console.warn('Lucide icons warning in modal:', err);
-    }
   }
 }
 
 function closeManualImageViewer() {
+  mivIsDragging = false;
+  const stage = document.getElementById('mivStage');
+  if (stage) stage.classList.remove('dragging');
+
   const modal = document.getElementById('manualImageViewerModal');
   if (modal) {
     modal.classList.remove('active');
+    modal.style.display = 'none';
+    const img = document.getElementById('mivImage');
+    if (img) {
+      img.src = ''; // Liberar textura 4K de la memoria GPU
+    }
   }
   document.body.style.overflow = '';
 }

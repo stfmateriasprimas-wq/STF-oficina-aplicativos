@@ -23,12 +23,12 @@
 
   <!-- STF Defensive Resilience & Crash Shield -->
   <script>
-    window.addEventListener('error', function(e) {
+    window.addEventListener('error', function (e) {
       console.warn('[STF Shield] Error interceptado para evitar bloqueo de UI:', e.message || e);
       if (e && e.preventDefault) e.preventDefault();
       return true;
     });
-    window.addEventListener('unhandledrejection', function(e) {
+    window.addEventListener('unhandledrejection', function (e) {
       console.warn('[STF Shield] Promesa no manejada interceptada defensivamente:', e.reason);
       if (e && e.preventDefault) e.preventDefault();
     });
@@ -64,7 +64,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=72">
+  <link rel="stylesheet" href="css/styles.css?v=73">
 </head>
 
 <body>
@@ -186,7 +186,8 @@
         <span id="mobileDrawerThemeIcon"></span>
         <span id="mobileDrawerThemeText">Modo Oscuro</span>
       </button>
-      <button type="button" class="drawer-footer-btn" data-view="manual" onclick="switchViewMobile('manual')" title="Manual de Uso">
+      <button type="button" class="drawer-footer-btn" data-view="manual" onclick="switchViewMobile('manual')"
+        title="Manual de Uso">
         <i data-lucide="book-open"></i>
         <span>Manual</span>
       </button>
@@ -261,7 +262,8 @@
           <span class="nav-btn-label" id="sidebarThemeText">Modo Oscuro</span>
         </button>
         <button type="button" class="nav-btn manual-sidebar-btn" data-view="manual" id="btnSidebarManual"
-          onclick="switchView('manual')" title="Manual de Uso y Centro de Documentación" aria-label="Abrir manual de usuario">
+          onclick="switchView('manual')" title="Manual de Uso y Centro de Documentación"
+          aria-label="Abrir manual de usuario">
           <i data-lucide="book-open"></i>
           <span class="nav-btn-label">Manual de Uso</span>
         </button>
@@ -1938,7 +1940,8 @@
                 <i data-lucide="refresh-cw" id="iconSyncSupport" style="width: 12px; height: 12px;"></i>
                 <span id="textSyncSupport">Sincronizar Planta</span>
               </button>
-              <button type="button" class="btn-sheets-pill" id="btnResetSupportToZero" onclick="resetSupportTicketsToZero()"
+              <button type="button" class="btn-sheets-pill" id="btnResetSupportToZero"
+                onclick="resetSupportTicketsToZero()"
                 title="Restablecer bandeja a 0 registros (Limpiar pruebas de planta)"
                 style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); color: #f87171; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
                 <i data-lucide="trash-2" style="width: 12px; height: 12px;"></i>
@@ -3691,11 +3694,14 @@
           <span id="taskObsModalFooterStatus">Actualizado en tiempo real</span>
         </div>
         <div style="display: flex; gap: 8px; align-items: center;">
-          <button type="button" class="pill-btn danger-btn small-btn btn-modal-delete-task" id="btnTaskObsDeleteTask" style="display: none;" onclick="if (typeof confirmDeleteIntegrationTask === 'function') { confirmDeleteIntegrationTask(currentViewTaskObsId); closeTaskObservationsModal(); }">
+          <button type="button" class="pill-btn danger-btn small-btn btn-modal-delete-task" id="btnTaskObsDeleteTask"
+            style="display: none;"
+            onclick="if (typeof confirmDeleteIntegrationTask === 'function') { confirmDeleteIntegrationTask(currentViewTaskObsId); closeTaskObservationsModal(); }">
             <i data-lucide="trash-2"></i>
             <span>Eliminar Tarea</span>
           </button>
-          <button type="button" class="pill-btn secondary-btn" onclick="closeTaskObservationsModal()">Cerrar Ventana</button>
+          <button type="button" class="pill-btn secondary-btn" onclick="closeTaskObservationsModal()">Cerrar
+            Ventana</button>
         </div>
       </div>
     </div>
@@ -4185,7 +4191,7 @@
   <script src="js/data.js?v=46"></script>
   <script src="js/sheets-sync.js?v=52"></script>
   <script src="js/app.js?v=70"></script>
-  <script src="js/manual.js?v=6"></script>
+  <script src="js/manual.js?v=7"></script>
   <script src="js/mobile-frame.js?v=2"></script>
 </body>
 
