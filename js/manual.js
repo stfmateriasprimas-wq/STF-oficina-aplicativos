@@ -457,27 +457,28 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
   // VISTA DEL SUPER ADMINISTRADOR (OFICINA DE APLICATIVOS)
   return `
     <div class="manual-view-section">
+      <!-- ENCABEZADO BANNER ADMIN -->
       <div class="manual-header-banner">
         <div class="mhb-title-row">
           <div class="mhb-icon-badge"><i data-lucide="layout-dashboard"></i></div>
           <div>
-            <h2>Panel de Control Principal (Dashboard Ejecutivo) · STF GROUP</h2>
+            <h2>Panel de Control Principal (Dashboard Ejecutivo) · Oficina de Aplicativos</h2>
             <p class="mhb-subtitle">
-              Supervisión en tiempo real del portafolio completo (${total} aplicativos), curva acumulada S, auditoría de sprints y asignación de ingenieros.
+              Supervisión en tiempo real del portafolio completo (${allSystems.length || 7} aplicativos), botones de gestión ejecutiva, curva acumulada S, auditoría de sprints y asignación de ingenieros.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Screenshot Real Admin -->
+      <!-- CAPTURA 1.1: HEADER ACTIONS, BARAJA, CURVA S, OBJETIVO Y TALENTO DEV -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/dashboard.png" alt="Dashboard Principal Ejecutivo STF GROUP" class="msc-img" title="Clic para ampliar en tamaño completo" />
-          <div class="msc-badge-overlay">📸 Figura 1.1 · Dashboard Ejecutivo de Administración</div>
+          <img src="assets/manual/dashboard_admin_top.png?v=3" alt="Dashboard Ejecutivo y Barra de Acciones de Administración" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 1.1 · Panel de Control Principal & Barra de Acciones Ejecutivas</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
-            <strong>Figura 1.1:</strong> Vista consolidada del Super Admin con botones <code>+ Nuevo Aplicativo</code>, <code>+ Asignar Tarea</code>, tarjetas de los 5 desarrolladores y métricas globales.
+            <strong>Figura 1.1:</strong> Vista general del Administrador: botones superiores de gestión (<code>+ Nuevo Aplicativo</code>, <code>Asignar Tarea</code>, <code>Reporte Ejecutivo</code>), Baraja interactiva de sistemas, Curva S vs Meta proyectada, Objetivo Trimestral (56.1%) y módulo de Talento de Aplicativos.
           </div>
           <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
@@ -485,51 +486,234 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
         </div>
       </div>
 
-      <!-- Explicación Paso a Paso Admin -->
+      <!-- GUÍA PASO A PASO: FIGURA 1.1 -->
       <div class="manual-guide-block">
-        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Guía Paso a Paso para el Administrador</h3>
+        <h3 class="manual-block-title"><i data-lucide="sliders"></i> Guía Paso a Paso: Botones de Gestión y Control del Administrador</h3>
         <div class="manual-steps-grid">
           <div class="manual-step-card">
             <div class="step-number">01</div>
             <div class="step-body">
-              <h4>Crear un Nuevo Aplicativo</h4>
-              <p>Haz clic en el botón azul superior <code>+ Nuevo Aplicativo</code>. Diligencia el nombre del sistema, marca textil, líder asignado y fecha límite de entrega para darlo de alta en Google Sheets.</p>
+              <h4>Botón "+ Nuevo Aplicativo" (Alta de Sistemas)</h4>
+              <p>Situado en la barra superior azul:</p>
+              <ul>
+                <li>Abre el modal para registrar un nuevo aplicativo en el portafolio fabril de STF GROUP.</li>
+                <li>Permite definir el nombre del sistema, código interno (ej. <code>STF-LAB-03</code>), área técnica (Manufactura, Textil, Talleres, Calidad), desarrollador líder responsable y fecha límite oficial.</li>
+                <li>Al guardar, el sistema crea automáticamente la fila correspondiente en la hoja <code>SISTEMAS_WEB</code> de Google Sheets.</li>
+              </ul>
             </div>
           </div>
 
           <div class="manual-step-card">
             <div class="step-number">02</div>
             <div class="step-body">
-              <h4>Asignar Tareas con Ponderación</h4>
-              <p>Haz clic en <code>+ Asignar Tarea</code>. Selecciona el aplicativo y el desarrollador. El sistema calcula los días vs deadline y envía notificación formal al correo del programador.</p>
+              <h4>Botón "Asignar Tarea" (Distribución de Carga)</h4>
+              <p>Permite asignar requerimientos específicos a los ingenieros:</p>
+              <ul>
+                <li>Selecciona el aplicativo objetivo y el programador responsable (Jose Guzman, Juan David, Esteban, Mocho, Edwin).</li>
+                <li>Asigna el peso porcentual de ponderación de la tarea (ej. <code>15%</code>) y la fecha de entrega oficial.</li>
+                <li>El sistema calcula los días hábiles restantes, programa la tarea en el calendario y envía una notificación automática por correo al ingeniero.</li>
+              </ul>
             </div>
           </div>
 
           <div class="manual-step-card">
             <div class="step-number">03</div>
             <div class="step-body">
-              <h4>Filtrado Instantáneo por Desarrollador</h4>
-              <p>Haz clic sobre cualquiera de las 5 tarjetas de desarrolladores (<em>Jose Guzman, Juan David, Esteban Escobar, Mocho, Edwin Diaz</em>). Todo el dashboard se adaptará para mostrar exclusivamente los sistemas y la curva del ingeniero seleccionado.</p>
+              <h4>Botón "Reporte Ejecutivo" (Descarga de Informe PDF)</h4>
+              <p>Generación formal de informes para gerencia de planta:</p>
+              <ul>
+                <li>Compila instantáneamente un documento PDF corporativo con el balance de salud del portafolio, avances ponderados, estado de sprints y dictámenes de calidad.</li>
+                <li>Incluye la firma oficial de la Dirección de Aplicativos & Proyectos de STF GROUP S.A. listo para imprimir o enviar por correo.</li>
+              </ul>
             </div>
           </div>
 
           <div class="manual-step-card">
             <div class="step-number">04</div>
             <div class="step-body">
-              <h4>Auditoría de Curva S y Desvíos</h4>
-              <p>Monitorea la línea continua de avance real frente a la línea proyectada naranja. Si la línea de avance cae por debajo, toma acciones de reprogramación en el Calendario de Entregas.</p>
+              <h4>Módulo "Talento de Aplicativos & Capacidad Operativa"</h4>
+              <p>Supervisión y control del equipo de ingeniería:</p>
+              <ul>
+                <li><strong>Botón "+ Nuevo Dev":</strong> Permite registrar un nuevo programador en el directorio oficial y habilitar sus credenciales de acceso.</li>
+                <li><strong>Tarjetas de Desarrolladores:</strong> Muestran la capacidad asignada y avance promedio de cada ingeniero. Al hacer clic sobre una tarjeta, todo el dashboard se filtra para mostrar exclusivamente los sistemas y métricas del ingeniero seleccionado.</li>
+                <li><strong>Botón "Ver Ficha Dev":</strong> Abre el expediente técnico del programador activo con sus canales de contacto, estadísticas de calidad y especialidad.</li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- BANNER DE PREVIEW DEV PARA EL ADMIN -->
+      <!-- CAPTURA 1.2: VELOCIDAD DE ENTREGA EN SPRINTS -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/dashboard_admin_sprints.png?v=3" alt="Velocidad de Entrega en Sprints y Comparativa Benchmark" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 1.2 · Velocidad de Entrega en Sprints & Comparativa Benchmark</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 1.2:</strong> Monitoreo ágil de Sprints con filtro por ingeniero o consolidado del equipo, comparativa vs línea de Meta Benchmark (6 mods/mes), tarjetas de récord personal (Octubre · 11 mods) y botón interactivo <code>Calendario</code>.
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- GUÍA PASO A PASO: FIGURA 1.2 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="zap"></i> Guía Paso a Paso: Análisis de Velocidad en Sprints y Productividad</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">05</div>
+            <div class="step-body">
+              <h4>Métricas Clave de Rendimiento Ágil</h4>
+              <p>Auditoría de volumen y ritmo de producción de software:</p>
+              <ul>
+                <li><strong>Módulos Entregados:</strong> Total acumulado en el periodo analizado (ej. <code>43 Módulos · +24.2%</code>).</li>
+                <li><strong>Mes Récord (Pico Personal):</strong> Identifica el mes con mayor entrega de entregables (ej. <code>Octubre · 11 Mods · 183% de la meta</code>).</li>
+                <li><strong>Tiempo Total Invertido:</strong> Horas de trabajo dedicadas y promedio por entrega (ej. <code>300 hrs · 7.0 hrs/entrega · 91% en tiempo</code>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">06</div>
+            <div class="step-body">
+              <h4>Línea de Meta Benchmark (6 Mods / Mes)</h4>
+              <p>Línea horizontal naranja discontinua que establece el estándar de productividad esperado por la Dirección de Aplicativos. Las barras de cada mes muestran si el equipo estuvo en meta (verde), déficit (amarillo) o superávit (azul).</p>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">07</div>
+            <div class="step-body">
+              <h4>El Botón "Calendario" de Medición Personalizada</h4>
+              <p>Junto a los selectores superiores de Sprints, el botón <code>Calendario</code> permite abrir la herramienta avanzada de cálculo de velocidad por rangos de fecha personalizados (explicado en la Figura 1.3).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAPTURA 1.3: MODAL DE MEDICIÓN DE VELOCIDAD POR CALENDARIO -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/dashboard_admin_modal_velocidad.png?v=3" alt="Modal de Auditoría Ágil y Calendario de Medición de Velocidad" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 1.3 · Modal de Auditoría Ágil: Calendario de Medición de Velocidad</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 1.3:</strong> Modal interactivo de Auditoría Ágil: selector de ingeniero, filtros de períodos rápidos, selector visual de fechas con jornada laboral STF (6:00 AM - 1:00 PM) y botón <code>Aplicar Fechas a Velocidad</code>.
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- GUÍA PASO A PASO: FIGURA 1.3 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="calendar"></i> Guía Paso a Paso: Cómo Medir la Velocidad con el Calendario Interactivo</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">08</div>
+            <div class="step-body">
+              <h4>Seleccionar el Desarrollador a Auditar</h4>
+              <p>En el campo superior <strong>"Medir velocidad de:"</strong> selecciona el ingeniero que deseas evaluar (ej. <em>Jhon Eyder (Mocho)</em>) o elige la opción consolidada de todo el equipo.</p>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">09</div>
+            <div class="step-body">
+              <h4>Períodos Rápidos de Selección Inmediata</h4>
+              <p>Usa los botones rápidos para calcular el rango en un solo clic:</p>
+              <ul>
+                <li><code>Últimos 15 días</code> · <code>Últimos 30 días</code></li>
+                <li><code>Este Mes (Octubre)</code> · <code>Mes Anterior (Septiembre)</code></li>
+                <li><code>Últimas 8 semanas</code> · <code>Últimos 3 meses</code></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">10</div>
+            <div class="step-body">
+              <h4>Convención de Jornada STF y Rango de Fechas</h4>
+              <p>El calendario calcula exclusivamente dentro del horario oficial STF:</p>
+              <ul>
+                <li><strong>Turno Oficial:</strong> Lunes a Sábados de 6:00 AM a 1:00 PM (7 horas laborables / día).</li>
+                <li><strong>Domingos y Festivos:</strong> Aparecen bloqueados y marcados en color naranja/rojo como días libres sin penalización de tiempo.</li>
+                <li><strong>Días con Entregas:</strong> Resaltados con punto verde para identificar los días en que el ingeniero liberó módulos con éxito.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">11</div>
+            <div class="step-body">
+              <h4>Aplicar o Restablecer el Cálculo</h4>
+              <p>Una vez seleccionado el rango (ej. <em>01/10/2026 hasta 28/10/2026</em>), haz clic en el botón azul <strong>"Aplicar Fechas a Velocidad"</strong>. La gráfica de Sprints y los KPIs recalcularán al instante las horas efectivas y módulos culminados en ese intervalo. Para volver a la vista mensual regular, pulsa <strong>"Restablecer a Por Mes"</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAPTURA 1.4: TABLA HORIZONTAL DE SISTEMAS EN DESARROLLO -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/dashboard_admin_table.png?v=3" alt="Tabla Horizontal de Sistemas en Desarrollo y Auditoría de Fases" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 1.4 · Tabla Consolidada de Sistemas en Desarrollo & Auditoría de Fases</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 1.4:</strong> Matriz horizontal completa con los 7 sistemas industriales de STF GROUP, líderes asignados, fase técnica en ejecución, barra de avance matemático, estado de cumplimiento y botones de acción <code>Auditar Fases</code>.
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- GUÍA PASO A PASO: FIGURA 1.4 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="table"></i> Guía Paso a Paso: Tabla de Sistemas y Botón "Auditar Fases"</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">12</div>
+            <div class="step-body">
+              <h4>Estructura de la Matriz de Sistemas</h4>
+              <p>Muestra el estado ejecutivo del portafolio en una sola vista:</p>
+              <ul>
+                <li><strong>Aplicativo / Sistema:</strong> Identificador visual con badge de color y código (ej. <code>TDC · TORRE DE CONTROL</code>, <code>LAB · LABORATORIO</code>, <code>GEO</code>, <code>OFA</code>, <code>CAL</code>, <code>TIN</code>, <code>COL</code>).</li>
+                <li><strong>Líder Asignado:</strong> Foto y nombre del ingeniero responsable directo de la entrega.</li>
+                <li><strong>Fase Actual:</strong> Hito técnico en desarrollo activo (ej. <em>3. Desarrollo Backend & Integraciones</em>, <em>2. Arquitectura & Diseño UI/UX</em>, <em>5. Pruebas QA</em>).</li>
+                <li><strong>Avance Ponderado:</strong> Barra de progreso con porcentaje exacto (25%, 5%, 10%, 100%, 80%, 75%, 98%).</li>
+                <li><strong>Estado:</strong> Distintivo de cumplimiento (<em>En Tiempo</em> o <em>Desplegado</em>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">13</div>
+            <div class="step-body">
+              <h4>El Botón "Auditar Fases"</h4>
+              <p>Exclusivo del rol Administrador:</p>
+              <ul>
+                <li>Al hacer clic en <strong>"Auditar Fases"</strong> en cualquiera de las filas, se despliega el modal formal de evaluación técnica.</li>
+                <li>Permite calificar cada una de las 6 fases de ingeniería, asignar el dictamen de calidad QA y autorizar la promoción del sistema hacia <em>Puesta en Planta</em> o <em>En Producción</em>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CALLOUT FINAL ADMIN -->
       <div class="manual-callout callout-admin">
         <div class="callout-icon"><i data-lucide="eye"></i></div>
         <div class="callout-content">
-          <h4>¿Quieres ver exactamente cómo ve esta pantalla tu equipo de desarrollo?</h4>
+          <h4>¿Deseas alternar y consultar la vista de tus Desarrolladores?</h4>
           <p>
-            Puedes pulsar el botón superior <strong>"👁️ Ver como Desarrollador"</strong> en este manual. Verás las capturas reales del panel de Jose Guzman, la velocidad de sprints y el modal de auditoría de fases en modo solo lectura.
+            Recuerda que puedes utilizar en cualquier momento el botón superior <strong>"👁️ Ver como Desarrollador"</strong>. Podrás verificar exactamente la interfaz visual en modo solo lectura que experimentan Jose Guzman, Juan David, Esteban Escobar o Jhon Eyder al consultar sus aplicativos asignados y tareas.
           </p>
         </div>
       </div>
