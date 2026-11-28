@@ -267,7 +267,7 @@
         score: data.score,
         daysDifference: data.daysDifference || 0,
         pointsAdded: data.pointsAdded || 0,
-        evaluator: data.evaluator || 'Super Admin (Jefe TI)',
+        evaluator: data.evaluator || 'Super Admin (Oficina de Aplicativos)',
         notes: data.notes || ''
       };
 
@@ -367,7 +367,7 @@
     },
 
     /**
-     * Alias directo para sincronizar las 5 hojas maestras desde el Centro de Gobierno TI
+     * Alias directo para sincronizar las 5 hojas maestras desde el Centro de Gobierno de Aplicativos
      */
     async pushFullState() {
       return await this.syncFullState(window.appState);
@@ -1483,7 +1483,7 @@
             id: newAppId,
             code: 'STF-OF-00',
             name: 'OFICINA - APLICATIVOS',
-            category: 'Gestión TI & Control',
+            category: 'Gestión de Aplicativos & Control',
             description: 'Sistema OFICINA - APLICATIVOS de STF GROUP.',
             devId: 'dev_jg',
             deadline: '2026-12-30',

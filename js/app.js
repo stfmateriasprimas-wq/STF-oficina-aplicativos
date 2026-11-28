@@ -443,7 +443,7 @@ let velocityChartInstance = null;
 // Contexto operacional e industrial de cada sistema en la cadena productiva de STF GROUP
 const STF_INDUSTRIAL_CONTEXT = {
   app_torre: {
-    plantArea: 'Control Central TI',
+    plantArea: 'Control Central de Aplicativos',
     plantRole: 'Supervisión Operativa & KPIs en Tiempo Real',
     qaScore: '98.5% AQL',
     qaStatus: 'Certificado en Planta',
@@ -485,7 +485,7 @@ const STF_INDUSTRIAL_CONTEXT = {
     qaColor: '#059669'
   },
   app_oficina: {
-    plantArea: 'Gestión TI & Control',
+    plantArea: 'Gestión de Aplicativos & Control',
     plantRole: 'Supervisión Central de Software & Despliegues',
     qaScore: '100% Auditado',
     qaStatus: 'En Puesta en Planta (Prueba)',
@@ -667,7 +667,7 @@ function syncDynamicSelects() {
     repDevSel.innerHTML = `<option value="all">🌐 Todos los Desarrolladores (Informe Global de Portafolio)</option>` +
       devs.map(d => {
         const isAdm = d.role === 'Admin' || d.roleType === 'Admin' || d.id === 'dev_ediaz';
-        return `<option value="${d.id}">${d.name} (${isAdm ? 'Director TI / Admin' : (d.role || 'Desarrollador')})</option>`;
+        return `<option value="${d.id}">${d.name} (${isAdm ? 'Director de Aplicativos / Admin' : (d.role || 'Desarrollador')})</option>`;
       }).join('');
     if ([...repDevSel.options].some(o => o.value === prevVal)) {
       repDevSel.value = prevVal;
@@ -1312,7 +1312,7 @@ function getNotificationsData() {
             tagColor: tagColor,
             tagBg: tagBg,
             title: isResched ? `⏰ Cambio de Hora: ${task.name}` : `Observación: ${task.name}`,
-            sub: `${obs.author || 'Super Admin TI'}: "${obs.text}"`,
+            sub: `${obs.author || 'Super Administrador de Aplicativos'}: "${obs.text}"`,
             time: obs.date || 'Reciente',
             action: () => {
               if (typeof switchMainTab === 'function') switchMainTab('view-tasks');
@@ -1382,7 +1382,7 @@ function getNotificationsData() {
           tagColor: '#B91C1C',
           tagBg: '#FECACA',
           title: `Vencimiento: ${task.name}`,
-          sub: `Superó el plazo fijado por el Jefe TI (${diag.countdownText})`,
+          sub: `Superó el plazo fijado por el Dirección de Aplicativos (${diag.countdownText})`,
           time: 'Urgente',
           action: () => openSystemDetailModal(task.appId)
         });
@@ -1659,7 +1659,7 @@ function applyRoleBasedUI() {
   const teamSubtext = document.querySelector('.quick-team-card .card-subtext');
   if (btnAddDev) btnAddDev.style.display = isAdmin ? '' : 'none';
   if (teamPretitle) {
-    teamPretitle.textContent = isAdmin ? 'Talento TI & Capacidad Operativa' : 'Mi Perfil Técnico & Carga Operativa';
+    teamPretitle.textContent = isAdmin ? 'Talento de Aplicativos & Capacidad Operativa' : 'Mi Perfil Técnico & Carga Operativa';
   }
   if (teamTitle) {
     teamTitle.textContent = isAdmin ? 'Equipo de Desarrollo' : 'Mi Ficha Técnica & Sistemas a Cargo';
@@ -1709,7 +1709,7 @@ function applyRoleBasedUI() {
   if (btnNewInt) btnNewInt.style.display = isAdmin ? '' : 'none';
   if (intShieldPill) {
     intShieldPill.innerHTML = isAdmin
-      ? `<i data-lucide="shield-check"></i><span>Control de Supervisión · Super Admin (Jefe TI)</span>`
+      ? `<i data-lucide="shield-check"></i><span>Control de Supervisión · Super Admin (Oficina de Aplicativos)</span>`
       : `<i data-lucide="code-2"></i><span>Mis Entregas Operativas · Desarrollador (${session.name})</span>`;
   }
   if (intTitle) {
@@ -1729,7 +1729,7 @@ function applyRoleBasedUI() {
   const obsSub = document.getElementById('obsSectionSubtitle');
   if (obsBadge) {
     obsBadge.textContent = isAdmin
-      ? 'Bitácora Operativa & Trazabilidad TI'
+      ? 'Bitácora Operativa & Trazabilidad de Aplicativos'
       : `Mi Bitácora de Tareas · ${session.name}`;
   }
   if (obsTitle) {
@@ -2835,7 +2835,7 @@ function updateQuickDevStrip() {
   if (nameEl) nameEl.textContent = dev.name;
   if (roleEl) {
     if (isGlobalView) {
-      roleEl.textContent = `🛡️ Director TI / Admin · Supervisión Total (${assigned.length} Sistemas)`;
+      roleEl.textContent = `🛡️ Director de Aplicativos / Admin · Supervisión Total (${assigned.length} Sistemas)`;
     } else if (dev.id === 'dev_ediaz') {
       roleEl.textContent = `🛡️ Admin & Desarrollo · ${assigned.length} Sistema a Cargo (${assigned.map(a => a.name).join(', ')})`;
     } else {
@@ -5335,7 +5335,7 @@ function openSystemDetailModal(appId) {
         <img src="${dev.avatar}" alt="${dev.name}" id="modalSysDevImg" class="mini-avatar">
         <div class="s-user-meta">
           <strong id="modalSysDevName">${dev.name}</strong>
-          <span class="s-sub-hint">${dev.role === 'Admin' ? 'Director TI' : 'Ingeniero Responsable'}</span>
+          <span class="s-sub-hint">${dev.role === 'Admin' ? 'Director de Aplicativos' : 'Ingeniero Responsable'}</span>
         </div>
       `;
     }
@@ -5377,7 +5377,7 @@ function openSystemDetailModal(appId) {
       noticeEl.innerHTML = `
         <div style="display:flex; align-items:center; gap:8px; width:100%; background:#F8FAFC; border:1px solid #CBD5E1; padding:9px 13px; border-radius:12px; margin-bottom:14px; color:#334155; font-size:12px; font-weight:600;">
           <i data-lucide="eye" style="width:16px; height:16px; color:#3B82F6; flex-shrink:0;"></i>
-          <span><strong>Modo Visual (Solo Lectura):</strong> Visualización del ciclo de desarrollo. Los avances y fases son auditados y aprobados exclusivamente por la Dirección TI.</span>
+          <span><strong>Modo Visual (Solo Lectura):</strong> Visualización del ciclo de desarrollo. Los avances y fases son auditados y aprobados exclusivamente por la Dirección de Aplicativos.</span>
         </div>
       `;
     } else {
@@ -6339,7 +6339,7 @@ function updateExecutiveReportPreview() {
   const dateTo = document.getElementById('repDateTo')?.value || '2026-10-23';
   const taskScope = document.getElementById('repFilterTaskScope')?.value || 'all';
   const signerName = document.getElementById('repSignerName')?.value || 'Ing. Edwin Díaz';
-  const signerRole = document.getElementById('repSignerRole')?.value || 'Director de TI & Proyectos Tecnológicos · STF GROUP S.A.';
+  const signerRole = document.getElementById('repSignerRole')?.value || 'Director de Aplicativos & Proyectos Tecnológicos · STF GROUP S.A.';
 
   const selectedDevObj = devId === 'all' ? null : getDeveloperById(devId);
   const isAdminDev = selectedDevObj && (selectedDevObj.role === 'Admin' || selectedDevObj.id === 'dev_ediaz');
@@ -6351,7 +6351,7 @@ function updateExecutiveReportPreview() {
   }
   if (devId !== 'all') {
     if (isAdminDev) {
-      // Como Director de TI y Administrador, supervisa todo el portafolio corporativo
+      // Como Director de Aplicativos y Administrador, supervisa todo el portafolio corporativo
       filteredApps = appState.applications.slice();
     } else {
       filteredApps = filteredApps.filter(a =>
@@ -6437,7 +6437,7 @@ function updateExecutiveReportPreview() {
   let devScopeText = 'Portafolio General (Equipo de Desarrollo)';
   if (selectedDevObj) {
     devScopeText = isAdminDev
-      ? `${selectedDevObj.name} (Director de TI · Supervisión Global)`
+      ? `${selectedDevObj.name} (Director de Aplicativos · Supervisión Global)`
       : `${selectedDevObj.name} (${selectedDevObj.role})`;
   }
 
@@ -6461,7 +6461,7 @@ function updateExecutiveReportPreview() {
       <div class="rep-clean-brand">
         <h1 class="rep-brand-company-title">STF GROUP S.A.</h1>
         <div class="rep-brand-direction">DIRECCIÓN CORPORATIVA DE TECNOLOGÍA & TRANSFORMACIÓN DIGITAL</div>
-        <div class="rep-brand-division">División de Ingeniería de Software · Control Operativo de Plantas & Auditoría TI</div>
+        <div class="rep-brand-division">División de Ingeniería de Software · Control Operativo de Plantas & Auditoría de Aplicativos</div>
       </div>
       <div class="rep-clean-meta">
         <div class="rep-meta-row"><strong>Folio Oficial:</strong> <span class="rep-meta-folio">${folioCode}</span></div>
@@ -6493,7 +6493,7 @@ function updateExecutiveReportPreview() {
       </div>
       <div class="rep-param-col">
         <span class="rep-param-tag">CLASIFICACIÓN</span>
-        <span class="rep-param-data">Uso Oficial · Auditoría TI</span>
+        <span class="rep-param-data">Uso Oficial · Auditoría de Aplicativos</span>
       </div>
     </div>
 
@@ -6532,7 +6532,7 @@ function updateExecutiveReportPreview() {
         <img src="${selectedDevObj.avatar}" alt="${selectedDevObj.name}" class="rep-dev-avatar">
         <div class="rep-dev-details">
           <div class="rep-dev-name">${selectedDevObj.name}</div>
-          <div class="rep-dev-submeta">${isAdminDev ? 'Director Corporativo de TI & Proyectos de Software' : selectedDevObj.role} · ${selectedDevObj.email}</div>
+          <div class="rep-dev-submeta">${isAdminDev ? 'Director Corporativo de Aplicativos & Proyectos de Software' : selectedDevObj.role} · ${selectedDevObj.email}</div>
           <div class="rep-dev-extra">
             ${isAdminDev ? 'Supervisión integral de las 6 líneas de software de STF GROUP.' : `${filteredApps.length} Sistema(s) corporativo(s) a su cargo.`}
           </div>
@@ -6689,7 +6689,7 @@ function updateExecutiveReportPreview() {
     `;
   }
 
-  // Dictamen Técnico Oficial de la Dirección de TI
+  // Dictamen Técnico Oficial de la Dirección de Aplicativos
   let dictumText = '';
   if (slaScore >= 93 && avgAppProgress >= 65) {
     dictumText = `El departamento de Ingeniería y Transformación Digital de STF GROUP presenta un desempeño óptimo con un índice de efectividad del ${slaScore}% y un avance ponderado del ${avgAppProgress}%. Los sistemas auditados cumplen rigurosamente con los estándares de estabilidad técnica, trazabilidad en planta y diseño responsive, garantizando la continuidad operativa y la entrega oportuna para el cierre del ciclo de desarrollo.`;
@@ -6700,7 +6700,7 @@ function updateExecutiveReportPreview() {
   html += `
     <!-- Caja Ejecutiva del Dictamen de Dirección -->
     <div class="rep-conclusions-box">
-      <div class="rep-conclusions-title">Dictamen Oficial de la Dirección de TI:</div>
+      <div class="rep-conclusions-title">Dictamen Oficial de la Dirección de Aplicativos:</div>
       <p class="rep-conclusions-text">${dictumText}</p>
     </div>
 
@@ -7362,7 +7362,7 @@ function renderIntegrationsList(filter = activeIntFilter) {
         if (isEvaluated) {
           actionHtml = `
             ${viewObsBtnHtml}
-            <div class="evaluated-friendly-card-action" onclick="openEvaluateIntegrationModal('${item.id}')" title="Clic para revisar dictamen técnico y notas del Jefe TI">
+            <div class="evaluated-friendly-card-action" onclick="openEvaluateIntegrationModal('${item.id}')" title="Clic para revisar dictamen técnico y notas de la Dirección de Aplicativos">
               <div class="eval-action-badge">
                 <i data-lucide="check" style="width: 13px; height: 13px;"></i>
               </div>
@@ -7396,7 +7396,7 @@ function renderIntegrationsList(filter = activeIntFilter) {
         if (isEvaluated) {
           actionHtml = `
             ${viewTaskBtn}
-            <div class="evaluated-friendly-card-action" onclick="openEvaluateIntegrationModal('${item.id}')" title="Clic para revisar dictamen técnico y notas del Jefe TI">
+            <div class="evaluated-friendly-card-action" onclick="openEvaluateIntegrationModal('${item.id}')" title="Clic para revisar dictamen técnico y notas de la Dirección de Aplicativos">
               <div class="eval-action-badge">
                 <i data-lucide="check" style="width: 13px; height: 13px;"></i>
               </div>
@@ -8069,7 +8069,7 @@ function handleConfirmEvaluation() {
       score: overallQuality,
       daysDifference: diag.daysRemaining,
       pointsAdded: pointsAdded,
-      evaluator: 'Super Admin (Jefe TI)',
+      evaluator: 'Super Admin (Oficina de Aplicativos)',
       notes: notes || `Estabilidad: ${vStab}%, Usabilidad: ${vUsab}%, QA: ${vQA}%`
     });
     window.SheetsSync.syncFullState(appState);
@@ -8346,7 +8346,7 @@ function renderTaskObservationsFeed() {
           <div class="obs-footer-left">
             <span class="obs-author-tag">
               <i data-lucide="user-check"></i>
-              <span>Registrado por: <strong>${obs.author || 'Super Admin TI'}</strong></span>
+              <span>Registrado por: <strong>${obs.author || 'Super Administrador de Aplicativos'}</strong></span>
             </span>
             <span class="obs-severity-pill sev-${sev}">${sevLabel}</span>
           </div>
@@ -8555,7 +8555,7 @@ function handleSaveObservation(event) {
 
   const session = getLoggedSessionUser();
   const isAdmin = isCurrentSessionAdmin();
-  const authorName = isAdmin ? 'Super Admin (Jefe TI)' : session.name;
+  const authorName = isAdmin ? 'Super Admin (Oficina de Aplicativos)' : session.name;
 
   // Formato de fecha actual YYYY-MM-DD HH:mm
   const now = new Date();
@@ -8884,7 +8884,7 @@ function renderTaskObservationsModalContent(taskId) {
                 </div>
                 <div>
                   <span class="task-obs-author-name">${obs.author || dev.name}</span>
-                  <span class="task-obs-author-role">${obs.role || (obs.author?.includes('Admin') ? 'Super Admin (Jefe TI)' : 'Desarrollador')}</span>
+                  <span class="task-obs-author-role">${obs.role || (obs.author?.includes('Admin') ? 'Super Admin (Oficina de Aplicativos)' : 'Desarrollador')}</span>
                 </div>
               </div>
               <div class="task-obs-item-meta">
@@ -8917,9 +8917,9 @@ function renderTaskObservationsModalContent(taskId) {
   const shieldPill = document.querySelector('#modalTaskObservations .super-admin-shield-pill');
   if (shieldPill) {
     if (isCurrentSessionAdmin()) {
-      shieldPill.innerHTML = `<i data-lucide="shield-check"></i><span>Super Admin TI · Bitácora & Novedades de Tarea</span>`;
+      shieldPill.innerHTML = `<i data-lucide="shield-check"></i><span>Super Administrador de Aplicativos · Bitácora & Novedades de Tarea</span>`;
     } else {
-      shieldPill.innerHTML = `<i data-lucide="code-2"></i><span>Desarrollador TI · Requerimientos & Bitácora de Tarea</span>`;
+      shieldPill.innerHTML = `<i data-lucide="code-2"></i><span>Desarrollador de Aplicativos · Requerimientos & Bitácora de Tarea</span>`;
     }
   }
 
@@ -8930,7 +8930,7 @@ function renderTaskObservationsModalContent(taskId) {
       addNoteBtn.title = 'Añadir nota, acuerdo o instrucción técnica';
     } else {
       addNoteBtn.innerHTML = `<i data-lucide="message-square-plus"></i><span>+ Reportar Avance / Novedad</span>`;
-      addNoteBtn.title = 'Reportar avance o novedad técnica hacia el Jefe TI';
+      addNoteBtn.title = 'Reportar avance o novedad técnica hacia la Dirección de Aplicativos';
     }
   }
 
@@ -9259,10 +9259,10 @@ function setupRealtimeTaskSync() {
               triggerNotificationAlert({
                 title: `⚡ ¡Nueva Tarea Asignada!`,
                 desc: `"${data.task.name}" en ${data.task.appName || 'tu sistema'}. Plazo: ${data.task.deadline || 'Definido'} (${data.task.weight}% peso).`,
-                badge: 'Asignación Jefe TI'
+                badge: 'Asignación Dirección de Aplicativos'
               });
             } else if (typeof showToast === 'function') {
-              showToast(`⚡ ¡Nueva tarea asignada por el Jefe TI: "${data.task.name}" (${data.task.weight}%)!`, 'success');
+              showToast(`⚡ ¡Nueva tarea asignada por el Dirección de Aplicativos: "${data.task.name}" (${data.task.weight}%)!`, 'success');
             }
           }
 
@@ -9325,7 +9325,7 @@ function setupRealtimeTaskSync() {
               triggerNotificationAlert({
                 title: `💬 Nota en Tarea: ${data.taskName}`,
                 desc: `${data.author}: "${data.text.length > 70 ? data.text.substring(0, 70) + '...' : data.text}"`,
-                badge: 'Bitácora TI'
+                badge: 'Bitácora de Aplicativos'
               });
             }
           } else if (isAdmin && data.author && !data.author.toLowerCase().includes('admin')) {
@@ -9848,7 +9848,7 @@ function switchView(viewName) {
   // Bloquear acceso a configuraciones exclusivas de Super Admin para desarrolladores
   if (!isAdmin && viewName === 'settings') {
     if (typeof showToast === 'function') {
-      showToast('⚠️ Acceso reservado para el Super Administrador (Jefe TI).', 'warning');
+      showToast('⚠️ Acceso reservado para el Super Administrador (Oficina de Aplicativos).', 'warning');
     }
     viewName = 'dashboard';
   }
@@ -9943,7 +9943,7 @@ function switchView(viewName) {
     if (subtitleEl) {
       subtitleEl.textContent = isAdmin
         ? 'Control de supervisión, cálculo dinámico de días transcurridos vs deadline y auditoría técnica de efectividad.'
-        : 'Seguimiento de tareas asignadas por el Jefe TI, plazos de entrega y dictamen de efectividad técnica.';
+        : 'Seguimiento de tareas asignadas por el Dirección de Aplicativos, plazos de entrega y dictamen de efectividad técnica.';
     }
     renderIntegrationsList();
   } else if (viewName === 'calendar') {
@@ -9955,7 +9955,7 @@ function switchView(viewName) {
     if (subtitleEl) {
       subtitleEl.textContent = isAdmin
         ? 'Supervisión interactiva de fechas límite de entrega, reprogramación por arrastre y sincronización con la jornada laboral STF (Lun-Sáb 6am-1pm).'
-        : 'Tus entregas programadas, plazos oficiales del Jefe TI y reprogramación interactiva de tareas asignadas.';
+        : 'Tus entregas programadas, plazos oficiales de la Dirección de Aplicativos y reprogramación interactiva de tareas asignadas.';
     }
     calDeliveryViewMode = 'month';
     calDeliveryDevFilter = 'all';
@@ -11120,7 +11120,7 @@ async function handleCreateDeveloperSubmit(e) {
   const idPassword = passwordInput?.value.trim();
   const role = roleSelect?.value || 'desarrollador';
   const email = emailInput?.value.trim() || '';
-  const roleTitle = roleTitleInput?.value.trim() || (role === 'Admin' ? 'Líder TI & Admin' : 'Desarrollador de Software');
+  const roleTitle = roleTitleInput?.value.trim() || (role === 'Admin' ? 'Líder de Aplicativos & Admin' : 'Desarrollador de Software');
   const avatar = avatarInput?.value || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120';
 
   if (!name || !username || !idPassword) {
@@ -11799,7 +11799,7 @@ function renderAnalyticsView() {
       },
       {
         id: 'area_ti',
-        name: 'Torre Control & TI',
+        name: 'Torre de Control & Aplicativos',
         category: 'Desarrollo Grupal',
         anchorApp: 'TORRE DE CONTROL',
         iconColor: '#6366F1'
@@ -11942,7 +11942,7 @@ function renderAnalyticsView() {
 }
 
 // ==========================================================================
-// VIEW 6: CENTRO INTEGRAL DE GOBIERNO TI & PARÁMETROS OPERATIVOS (4 CUADRANTES)
+// VIEW 6: CENTRO INTEGRAL DE GOBIERNO DE APLICATIVOS & PARÁMETROS OPERATIVOS (4 CUADRANTES)
 // ==========================================================================
 
 const STF_PHASE_PALETTE = ['#4E65FF', '#7C3AED', '#2563EB', '#0EA5E9', '#10B981', '#F59E0B'];
@@ -12154,9 +12154,9 @@ function saveGovernancePhaseWeights(isReset = false) {
   if (window.SheetsSync) {
     window.SheetsSync.logSystemUpdate({
       eventType: 'CONFIGURACION_SDLC',
-      appName: 'Gobernanza TI',
+      appName: 'Gobernanza de Aplicativos',
       description: `Ponderación de las 6 fases actualizada a: ${weights.join('% / ')}% (Total 100%)`,
-      developer: 'Super Admin (Jefe TI)'
+      developer: 'Super Admin (Oficina de Aplicativos)'
     });
     window.SheetsSync.syncFullState(appState);
   }
@@ -12233,9 +12233,9 @@ function saveGovernanceBenchmarks() {
   if (window.SheetsSync) {
     window.SheetsSync.logSystemUpdate({
       eventType: 'CONFIGURACION_METAS_SLA',
-      appName: 'Gobernanza TI',
+      appName: 'Gobernanza de Aplicativos',
       description: `Metas actualizadas: ${monthly} Mods/Mes · ${weekly} Mods/Sem · Meta Q4: ${quarterly}% · Alerta SLA: ${slaDays} días`,
-      developer: 'Super Admin (Jefe TI)'
+      developer: 'Super Admin (Oficina de Aplicativos)'
     });
   }
   showToast(`✅ Benchmarks actualizados: ${monthly} Mods/Mes · ${weekly} Mods/Sem · Meta Q4: ${quarterly}%.`);
@@ -12893,7 +12893,7 @@ function renderHorizontalSystemCardHtml(app, refDate, isAdmin) {
         `;
       } else {
         stageActionBtnHtml = `
-          <button type="button" class="h-stage-btn btn-stage-yellow" onclick="handlePromoteDisabledClick(event, '${escapeHtml(app.name)}', ${completedPhases}, ${totalPhases}, false)" title="100% completado. Pendiente de envío a Puesta en Planta por Dirección TI">
+          <button type="button" class="h-stage-btn btn-stage-yellow" onclick="handlePromoteDisabledClick(event, '${escapeHtml(app.name)}', ${completedPhases}, ${totalPhases}, false)" title="100% completado. Pendiente de envío a Puesta en Planta por Dirección de Aplicativos">
             <i data-lucide="clock"></i>
             <span>Puesta en Planta</span>
           </button>
@@ -13040,7 +13040,7 @@ function handlePromoteToPlantTest(appId, event) {
   if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
 
   if (!isCurrentSessionAdmin()) {
-    showToast('⚠️ Solo la Dirección TI (Admin) puede autorizar el paso a Puesta en Planta.', 'warning');
+    showToast('⚠️ Solo la Dirección de Aplicativos (Admin) puede autorizar el paso a Puesta en Planta.', 'warning');
     return;
   }
 
@@ -13138,7 +13138,7 @@ function handlePromoteToProduction(appId, event) {
   if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
 
   if (!isCurrentSessionAdmin()) {
-    showToast('⚠️ Solo la Dirección TI (Admin) puede autorizar el paso a Producción.', 'warning');
+    showToast('⚠️ Solo la Dirección de Aplicativos (Admin) puede autorizar el paso a Producción.', 'warning');
     return;
   }
 
@@ -13228,7 +13228,7 @@ function handlePromoteDisabledClick(event, appName, completed, total, isAdmin) {
   if (isAdmin) {
     showToast(`🔒 "${appName}": Requiere completar el 100% de las fases de desarrollo (${completed}/${total} completadas) para habilitar el paso a Puesta en Planta. Haz clic en "Auditar" para certificar las fases restantes.`, 'info');
   } else {
-    showToast(`ℹ️ "${appName}": En desarrollo activo (${completed}/${total} fases). El paso a Puesta en Planta será aprobado por la Dirección TI al cumplir el 100%.`, 'info');
+    showToast(`ℹ️ "${appName}": En desarrollo activo (${completed}/${total} fases). El paso a Puesta en Planta será aprobado por la Dirección de Aplicativos al cumplir el 100%.`, 'info');
   }
 }
 
@@ -14046,7 +14046,7 @@ function renderCalendarDayGrid(container, currentDate, refDate) {
 function handleCalendarDragStart(e, taskId) {
   if (!isCurrentSessionAdmin()) {
     if (e && typeof e.preventDefault === 'function') e.preventDefault();
-    showToast('⚠️ Solo la Dirección TI (Admin) puede mover reuniones en el calendario.', 'warning');
+    showToast('⚠️ Solo la Dirección de Aplicativos (Admin) puede mover reuniones en el calendario.', 'warning');
     return false;
   }
   draggedTaskId = taskId;
@@ -14085,7 +14085,7 @@ function handleCalendarDrop(e, targetDateStr, targetHour) {
   if (col) col.classList.remove('drag-over');
 
   if (!isCurrentSessionAdmin()) {
-    showToast('⚠️ Solo la Dirección TI (Admin) puede reprogramar y mover reuniones.', 'warning');
+    showToast('⚠️ Solo la Dirección de Aplicativos (Admin) puede reprogramar y mover reuniones.', 'warning');
     return;
   }
 
@@ -14126,7 +14126,7 @@ function handleMoveTaskToDate(taskId, targetDateStr, targetTimeStr) {
   if (!appState || !Array.isArray(appState.integrations)) return;
 
   if (!isCurrentSessionAdmin()) {
-    showToast('⚠️ Solo la Dirección TI (Admin) puede reprogramar y mover reuniones.', 'warning');
+    showToast('⚠️ Solo la Dirección de Aplicativos (Admin) puede reprogramar y mover reuniones.', 'warning');
     return;
   }
 
@@ -14173,17 +14173,17 @@ function handleMoveTaskToDate(taskId, targetDateStr, targetTimeStr) {
   let notifSub = '';
 
   if (dateChanged && timeChanged) {
-    rescheduleObsText = `⏰ Reunión reprogramada por Dirección TI: Nueva cita el ${formatShortDate(newDate)} a las ${formatTime12h(newTime)} (Antes: ${formatShortDate(oldDate)} a las ${formatTime12h(oldTime)}).`;
+    rescheduleObsText = `⏰ Reunión reprogramada por Dirección de Aplicativos: Nueva cita el ${formatShortDate(newDate)} a las ${formatTime12h(newTime)} (Antes: ${formatShortDate(oldDate)} a las ${formatTime12h(oldTime)}).`;
     notifTitle = `⏰ Cambio de Hora y Fecha: ${task.name}`;
-    notifSub = `Dirección TI reprogramó tu reunión de entrega para el ${formatShortDate(newDate)} a las ${formatTime12h(newTime)} (${app.name}). Prepárate para la sustentación.`;
+    notifSub = `Dirección de Aplicativos reprogramó tu reunión de entrega para el ${formatShortDate(newDate)} a las ${formatTime12h(newTime)} (${app.name}). Prepárate para la sustentación.`;
   } else if (timeChanged) {
-    rescheduleObsText = `⏰ Hora de reunión reprogramada por Dirección TI: Nueva hora ${formatTime12h(newTime)} (Antes: ${formatTime12h(oldTime)}) para la entrega del ${formatShortDate(newDate)}.`;
+    rescheduleObsText = `⏰ Hora de reunión reprogramada por Dirección de Aplicativos: Nueva hora ${formatTime12h(newTime)} (Antes: ${formatTime12h(oldTime)}) para la entrega del ${formatShortDate(newDate)}.`;
     notifTitle = `⏰ Cambio de Hora de Reunión: ${task.name}`;
-    notifSub = `Dirección TI reprogramó tu reunión de entrega para hoy a las ${formatTime12h(newTime)} (Antes: ${formatTime12h(oldTime)}) en ${app.name}.`;
+    notifSub = `Dirección de Aplicativos reprogramó tu reunión de entrega para hoy a las ${formatTime12h(newTime)} (Antes: ${formatTime12h(oldTime)}) en ${app.name}.`;
   } else {
     rescheduleObsText = `📅 Fecha de entrega reprogramada en el Calendario oficial STF: del ${formatShortDate(oldDate)} al ${formatShortDate(newDate)} (${formatTime12h(newTime)}).`;
     notifTitle = `📅 Cambio de Fecha: ${task.name}`;
-    notifSub = `Dirección TI reprogramó la fecha de entrega para el ${formatShortDate(newDate)} a las ${formatTime12h(newTime)} (${app.name}).`;
+    notifSub = `Dirección de Aplicativos reprogramó la fecha de entrega para el ${formatShortDate(newDate)} a las ${formatTime12h(newTime)} (${app.name}).`;
   }
 
   const rescheduleObsId = `obs_resched_${Date.now()}`;
@@ -14192,7 +14192,7 @@ function handleMoveTaskToDate(taskId, targetDateStr, targetTimeStr) {
   if (!Array.isArray(task.observations)) task.observations = [];
   task.observations.unshift({
     id: rescheduleObsId,
-    author: session.name || 'Jefe TI (Edwin Diaz)',
+    author: session.name || 'Dirección de Aplicativos (Edwin Diaz)',
     role: session.role || 'Admin',
     date: timestampStr,
     text: rescheduleObsText,
@@ -14257,7 +14257,7 @@ function handleMoveTaskToDate(taskId, targetDateStr, targetTimeStr) {
       window.SheetsSync.logTaskObservation({
         date: timestampStr,
         appName: app.name || 'Sistema',
-        developer: session.name || 'Dirección TI',
+        developer: session.name || 'Dirección de Aplicativos',
         taskName: task.name,
         impact: 'ALTO',
         observation: rescheduleObsText,
@@ -14281,7 +14281,7 @@ function openRescheduleMeetingModal(taskId, event) {
   if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
 
   if (!isCurrentSessionAdmin()) {
-    showToast('⚠️ Solo la Dirección TI (Admin) puede reprogramar y mover reuniones.', 'warning');
+    showToast('⚠️ Solo la Dirección de Aplicativos (Admin) puede reprogramar y mover reuniones.', 'warning');
     return;
   }
 
@@ -14361,7 +14361,7 @@ function updateQuickReschedChipActive(timeStr) {
 
 function submitRescheduleMeetingModal() {
   if (!isCurrentSessionAdmin()) {
-    showToast('⚠️ Solo la Dirección TI (Admin) puede reprogramar reuniones.', 'warning');
+    showToast('⚠️ Solo la Dirección de Aplicativos (Admin) puede reprogramar reuniones.', 'warning');
     return;
   }
 
@@ -14666,7 +14666,7 @@ function renderSupportView() {
 
   if (isAdmin) {
     if (shieldPill) shieldPill.style.background = 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)';
-    if (shieldText) shieldText.textContent = 'Atención Técnica de Planta · Super Admin (Jefe TI)';
+    if (shieldText) shieldText.textContent = 'Atención Técnica de Planta · Super Admin (Oficina de Aplicativos)';
     if (sectionTitle) {
       if (currentSupportDevFilter !== 'all') {
         const filterDev = (appState.developers || []).find(d => d.id === currentSupportDevFilter);

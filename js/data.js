@@ -205,7 +205,7 @@ const STF_REAL_DATA = {
       id: "app_oficina",
       code: "STF-OF-00",
       name: "OFICINA - APLICATIVOS",
-      category: "Gestión TI & Control",
+      category: "Gestión de Aplicativos & Control",
       description: "Plataforma central de supervisión, métricas de ingeniería, control de sprints y despliegues web para STF GROUP.",
       devId: "dev_jg",
       deadline: "2026-12-30",

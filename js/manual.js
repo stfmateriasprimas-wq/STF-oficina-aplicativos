@@ -83,7 +83,7 @@ function renderManualNativeView() {
       <div class="manual-top-left">
         <div class="manual-role-badge ${isAdminView ? 'role-admin' : 'role-dev'}">
           <i data-lucide="${isAdminView ? 'shield-check' : 'code-2'}"></i>
-          <span>${isAdminView ? '👑 MODO ADMINISTRADOR (Jefe TI)' : `💻 MODO DESARROLLADOR (${activeDev ? activeDev.name : 'Ingeniero'})`}</span>
+          <span>${isAdminView ? '👑 MODO ADMINISTRADOR (Oficina de Aplicativos)' : `💻 MODO DESARROLLADOR (${activeDev ? activeDev.name : 'Ingeniero'})`}</span>
         </div>
         <div class="manual-session-meta">
           <span class="manual-user-chip">
@@ -315,7 +315,7 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
                 <ul>
                   <li>Haz clic en cada pestaña para conmutar el sistema activo en pantalla.</li>
                   <li>El botón del <strong>ojo azul</strong> te permite abrir de inmediato el desglose de fases.</li>
-                  <li>Muestra el nivel de prioridad (*Alta / Media / Baja*) y la fecha límite oficial pactada con Jefatura TI.</li>
+                  <li>Muestra el nivel de prioridad (*Alta / Media / Baja*) y la fecha límite oficial pactada con Dirección de Aplicativos.</li>
                 </ul>
               </div>
             </div>
@@ -446,7 +446,7 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
           <div class="callout-content">
             <h4>Modo Visual (Solo Lectura) para Desarrolladores</h4>
             <p>
-              Como se indica en el banner superior del modal: <em>"Visualización del ciclo de desarrollo. Los avances y fases son auditados y aprobados exclusivamente por la Dirección TI."</em> Si completas un entregable, debes reportarlo al Jefe TI para que asigne el dictamen QA correspondiente y el porcentaje se refleje en Google Sheets.
+              Como se indica en el banner superior del modal: <em>"Visualización del ciclo de desarrollo. Los avances y fases son auditados y aprobados exclusivamente por la Dirección de Aplicativos."</em> Si completas un entregable, debes reportarlo a la Dirección de Aplicativos para que asigne el dictamen QA correspondiente y el porcentaje se refleje en Google Sheets.
             </p>
           </div>
         </div>
@@ -454,7 +454,7 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
     `;
   }
 
-  // VISTA DEL SUPER ADMINISTRADOR (JEFE TI)
+  // VISTA DEL SUPER ADMINISTRADOR (OFICINA DE APLICATIVOS)
   return `
     <div class="manual-view-section">
       <div class="manual-header-banner">
@@ -709,7 +709,7 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
           <div class="callout-content">
             <h4>Ponderación Auditable y Trazabilidad</h4>
             <p>
-              El avance promedio general (ej. <strong>69%</strong>) es el promedio ponderado exacto de todos tus aplicativos asignados en Google Sheets. Si necesitas cambiar la fecha límite o reportar una fase terminada, comunícalo al Jefe TI para que asigne el dictamen formal.
+              El avance promedio general (ej. <strong>69%</strong>) es el promedio ponderado exacto de todos tus aplicativos asignados en Google Sheets. Si necesitas cambiar la fecha límite o reportar una fase terminada, comunícalo a la Dirección de Aplicativos para que asigne el dictamen formal.
             </p>
           </div>
         </div>
@@ -756,7 +756,7 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
           <div class="phase-row"><span class="phase-badge phase-2">Fase 2 (15%)</span><strong>Arquitectura & Wireframes:</strong> Diseño de prototipos UX/UI y esquemas de base de datos.</div>
           <div class="phase-row"><span class="phase-badge phase-3">Fase 3 (25%)</span><strong>Desarrollo Frontend:</strong> Interfaces interactivas HTML5/CSS3/JS responsivas para móviles y tablets.</div>
           <div class="phase-row"><span class="phase-badge phase-4">Fase 4 (30%)</span><strong>Desarrollo Backend & Integraciones:</strong> Lógica Google Apps Script, endpoints JSONP y Sheets.</div>
-          <div class="phase-row"><span class="phase-badge phase-5">Fase 5 (10%)</span><strong>Pruebas QA & Auditoría:</strong> Validación de bugs, pruebas de carga y verificación con el Jefe TI.</div>
+          <div class="phase-row"><span class="phase-badge phase-5">Fase 5 (10%)</span><strong>Pruebas QA & Auditoría:</strong> Validación de bugs, pruebas de carga y verificación con el Dirección de Aplicativos.</div>
           <div class="phase-row"><span class="phase-badge phase-6">Fase 6 (10%)</span><strong>Puesta en Marcha (Producción):</strong> Despliegue en planta industrial y capacitación al personal.</div>
         </div>
       </div>
@@ -788,7 +788,7 @@ function renderManualSectionTasks(isAdmin, allSystems, myApps, userName) {
             <div>
               <h2>Mis Tareas & Entregables Asignados · ${userName}</h2>
               <p class="mhb-subtitle">
-                Seguimiento de tareas asignadas por el Jefe TI, plazos de entrega, cálculo de días transcurridos y dictamen formal de efectividad técnica.
+                Seguimiento de tareas asignadas por el Dirección de Aplicativos, plazos de entrega, cálculo de días transcurridos y dictamen formal de efectividad técnica.
               </p>
             </div>
           </div>
@@ -818,7 +818,7 @@ function renderManualSectionTasks(isAdmin, allSystems, myApps, userName) {
               <div class="step-number">01</div>
               <div class="step-body">
                 <h4>Recepción y Notificación</h4>
-                <p>Cada vez que la Dirección TI te asigna una tarea técnica o módulo de software, el sistema envía una alerta inmediata a tu correo electrónico corporativo con la descripción, el aplicativo y la fecha límite acordada.</p>
+                <p>Cada vez que la Dirección de Aplicativos te asigna una tarea técnica o módulo de software, el sistema envía una alerta inmediata a tu correo electrónico corporativo con la descripción, el aplicativo y la fecha límite acordada.</p>
               </div>
             </div>
 
@@ -829,7 +829,7 @@ function renderManualSectionTasks(isAdmin, allSystems, myApps, userName) {
                 <p>Las tareas se clasifican visualmente mediante 3 estados de color:</p>
                 <ul>
                   <li><strong>● Amarillo (Asignada / En Proceso):</strong> Tarea en desarrollo dentro del plazo regular.</li>
-                  <li><strong>● Verde (Auditada / Cumplida):</strong> Tarea validada con dictamen aprobatorio del Jefe TI.</li>
+                  <li><strong>● Verde (Auditada / Cumplida):</strong> Tarea validada con dictamen aprobatorio de la Dirección de Aplicativos.</li>
                   <li><strong>● Rojo (En Riesgo / Vencida):</strong> Fecha límite sobrepasada que requiere reporte inmediato.</li>
                 </ul>
               </div>
@@ -866,7 +866,7 @@ function renderManualSectionTasks(isAdmin, allSystems, myApps, userName) {
             <div class="manual-step-card">
               <div class="step-number">05</div>
               <div class="step-body">
-                <h4>La Escala de Calificación QA del Jefe TI</h4>
+                <h4>La Escala de Calificación QA de la Dirección de Aplicativos</h4>
                 <p>El Super Admin evalúa tu entrega otorgando uno de los 4 dictámenes oficiales:</p>
                 <ul>
                   <li><strong>Sobresaliente (100 pts):</strong> Código sin fallas, entregado a tiempo y con alta estabilidad.</li>
@@ -874,7 +874,7 @@ function renderManualSectionTasks(isAdmin, allSystems, myApps, userName) {
                   <li><strong>Con Observaciones (70 pts):</strong> Aprobado pero requiere ajustes menores.</li>
                   <li><strong>No Conforme:</strong> Rechazado formalmente para corrección y refactorización.</li>
                 </ul>
-                <p style="margin-top:6px; font-size:12px; color:#4F46E5;">* Esta nota alimenta directamente tu 40% de efectividad en el Directorio TI.</p>
+                <p style="margin-top:6px; font-size:12px; color:#4F46E5;">* Esta nota alimenta directamente tu 40% de efectividad en el Directorio de Aplicativos.</p>
               </div>
             </div>
           </div>
@@ -1092,7 +1092,7 @@ function renderManualSectionCalendar(isAdmin, userName) {
           <p>
             ${isAdmin 
               ? 'Todas las modificaciones que realices en el calendario recalculan automáticamente los días restantes en la vista de Tareas y el estado de riesgo en el Dashboard.' 
-              : 'Las fechas fijadas en tu calendario representan los compromisos oficiales de entrega ante la Dirección TI. El sistema te alertará automáticamente cuando falten 4 días para el vencimiento.'}
+              : 'Las fechas fijadas en tu calendario representan los compromisos oficiales de entrega ante la Dirección de Aplicativos. El sistema te alertará automáticamente cuando falten 4 días para el vencimiento.'}
           </p>
         </div>
       </div>
@@ -1194,7 +1194,7 @@ function renderManualSectionSupport(isAdmin, userName, myApps) {
 }
 
 // ============================================================================
-// APARTADO 6: EQUIPO TI & RENDIMIENTO DE INGENIERÍA
+// APARTADO 6: EQUIPO DE APLICATIVOS & RENDIMIENTO DE INGENIERÍA
 // ============================================================================
 function renderManualSectionDevelopers(isAdmin, devList) {
   return `
@@ -1219,7 +1219,7 @@ function renderManualSectionDevelopers(isAdmin, devList) {
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
-            <strong>Figura 6.1:</strong> Vista consolidada del equipo TI con los 4 indicadores superiores (5 Ingenieros, 91.8% Cumplimiento, 92.8% Calidad QA, 8.4 Tareas/Sem) y listado oficial sincronizado con Google Sheets.
+            <strong>Figura 6.1:</strong> Vista consolidada del equipo de aplicativos con los 4 indicadores superiores (5 Ingenieros, 91.8% Cumplimiento, 92.8% Calidad QA, 8.4 Tareas/Sem) y listado oficial sincronizado con Google Sheets.
           </div>
           <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
@@ -1263,7 +1263,7 @@ function renderManualSectionDevelopers(isAdmin, devList) {
                 <li><strong>Juan David:</strong> <code>@juan@david</code> · juan.david@studiof.com.co (1 Sistema a cargo).</li>
                 <li><strong>Esteban Escobar:</strong> <code>@esteban@escobar</code> · esteban.escobar@studiof.com.co (1 Sistema a cargo).</li>
                 <li><strong>Jhon Eyder (Mocho):</strong> <code>@jhon@eyder</code> · jhon.eyder@studiof.com.co (1 Sistema a cargo).</li>
-                <li><strong>Edwin Diaz:</strong> <code>@ediaz</code> · edwin.diaz@studiof.com.co (Admin Base & Dirección TI).</li>
+                <li><strong>Edwin Diaz:</strong> <code>@ediaz</code> · edwin.diaz@studiof.com.co (Admin Base & Dirección de Aplicativos).</li>
               </ul>
             </div>
           </div>
@@ -1399,7 +1399,7 @@ function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
               <p>Monitoreo de bugs detectados durante pruebas de laboratorio y planta:</p>
               <ul>
                 <li><strong>34 Detectadas:</strong> Total de novedades reportadas en pruebas técnicas.</li>
-                <li><strong>28 Subsanadas (82%):</strong> Defectos corregidos y validados por el Jefe TI antes de la salida en vivo.</li>
+                <li><strong>28 Subsanadas (82%):</strong> Defectos corregidos y validados por el Dirección de Aplicativos antes de la salida en vivo.</li>
               </ul>
             </div>
           </div>
@@ -1469,7 +1469,7 @@ function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
               <ul>
                 <li><strong>Manufactura (Colchas):</strong> 100% En Producción.</li>
                 <li><strong>Aseguramiento de Calidad:</strong> 100% En Producción.</li>
-                <li><strong>Torre de Control & TI:</strong> 100% En Producción.</li>
+                <li><strong>Torre de Control & Aplicativos:</strong> 100% En Producción.</li>
                 <li><strong>Planta Textil (Tintorería):</strong> 100% En Producción.</li>
                 <li><strong>Logística & Satélites:</strong> 10% En Desarrollo.</li>
                 <li><strong>Control Textil (Laboratorio):</strong> 5% En Desarrollo.</li>
@@ -1569,7 +1569,7 @@ function renderManualSectionSheets(isAdmin) {
             <div class="step-number">06</div>
             <div class="step-body">
               <h4>BITACORA_HISTORIAL</h4>
-              <p>Registro inmutable de auditoría con fecha, hora, usuario y acción ejecutada para control del Jefe TI.</p>
+              <p>Registro inmutable de auditoría con fecha, hora, usuario y acción ejecutada para control de la Dirección de Aplicativos.</p>
             </div>
           </div>
         </div>
@@ -1598,7 +1598,7 @@ function renderManualSectionIntro(isAdmin, session, userName, myApps, totalApps)
 
       <div class="manual-guide-block">
         <h3 class="manual-block-title"><i data-lucide="lock"></i> Tu Cuenta en el Sistema</h3>
-        <p>Tu cuenta actual es <strong>${session.username || 'usuario'}</strong> con el perfil de <strong>${isAdmin ? 'Super Administrador (Jefe TI)' : 'Desarrollador de Software'}</strong>.</p>
+        <p>Tu cuenta actual es <strong>${session.username || 'usuario'}</strong> con el perfil de <strong>${isAdmin ? 'Super Administrador (Oficina de Aplicativos)' : 'Desarrollador de Software'}</strong>.</p>
         <p>Las contraseñas se encuentran resguardadas y no se pierden al sincronizar con Google Sheets.</p>
       </div>
 
