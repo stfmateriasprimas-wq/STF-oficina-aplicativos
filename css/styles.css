@@ -20224,7 +20224,6 @@ body.dark-mode .callout-dev {
   align-items: center;
   justify-content: center;
   pointer-events: auto;
-  will-change: transform;
 }
 .miv-canvas img {
   max-width: 92vw;
@@ -20234,8 +20233,8 @@ body.dark-mode .callout-dev {
   object-fit: contain;
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
   border-radius: 8px;
+  image-rendering: high-quality;
   image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
   user-select: none;
   -webkit-user-drag: none;
 }

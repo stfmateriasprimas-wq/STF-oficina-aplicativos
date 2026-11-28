@@ -276,14 +276,14 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
         <!-- CAPTURA 1: PANEL SUPERIOR (Kpis, Baraja, Curva S, Ficha Técnica) -->
         <div class="manual-screenshot-card">
           <div class="msc-frame">
-            <img src="assets/manual/dashboard_dev_top.png" alt="Panel Superior del Desarrollador" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+            <img src="assets/manual/dashboard_dev_top.png" alt="Panel Superior del Desarrollador" class="msc-img" title="Clic para ampliar en tamaño completo" />
             <div class="msc-badge-overlay">📸 Figura 1.1 · Vista Superior del Panel de Ingeniería</div>
           </div>
           <div class="msc-footer">
             <div class="msc-caption">
               <strong>Figura 1.1:</strong> Barra de KPIs personales (3 Mis Aplicativos, 0 En Riesgo, 69.3% Promedio General), Baraja interactiva de sistemas, Curva S vs Meta proyectada y tarjetas de carga operativa.
             </div>
-            <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/dashboard_dev_top.png', '_blank')">
+            <button type="button" class="btn-zoom-img">
               <i data-lucide="maximize-2"></i> Ver Imagen Completa
             </button>
           </div>
@@ -346,14 +346,14 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
         <!-- CAPTURA 2: VELOCIDAD DE SPRINTS Y TABLA DE SISTEMAS -->
         <div class="manual-screenshot-card">
           <div class="msc-frame">
-            <img src="assets/manual/dashboard_dev_bottom.png" alt="Velocidad de Sprints y Tabla de Aplicativos" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+            <img src="assets/manual/dashboard_dev_bottom.png" alt="Velocidad de Sprints y Tabla de Aplicativos" class="msc-img" title="Clic para ampliar en tamaño completo" />
             <div class="msc-badge-overlay">📸 Figura 1.2 · Velocidad de Sprints y Tabla de Sistemas</div>
           </div>
           <div class="msc-footer">
             <div class="msc-caption">
               <strong>Figura 1.2:</strong> Rendimiento ágil en Sprints (67 Módulos, Mes récord Octubre con 17 mods, 468 hrs invertidas, 95% en tiempo) y tabla detallada de aplicativos asignados.
             </div>
-            <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/dashboard_dev_bottom.png', '_blank')">
+            <button type="button" class="btn-zoom-img">
               <i data-lucide="maximize-2"></i> Ver Imagen Completa
             </button>
           </div>
@@ -396,14 +396,14 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
         <!-- CAPTURA 3: MODAL DE FASES PONDERADAS (COLCHAS) -->
         <div class="manual-screenshot-card">
           <div class="msc-frame">
-            <img src="assets/manual/dashboard_modal_fases.jpg" alt="Modal de Fases y Ponderación Oficial" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+            <img src="assets/manual/dashboard_modal_fases.jpg" alt="Modal de Fases y Ponderación Oficial" class="msc-img" title="Clic para ampliar en tamaño completo" />
             <div class="msc-badge-overlay">📸 Figura 1.3 · Modal de Detalle de Fases y Ponderación Oficial</div>
           </div>
           <div class="msc-footer">
             <div class="msc-caption">
               <strong>Figura 1.3:</strong> Ficha técnica del aplicativo con enlace directo <code>Abrir Sistema Web ↗</code>, fecha límite oficial y desglose matemático de las 6 fases (Ponderación Total 100%).
             </div>
-            <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/dashboard_modal_fases.jpg', '_blank')">
+            <button type="button" class="btn-zoom-img">
               <i data-lucide="maximize-2"></i> Ver Imagen Completa
             </button>
           </div>
@@ -472,14 +472,14 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
       <!-- Screenshot Real Admin -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/dashboard.png" alt="Dashboard Principal Ejecutivo STF GROUP" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+          <img src="assets/manual/dashboard.png" alt="Dashboard Principal Ejecutivo STF GROUP" class="msc-img" title="Clic para ampliar en tamaño completo" />
           <div class="msc-badge-overlay">📸 Figura 1.1 · Dashboard Ejecutivo de Administración</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
             <strong>Figura 1.1:</strong> Vista consolidada del Super Admin con botones <code>+ Nuevo Aplicativo</code>, <code>+ Asignar Tarea</code>, tarjetas de los 5 desarrolladores y métricas globales.
           </div>
-          <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/dashboard.png', '_blank')">
+          <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
           </button>
         </div>
@@ -560,14 +560,14 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
         <!-- FIGURA 2.1: ACORDEÓN CERRADO & KPIS SUPERIORES -->
         <div class="manual-screenshot-card">
           <div class="msc-frame">
-            <img src="assets/manual/aplicativos_acordeon_cerrado.jpg" alt="Mis Aplicativos Asignados - Vista Acordeón Plegado" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+            <img src="assets/manual/aplicativos_acordeon_cerrado.jpg" alt="Mis Aplicativos Asignados - Vista Acordeón Plegado" class="msc-img" title="Clic para ampliar en tamaño completo" />
             <div class="msc-badge-overlay">📸 Figura 2.1 · KPIs de Cobertura y Acordeón Inicial Plegado</div>
           </div>
           <div class="msc-footer">
             <div class="msc-caption">
               <strong>Figura 2.1:</strong> Las 4 tarjetas de métricas industriales (Cobertura, Despliegue, Efectividad y Foco Crítico), filtros por área textil y los 3 macro-bloques colapsados por defecto para máxima ergonomía visual.
             </div>
-            <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/aplicativos_acordeon_cerrado.jpg', '_blank')">
+            <button type="button" class="btn-zoom-img">
               <i data-lucide="maximize-2"></i> Ver Imagen Completa
             </button>
           </div>
@@ -616,14 +616,14 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
         <!-- FIGURA 2.2: ETAPA 1 Y 2 ABIERTAS -->
         <div class="manual-screenshot-card">
           <div class="msc-frame">
-            <img src="assets/manual/aplicativos_etapas_abiertas.jpg" alt="Etapas En Construcción y Puesta en Planta desplegadas" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+            <img src="assets/manual/aplicativos_etapas_abiertas.jpg" alt="Etapas En Construcción y Puesta en Planta desplegadas" class="msc-img" title="Clic para ampliar en tamaño completo" />
             <div class="msc-badge-overlay">📸 Figura 2.2 · Despliegue de En Construcción y Puesta en Planta</div>
           </div>
           <div class="msc-footer">
             <div class="msc-caption">
               <strong>Figura 2.2:</strong> Detalle de GEO UBICACION TALLERES (Fase 2 de 6, 10% Avance) y OFICINA - APLICATIVOS (Fase 6 de 6, 100% Avance) con sus líneas de tiempo interactivas y botones de acción rápida.
             </div>
-            <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/aplicativos_etapas_abiertas.jpg', '_blank')">
+            <button type="button" class="btn-zoom-img">
               <i data-lucide="maximize-2"></i> Ver Imagen Completa
             </button>
           </div>
@@ -677,14 +677,14 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
         <!-- FIGURA 2.3: ETAPA 3 EN PRODUCCIÓN -->
         <div class="manual-screenshot-card">
           <div class="msc-frame">
-            <img src="assets/manual/aplicativos_en_produccion.png" alt="Etapa En Producción desplegada (COLCHAS)" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+            <img src="assets/manual/aplicativos_en_produccion.png" alt="Etapa En Producción desplegada (COLCHAS)" class="msc-img" title="Clic para ampliar en tamaño completo" />
             <div class="msc-badge-overlay">📸 Figura 2.3 · Despliegue de Etapa 3: En Producción Continua</div>
           </div>
           <div class="msc-footer">
             <div class="msc-caption">
               <strong>Figura 2.3:</strong> Sistema COLCHAS (STF-COL-02 · Manufactura & Producción) en fase 6 de 6 con 98% de avance consolidado y estado oficial "En Producción".
             </div>
-            <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/aplicativos_en_produccion.png', '_blank')">
+            <button type="button" class="btn-zoom-img">
               <i data-lucide="maximize-2"></i> Ver Imagen Completa
             </button>
           </div>
@@ -734,14 +734,14 @@ function renderManualSectionProjects(isAdmin, allSystems, myApps, userName) {
 
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/proyectos.png" alt="Portafolio de Sistemas STF GROUP" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar" />
+          <img src="assets/manual/proyectos.png" alt="Portafolio de Sistemas STF GROUP" class="msc-img" title="Clic para ampliar" />
           <div class="msc-badge-overlay">📸 Figura 2.1 · Portafolio General y Pipeline de Marcas</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
             <strong>Figura 2.1:</strong> Vista general del portafolio agrupado por marcas corporativas y desglose de las 6 fases de desarrollo.
           </div>
-          <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/proyectos.png', '_blank')">
+          <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
           </button>
         </div>
@@ -797,14 +797,14 @@ function renderManualSectionTasks(isAdmin, allSystems, myApps, userName) {
         <!-- FIGURA 3.1: BANDEJA PERSONAL DEL DESARROLLADOR -->
         <div class="manual-screenshot-card">
           <div class="msc-frame">
-            <img src="assets/manual/tareas_dev.jpg" alt="Bandeja de Tareas del Desarrollador" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+            <img src="assets/manual/tareas_dev.jpg" alt="Bandeja de Tareas del Desarrollador" class="msc-img" title="Clic para ampliar en tamaño completo" />
             <div class="msc-badge-overlay">📸 Figura 3.1 · Bandeja de Entregas del Desarrollador</div>
           </div>
           <div class="msc-footer">
             <div class="msc-caption">
               <strong>Figura 3.1:</strong> Bandeja de Tareas de ${userName} con filtros de estado (*Todas, En Desarrollo, En Riesgo, Auditadas*), convenciones del semáforo y tarjeta de estado al día (*Sin tareas pendientes*).
             </div>
-            <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/tareas_dev.jpg', '_blank')">
+            <button type="button" class="btn-zoom-img">
               <i data-lucide="maximize-2"></i> Ver Imagen Completa
             </button>
           </div>
@@ -910,7 +910,7 @@ function renderManualSectionTasks(isAdmin, allSystems, myApps, userName) {
 
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/tareas_dev.jpg" alt="Bandeja de Tareas y Auditoría QA" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar" />
+          <img src="assets/manual/tareas_dev.jpg" alt="Bandeja de Tareas y Auditoría QA" class="msc-img" title="Clic para ampliar" />
           <div class="msc-badge-overlay">📸 Figura 3.1 · Bandeja de Tareas y Auditoría QA</div>
         </div>
         <div class="msc-footer">
@@ -978,14 +978,14 @@ function renderManualSectionCalendar(isAdmin, userName) {
       <!-- FIGURA 4.1: VISTA MENSUAL PREDETERMINADA -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/calendario_vista_mes.png" alt="Calendario de Entregas STF - Vista Mes" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+          <img src="assets/manual/calendario_vista_mes.png" alt="Calendario de Entregas STF - Vista Mes" class="msc-img" title="Clic para ampliar en tamaño completo" />
           <div class="msc-badge-overlay">📸 Figura 4.1 · Vista Mensual (Predeterminada al Ingresar)</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
             <strong>Figura 4.1:</strong> Vista mensual con festivos de ley en Colombia (diagonales rojas: 2 y 16 de noviembre), día actual en vivo (caja amarilla: 27 de nov), domingos de descanso oficial y panel lateral con todo el equipo.
           </div>
-          <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/calendario_vista_mes.png', '_blank')">
+          <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
           </button>
         </div>
@@ -1030,14 +1030,14 @@ function renderManualSectionCalendar(isAdmin, userName) {
       <!-- FIGURA 4.2: VISTA SEMANAL CON TURNO INDUSTRIAL -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/calendario_vista_semana.jpg" alt="Calendario STF - Vista Semana" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+          <img src="assets/manual/calendario_vista_semana.jpg" alt="Calendario STF - Vista Semana" class="msc-img" title="Clic para ampliar en tamaño completo" />
           <div class="msc-badge-overlay">📸 Figura 4.2 · Vista Semanal y Jornada STF (6am - 1pm)</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
             <strong>Figura 4.2:</strong> Visualización semanal con columnas de Lunes a Sábado de 6:00 a.m. a 1:00 p.m., marca visual de fin de jornada laboral a la 1:00 PM y domingo bloqueado como descanso.
           </div>
-          <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/calendario_vista_semana.jpg', '_blank')">
+          <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
           </button>
         </div>
@@ -1072,14 +1072,14 @@ function renderManualSectionCalendar(isAdmin, userName) {
       <!-- FIGURA 4.3: VISTA DIARIA -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/calendario_vista_dia.jpg" alt="Calendario STF - Vista Día" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+          <img src="assets/manual/calendario_vista_dia.jpg" alt="Calendario STF - Vista Día" class="msc-img" title="Clic para ampliar en tamaño completo" />
           <div class="msc-badge-overlay">📸 Figura 4.3 · Vista Diaria con Detalle de Jornada</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
             <strong>Figura 4.3:</strong> Inspección puntual de la jornada diaria (6:00 AM - 1:00 PM) para consultar entregas específicas de la fecha seleccionada.
           </div>
-          <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/calendario_vista_dia.jpg', '_blank')">
+          <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
           </button>
         </div>
@@ -1123,14 +1123,14 @@ function renderManualSectionSupport(isAdmin, userName, myApps) {
       <!-- FIGURA 7.1: BANDEJA DEV -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/soporte_bandeja_dev.jpg" alt="Bandeja de Soporte Técnico del Desarrollador" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+          <img src="assets/manual/soporte_bandeja_dev.jpg" alt="Bandeja de Soporte Técnico del Desarrollador" class="msc-img" title="Clic para ampliar en tamaño completo" />
           <div class="msc-badge-overlay">📸 Figura 7.1 · Bandeja de Soporte de Planta y Telemetría en Vivo</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
             <strong>Figura 7.1:</strong> Bandeja de Soporte de ${userName} con barra de telemetría (7 terminales conectadas, enlace activo), 4 tarjetas de conteo y auto-enrutamiento de aplicativos a cargo.
           </div>
-          <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/soporte_bandeja_dev.jpg', '_blank')">
+          <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
           </button>
         </div>
@@ -1214,14 +1214,14 @@ function renderManualSectionDevelopers(isAdmin, devList) {
       <!-- FIGURA 6.1: DIRECTORIO DE DESARROLLADORES -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/equipo_directorio.jpg" alt="Directorio de Desarrolladores STF GROUP" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+          <img src="assets/manual/equipo_directorio.jpg" alt="Directorio de Desarrolladores STF GROUP" class="msc-img" title="Clic para ampliar en tamaño completo" />
           <div class="msc-badge-overlay">📸 Figura 6.1 · Directorio General de Desarrolladores y KPIs</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
             <strong>Figura 6.1:</strong> Vista consolidada del equipo TI con los 4 indicadores superiores (5 Ingenieros, 91.8% Cumplimiento, 92.8% Calidad QA, 8.4 Tareas/Sem) y listado oficial sincronizado con Google Sheets.
           </div>
-          <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/equipo_directorio.jpg', '_blank')">
+          <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
           </button>
         </div>
@@ -1273,14 +1273,14 @@ function renderManualSectionDevelopers(isAdmin, devList) {
       <!-- FIGURA 6.2: MODAL ACTUALIZAR FOTO DE PERFIL -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/equipo_modal_foto.jpg" alt="Modal de Actualización de Foto de Perfil" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+          <img src="assets/manual/equipo_modal_foto.jpg" alt="Modal de Actualización de Foto de Perfil" class="msc-img" title="Clic para ampliar en tamaño completo" />
           <div class="msc-badge-overlay">📸 Figura 6.2 · Modal de Actualización de Foto de Perfil</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
             <strong>Figura 6.2:</strong> Modal interactivo de personalización de foto de perfil con vista previa en tiempo real, carga por arrastre, enlace URL o selección de avatares oficiales.
           </div>
-          <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/equipo_modal_foto.jpg', '_blank')">
+          <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
           </button>
         </div>
@@ -1359,14 +1359,14 @@ function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
       <!-- FIGURA 6.1: KPIS DE CALIDAD Y QA -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/metricas_kpis_dev.png" alt="Métricas Personales de QA & Avance" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+          <img src="assets/manual/metricas_kpis_dev.png" alt="Métricas Personales de QA & Avance" class="msc-img" title="Clic para ampliar en tamaño completo" />
           <div class="msc-badge-overlay">📸 Figura 6.1 · Indicadores Clave de Calidad & QA</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
             <strong>Figura 6.1:</strong> Las 4 tarjetas superiores de calidad de ${userName}: Sistemas Auditados (3), Avance Ponderado (69.0%), Incidencias QA (34 detectadas, 28 subsanadas al 82%) e Índice de Eficiencia (95% SLA).
           </div>
-          <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/metricas_kpis_dev.png', '_blank')">
+          <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
           </button>
         </div>
@@ -1417,14 +1417,14 @@ function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
       <!-- FIGURA 6.2: GRÁFICAS ANALÍTICAS AVANZADAS -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/metricas_graficas_analiticas.png" alt="Gráficas Analíticas de Planta y Balanceo de Carga" class="msc-img" onclick="window.open(this.src, '_blank')" title="Clic para ampliar en tamaño completo" />
+          <img src="assets/manual/metricas_graficas_analiticas.png" alt="Gráficas Analíticas de Planta y Balanceo de Carga" class="msc-img" title="Clic para ampliar en tamaño completo" />
           <div class="msc-badge-overlay">📸 Figura 6.2 · Gráficas Analíticas Avanzadas de Planta</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
             <strong>Figura 6.2:</strong> Los 4 cuadrantes analíticos: Donut de Avance por Sistema (69%), Comparativa de Incidencias QA por Aplicativo, Madurez Tecnológica por Área Textil y Balanceo de Carga del Equipo.
           </div>
-          <button type="button" class="btn-zoom-img" onclick="window.open('assets/manual/metricas_graficas_analiticas.png', '_blank')">
+          <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
           </button>
         </div>
@@ -1674,9 +1674,6 @@ function ensureManualImageViewerInDOM() {
               <i data-lucide="rotate-ccw"></i>
               <span>1:1</span>
             </button>
-            <button type="button" class="miv-btn" onclick="openManualImageInNewTab()" title="Abrir archivo original en nueva pestaña" aria-label="Abrir original">
-              <i data-lucide="external-link"></i>
-            </button>
             <button type="button" class="miv-btn miv-btn-close" onclick="closeManualImageViewer()" title="Cerrar visor (Esc)" aria-label="Cerrar">
               <i data-lucide="x"></i>
             </button>
@@ -1873,12 +1870,6 @@ function resetManualImageZoom() {
   applyMivTransform();
 }
 
-function openManualImageInNewTab() {
-  if (mivCurrentSrc) {
-    window.open(mivCurrentSrc, '_blank');
-  }
-}
-
 // Delegación universal de clics para capturas del manual
 document.addEventListener('click', (e) => {
   // Clic en la imagen directa dentro de una tarjeta del manual
@@ -1913,5 +1904,3 @@ window.openManualImageViewer = openManualImageViewer;
 window.closeManualImageViewer = closeManualImageViewer;
 window.zoomManualImage = zoomManualImage;
 window.resetManualImageZoom = resetManualImageZoom;
-window.openManualImageInNewTab = openManualImageInNewTab;
-
