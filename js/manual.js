@@ -2056,15 +2056,17 @@ function renderManualSectionDevelopers(isAdmin, devList) {
         </div>
       </div>
 
-      <!-- FIGURA 6.2: MODAL ACTUALIZAR FOTO DE PERFIL -->
+      <!-- FIGURA 5.2: MODAL ACTUALIZAR FOTO DE PERFIL -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/equipo_modal_foto.jpg" alt="Modal de Actualización de Foto de Perfil" class="msc-img" title="Clic para ampliar en tamaño completo" />
-          <div class="msc-badge-overlay">📸 Figura 6.2 · Modal de Actualización de Foto de Perfil</div>
+          <img src="${isAdmin ? 'assets/manual/equipo_admin_modal_foto.png?v=1' : 'assets/manual/equipo_modal_foto.jpg'}" alt="Modal de Actualización de Foto de Perfil" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 ${isAdmin ? 'Figura 5.2 · Modal de Actualización de Foto de Perfil (Admin & Desarrollo)' : 'Figura 5.2 · Modal de Actualización de Foto de Perfil'}</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
-            <strong>Figura 6.2:</strong> Modal interactivo de personalización de foto de perfil con vista previa en tiempo real, carga por arrastre, enlace URL o selección de avatares oficiales.
+            ${isAdmin 
+              ? '<strong>Figura 5.2:</strong> Modal interactivo de personalización de foto de perfil para el Administrador (Edwin Diaz · Admin & Desarrollo): vista previa en tiempo real, carga directa de archivos (JPG, PNG, WEBP, GIF), enlace web con botón Probar y selección de avatares oficiales.'
+              : '<strong>Figura 5.2:</strong> Modal interactivo de personalización de foto de perfil con vista previa en tiempo real, carga por arrastre, enlace URL o selección de avatares oficiales.'}
           </div>
           <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
