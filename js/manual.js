@@ -276,7 +276,7 @@ function renderManualSectionDashboard(isAdmin, allSystems, myApps, userName) {
         <!-- CAPTURA 1: PANEL SUPERIOR (Kpis, Baraja, Curva S, Ficha Técnica) -->
         <div class="manual-screenshot-card">
           <div class="msc-frame">
-            <img src="assets/manual/dashboard_dev_top.png" alt="Panel Superior del Desarrollador" class="msc-img" title="Clic para ampliar en tamaño completo" />
+            <img src="assets/manual/dashboard_dev_top.png?v=2" alt="Panel Superior del Desarrollador" class="msc-img" title="Clic para ampliar en alta definición" />
             <div class="msc-badge-overlay">📸 Figura 1.1 · Vista Superior del Panel de Ingeniería</div>
           </div>
           <div class="msc-footer">
