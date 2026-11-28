@@ -2128,27 +2128,27 @@ function renderManualSectionDevelopers(isAdmin, devList) {
 // APARTADO 6: MÉTRICAS DE CALIDAD, QA & ANALYTICS
 // ============================================================================
 function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
-  return `
+  if (!isAdmin) {
+    // VISTA DEL DESARROLLADOR: MÉTRICAS PERSONALES
+    return `
     <div class="manual-view-section">
       <div class="manual-header-banner">
         <div class="mhb-title-row">
           <div class="mhb-icon-badge"><i data-lucide="bar-chart-2"></i></div>
           <div>
-            <h2>Métricas de Calidad, QA & Analítica Industrial · STF GROUP</h2>
+            <h2>Métricas de Calidad, QA & Analítica Personal · ${userName}</h2>
             <p class="mhb-subtitle">
-              ${isAdmin 
-                ? 'Control integral de defectos, estabilidad en planta, cobertura de digitalización y balanceo de carga del equipo.' 
-                : `Tus métricas personales de calidad · ${userName}: defectos resueltos, avance ponderado y cumplimiento SLA.`}
+              Tus métricas personales de calidad y avance de ingeniería: defectos resueltos, avance ponderado de tus aplicativos y cumplimiento de SLA.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- FIGURA 6.1: KPIS DE CALIDAD Y QA -->
+      <!-- FIGURA 6.1 DEV: KPIS PERSONALES -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/metricas_kpis_dev.png" alt="Métricas Personales de QA & Avance" class="msc-img" title="Clic para ampliar en tamaño completo" />
-          <div class="msc-badge-overlay">📸 Figura 6.1 · Indicadores Clave de Calidad & QA</div>
+          <img src="assets/manual/metricas_kpis_dev.png" alt="Métricas Personales de QA & Avance" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 6.1 · Indicadores Personales de Calidad & QA</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
@@ -2160,15 +2160,15 @@ function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
         </div>
       </div>
 
-      <!-- EXPLICACIÓN PASO A PASO: KPIS DE CALIDAD -->
+      <!-- EXPLICACIÓN PASO A PASO: KPIS DEV -->
       <div class="manual-guide-block">
-        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Interpretación de los Indicadores QA</h3>
+        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Interpretación de los Indicadores QA Personales</h3>
         <div class="manual-steps-grid">
           <div class="manual-step-card">
             <div class="step-number">01</div>
             <div class="step-body">
               <h4>Sistemas Auditados</h4>
-              <p>Conteo oficial de aplicativos a cargo del ingeniero que se encuentran en ciclo de vida activo (ej. <em>3 Sistemas a cargo de Jose Guzman</em>).</p>
+              <p>Conteo oficial de aplicativos a cargo de ${userName} que se encuentran en ciclo de vida activo (ej. <em>3 Sistemas</em>).</p>
             </div>
           </div>
 
@@ -2176,7 +2176,7 @@ function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
             <div class="step-number">02</div>
             <div class="step-body">
               <h4>Avance Ponderado Consolidado</h4>
-              <p>Promedio ponderado global según las fases completadas (ej. <em>69.0% · 1 en Producción, 2 en curso</em>). Si un aplicativo avanza de fase, este porcentaje sube de inmediato.</p>
+              <p>Promedio ponderado global según las fases completadas (ej. <em>69.0% · 1 en Producción, 2 en curso</em>). Al certificar fases en auditoría, este porcentaje sube de inmediato.</p>
             </div>
           </div>
 
@@ -2186,8 +2186,8 @@ function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
               <h4>Control de Incidencias QA</h4>
               <p>Monitoreo de bugs detectados durante pruebas de laboratorio y planta:</p>
               <ul>
-                <li><strong>34 Detectadas:</strong> Total de novedades reportadas en pruebas técnicas.</li>
-                <li><strong>28 Subsanadas (82%):</strong> Defectos corregidos y validados por el Dirección de Aplicativos antes de la salida en vivo.</li>
+                <li><strong>34 Detectadas:</strong> Novedades reportadas en pruebas técnicas.</li>
+                <li><strong>28 Subsanadas (82%):</strong> Defectos corregidos y validados por la Dirección de Aplicativos.</li>
               </ul>
             </div>
           </div>
@@ -2196,21 +2196,52 @@ function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
             <div class="step-number">04</div>
             <div class="step-body">
               <h4>Índice de Eficiencia (SLA)</h4>
-              <p>Medición del cumplimiento en tiempo (ej. <em>95% SLA · 100% en tiempo</em>). Refleja la estabilidad del software entregado y la ausencia de rebrotes de bugs.</p>
+              <p>Medición del cumplimiento en tiempo (ej. <em>95% SLA · 100% en tiempo</em>). Refleja la estabilidad del software entregado y la ausencia de rebrotes de bugs en planta.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- FIGURA 6.2: GRÁFICAS ANALÍTICAS AVANZADAS -->
+      <div class="manual-callout callout-dev">
+        <div class="callout-icon"><i data-lucide="check-circle-2"></i></div>
+        <div class="callout-content">
+          <h4>Compromiso de Calidad para el Desarrollador</h4>
+          <p>
+            Para mantener tu indicador de calidad por encima del 90%, asegúrate de subsanar los defectos reportados en la barra naranja antes de solicitar el pase a la Fase 6 de Salida en Vivo.
+          </p>
+        </div>
+      </div>
+    </div>
+    `;
+  }
+
+  // ==========================================================================
+  // VISTA DEL SUPER ADMINISTRADOR (OFICINA DE APLICATIVOS)
+  // ==========================================================================
+  return `
+    <div class="manual-view-section">
+      <!-- ENCABEZADO OFICIAL ADMINISTRADOR -->
+      <div class="manual-header-banner">
+        <div class="mhb-title-row">
+          <div class="mhb-icon-badge"><i data-lucide="bar-chart-2"></i></div>
+          <div>
+            <h2>Métricas de Calidad, QA & Analítica Industrial · STF GROUP (Administración)</h2>
+            <p class="mhb-subtitle">
+              Supervisión ejecutiva de calidad en toda la compañía: control de defectos, estabilidad en planta textil, cobertura de digitalización por área y balanceo de carga del equipo de ingeniería.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIGURA 6.1: PANEL EJECUTIVO DE KPIS GLOBALES Y CUADRANTES SUPERIORES -->
       <div class="manual-screenshot-card">
         <div class="msc-frame">
-          <img src="assets/manual/metricas_graficas_analiticas.png" alt="Gráficas Analíticas de Planta y Balanceo de Carga" class="msc-img" title="Clic para ampliar en tamaño completo" />
-          <div class="msc-badge-overlay">📸 Figura 6.2 · Gráficas Analíticas Avanzadas de Planta</div>
+          <img src="assets/manual/metricas_admin_kpis.png?v=1" alt="Panel Ejecutivo de Calidad y KPIs Globales QA" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 6.1 · Métricas Globales de QA, Macro-KPIs y Cuadrantes Analíticos Superiores</div>
         </div>
         <div class="msc-footer">
           <div class="msc-caption">
-            <strong>Figura 6.2:</strong> Los 4 cuadrantes analíticos: Donut de Avance por Sistema (69%), Comparativa de Incidencias QA por Aplicativo, Madurez Tecnológica por Área Textil y Balanceo de Carga del Equipo.
+            <strong>Figura 6.1:</strong> Consolidado global de la compañía: selector de equipo (Todo el Equipo · Consolidado STF), las 4 tarjetas maestras (7 Sistemas, 56.0% Avance Ponderado, 85 Incidencias QA con 79% subsanadas, 94% Eficiencia SLA) y los dos primeros cuadrantes analíticos (Donut 56% y Barras comparativas de Incidencias QA).
           </div>
           <button type="button" class="btn-zoom-img">
             <i data-lucide="maximize-2"></i> Ver Imagen Completa
@@ -2218,19 +2249,96 @@ function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
         </div>
       </div>
 
-      <!-- EXPLICACIÓN PASO A PASO: 4 CUADRANTES ANALÍTICOS -->
+      <!-- GUÍA PASO A PASO: FIGURA 6.1 -->
       <div class="manual-guide-block">
-        <h3 class="manual-block-title"><i data-lucide="pie-chart"></i> Análisis de los 4 Cuadrantes Analíticos</h3>
+        <h3 class="manual-block-title"><i data-lucide="list-ordered"></i> Paso a Paso: Macro-KPIs de Calidad y Gobernanza QA</h3>
+        <div class="manual-steps-grid">
+          <div class="manual-step-card">
+            <div class="step-number">01</div>
+            <div class="step-body">
+              <h4>Selector de Filtro de Equipo</h4>
+              <p>En el encabezado del panel se ubica el selector <strong>'Todo el Equipo (Consolidado STF) ▾'</strong>. Permite al Administrador auditar las métricas consolidadas de la planta o filtrar por un ingeniero en específico (<em>Jose Guzman, Juan David, Esteban Escobar, Jhon Eyder, Edwin Diaz</em>) para revisar su aporte individual.</p>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">02</div>
+            <div class="step-body">
+              <h4>Las 4 Tarjetas Maestras de Control</h4>
+              <p>Indicadores estratégicos calculados en tiempo real:</p>
+              <ul>
+                <li><strong>Sistemas Auditados (7 Sistemas):</strong> Totalidad de macro-sistemas del portafolio bajo supervisión técnica activa.</li>
+                <li><strong>Avance Ponderado (56.0%):</strong> Progreso global de desarrollo (1 sistema en Producción y 6 en curso).</li>
+                <li><strong>Incidencias QA (85 Detectadas):</strong> 67 incidencias subsanadas formalmente (tasa de resolución del <strong>79%</strong>).</li>
+                <li><strong>Índice de Eficiencia (94% SLA):</strong> 100% de entregables completados dentro del tiempo pactado sin desvíos críticos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">03</div>
+            <div class="step-body">
+              <h4>Cuadrante 1: Avance Ponderado por Marca / Categoría</h4>
+              <p>Gráfica de dona circular con el <strong>56% PROMEDIO</strong> en el centro. Detalla el peso porcentual de cada sistema de la compañía:</p>
+              <ul>
+                <li><code>TORRE DE CONTROL (Esteban):</code> 25% de avance.</li>
+                <li><code>LABORATORIO (Edwin):</code> 5% de avance.</li>
+                <li><code>GEO UBICACION TALLERES (Jose):</code> 10% de avance.</li>
+                <li><code>OFICINA - APLICATIVOS (Jose):</code> 100% completado.</li>
+                <li><code>CALIDAD (Juan):</code> 80% de avance.</li>
+                <li><code>TINTORERIA (Jhon):</code> 75% de avance.</li>
+                <li><code>COLCHAS (Jose):</code> 98% en certificación final.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="manual-step-card">
+            <div class="step-number">04</div>
+            <div class="step-body">
+              <h4>Cuadrante 2: Estado de Pruebas QA & Incidencias</h4>
+              <p>Comparativa visual por sistema antes de autorizar la salida en vivo:</p>
+              <ul>
+                <li><strong>Barras Naranjas:</strong> Incidencias detectadas durante auditoría.</li>
+                <li><strong>Barras Azules:</strong> Incidencias subsanadas y aprobadas por la Dirección de Aplicativos.</li>
+                <li><strong>Telemetría de Cierre:</strong> 85 detectadas · 67 (79%) subsanadas · <strong>0 Bugs Críticos en Planta (Estable)</strong> · <strong>98.5% AQL</strong> (Límite de Calidad Aceptable de estándar industrial textil).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIGURA 6.2: LOS 4 CUADRANTES ANALÍTICOS COMPLETOS -->
+      <div class="manual-screenshot-card">
+        <div class="msc-frame">
+          <img src="assets/manual/metricas_admin_graficas.png?v=1" alt="Los 4 Cuadrantes Analíticos de Planta y Balanceo de Carga" class="msc-img" title="Clic para ampliar en 4K Ultra HD" />
+          <div class="msc-badge-overlay">📸 Figura 6.2 · Los 4 Cuadrantes Analíticos: Donut, Pruebas QA, Madurez por Área y Balanceo de Carga</div>
+        </div>
+        <div class="msc-footer">
+          <div class="msc-caption">
+            <strong>Figura 6.2:</strong> Vista integral de los 4 cuadrantes analíticos: Avance Ponderado (Donut 56%), Estado de Pruebas QA (79% subsanadas), Cobertura de Digitalización por Área de Planta (69% de madurez fabril) y Balanceo de Capacidad & Carga del Equipo con semáforos de saturación de ingeniería.
+          </div>
+          <button type="button" class="btn-zoom-img">
+            <i data-lucide="maximize-2"></i> Ver Imagen Completa
+          </button>
+        </div>
+      </div>
+
+      <!-- GUÍA PASO A PASO: FIGURA 6.2 -->
+      <div class="manual-guide-block">
+        <h3 class="manual-block-title"><i data-lucide="pie-chart"></i> Paso a Paso: Madurez de Digitalización y Balanceo de Carga</h3>
         <div class="manual-steps-grid">
           <div class="manual-step-card">
             <div class="step-number">05</div>
             <div class="step-body">
-              <h4>1. Avance Ponderado por Marca / Categoría</h4>
-              <p>Gráfica de dona circular con el 69% promedio en el centro. Muestra el peso individual de cada desarrollo:</p>
+              <h4>Cuadrante 3: Cobertura de Digitalización por Área de Planta</h4>
+              <p>Mide la penetración de software en la cadena de confección de STF GROUP (<strong>69% Cobertura Planta</strong>):</p>
               <ul>
-                <li><code>GEO UBICACION TALLERES:</code> 10% de avance.</li>
-                <li><code>OFICINA - APLICATIVOS:</code> 100% completado.</li>
-                <li><code>COLCHAS:</code> 98% en certificación final.</li>
+                <li><strong>Manufactura (Colchas):</strong> 100% En Producción.</li>
+                <li><strong>Aseguramiento Calidad (CALIDAD AQL):</strong> 100% En Producción.</li>
+                <li><strong>Torre de Control & Aplicativos:</strong> 100% En Producción.</li>
+                <li><strong>Planta Textil (Tintorería):</strong> 100% En Producción.</li>
+                <li><strong>Logística & Satélites (GEO):</strong> 10% En Desarrollo.</li>
+                <li><strong>Control Textil (Laboratorio):</strong> 5% En Desarrollo.</li>
               </ul>
             </div>
           </div>
@@ -2238,13 +2346,14 @@ function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
           <div class="manual-step-card">
             <div class="step-number">06</div>
             <div class="step-body">
-              <h4>2. Estado de Pruebas QA & Incidencias</h4>
-              <p>Barras comparativas de doble color por sistema:</p>
+              <h4>Cuadrante 4: Balanceo de Capacidad & Carga del Equipo</h4>
+              <p>Monitoreo de saturación de ingeniería frente al benchmark del 100% para evitar sobrecargas:</p>
               <ul>
-                <li><strong>Barra Naranja:</strong> Incidencias detectadas durante auditoría.</li>
-                <li><strong>Barra Azul:</strong> Incidencias subsanadas y certificadas.</li>
-                <li><strong>Bugs Críticos en Planta:</strong> 0 (Estabilidad confirmada).</li>
-                <li><strong>Dictamen Auditoría:</strong> 98.5% AQL (Nivel de Calidad Aceptable de estándar internacional).</li>
+                <li><strong>Jose Guzman:</strong> <code>60% Carga Asignada</code> · 0 activas / 3 sistemas · <span style="color:#10B981; font-weight:700;">✓ Carga Óptima</span>.</li>
+                <li><strong>Juan David:</strong> <code>45% Carga Asignada</code> · 3 activas / 1 sistema · <span style="color:#10B981; font-weight:700;">✓ Carga Óptima</span>.</li>
+                <li><strong>Esteban Escobar:</strong> <code>30% Carga Asignada</code> · 2 activas / 1 sistema · <span style="color:#10B981; font-weight:700;">✓ Carga Óptima</span>.</li>
+                <li><strong>Jhon Eyder (Mocho):</strong> <code>30% Carga Asignada</code> · 2 activas / 1 sistema · <span style="color:#10B981; font-weight:700;">✓ Carga Óptima</span>.</li>
+                <li><strong>Edwin Diaz:</strong> <code>20% Carga Asignada</code> · 0 activas / 1 sistema · <span style="color:#3B82F6; font-weight:700;">✓ Capacidad Libre</span>.</li>
               </ul>
             </div>
           </div>
@@ -2252,50 +2361,27 @@ function renderManualSectionAnalytics(isAdmin, allSystems, myApps, userName) {
           <div class="manual-step-card">
             <div class="step-number">07</div>
             <div class="step-body">
-              <h4>3. Cobertura de Digitalización por Área de Planta</h4>
-              <p>Mide la penetración del software en la cadena de confección STF:</p>
-              <ul>
-                <li><strong>Manufactura (Colchas):</strong> 100% En Producción.</li>
-                <li><strong>Aseguramiento de Calidad:</strong> 100% En Producción.</li>
-                <li><strong>Torre de Control & Aplicativos:</strong> 100% En Producción.</li>
-                <li><strong>Planta Textil (Tintorería):</strong> 100% En Producción.</li>
-                <li><strong>Logística & Satélites:</strong> 10% En Desarrollo.</li>
-                <li><strong>Control Textil (Laboratorio):</strong> 5% En Desarrollo.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="manual-step-card">
-            <div class="step-number">08</div>
-            <div class="step-body">
-              <h4>4. Balanceo de Capacidad & Carga del Equipo</h4>
-              <p>Gráfica de saturación de ingeniería frente al benchmark del 100%:</p>
-              <ul>
-                <li><strong>Jose Guzman:</strong> 60% Carga Óptima (0 activas · 3 sistemas).</li>
-                <li><strong>Juan David:</strong> 45% Carga Óptima (3 activas · 1 sistema).</li>
-                <li><strong>Esteban Escobar:</strong> 30% Carga Óptima (2 activas · 1 sistema).</li>
-                <li><strong>Jhon Eyder (Mocho):</strong> 30% Carga Óptima (2 activas · 1 sistema).</li>
-                <li><strong>Edwin Diaz:</strong> 20% Capacidad Libre (0 activas · 1 sistema).</li>
-              </ul>
+              <h4>Gobernanza de Carga y Redistribución</h4>
+              <p>Si un desarrollador supera el <strong>80% de saturación</strong>, el sistema emite una alerta visual en amarillo/rojo para que la Dirección de Aplicativos reasigne los nuevos requerimientos a ingenieros con capacidad libre disponible (como Edwin o Esteban), garantizando un ritmo sostenible y entregas a tiempo.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="manual-callout ${isAdmin ? 'callout-admin' : 'callout-dev'}">
-        <div class="callout-icon"><i data-lucide="${isAdmin ? 'crown' : 'check-circle-2'}"></i></div>
+      <!-- CALLOUT FINAL ADMINISTRADOR -->
+      <div class="manual-callout callout-admin">
+        <div class="callout-icon"><i data-lucide="shield-check"></i></div>
         <div class="callout-content">
-          <h4>${isAdmin ? 'Gestión de Carga para el Super Administrador' : 'Compromiso de Calidad para el Desarrollador'}</h4>
+          <h4>Gobernanza de Datos y Telemetría en Tiempo Real</h4>
           <p>
-            ${isAdmin 
-              ? 'Usa el cuadrante de Balanceo de Capacidad para evitar la sobrecarga de un programador. Si un desarrollador supera el 80% de saturación, reasigna nuevas tareas a quienes tienen capacidad disponible.' 
-              : 'Para mantener tu indicador de calidad por encima del 90%, asegúrate de subsanar los defectos reportados en la barra naranja antes de solicitar el pase a la Fase 6 de Producción.'}
+            Todas las métricas de este módulo se calculan de manera automática a partir de las auditorías de fases en <code>SISTEMAS_WEB</code> y las calificaciones en <code>CONTROL_TAREAS</code> de Google Sheets. Ningún dato requiere digitación manual, garantizando auditoría 100% inmutable y transparente para la Dirección de Operaciones.
           </p>
         </div>
       </div>
     </div>
   `;
 }
+
 
 // ============================================================================
 // APARTADO 8: BASE DE DATOS EN GOOGLE SHEETS & ARQUITECTURA
