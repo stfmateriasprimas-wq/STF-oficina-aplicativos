@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-STF GROUP · Compilador Oficial del Manual de Operaciones & Ingeniería en PDF (Edición Carta & Fluida)
-- Formato Carta (Letter portrait: 8.5 x 11 in).
-- Tipografía empresarial de gran escala: 'Inter' con características OpenType avanzadas.
-- Flujo continuo inteligente sin saltos artificiales entre bloques para erradicar espacios vacíos.
-- Logotipo corporativo oficial en cabecera y membrete de cada página.
-- 100% de la información real, estructurada y verificable.
+STF GROUP · Compilador Oficial del Manual de Operaciones & Ingeniería en PDF (Edición Máster)
+- Formato Carta Oficial (Letter portrait: 8.5 x 11 in).
+- Tipografía empresarial de gran escala: 'Inter' con características OpenType completas.
+- Explicación exhaustiva función por función (para qué sirve y qué mide cada elemento).
+- Incluye Curva de Avance S vs Estimado, Baraja de Aplicativos a Cargo (Stacked Deck),
+  Ficha Técnica, Velocidad de Entrega en Sprints, y el desglose de todos los módulos.
+- Flujo continuo inteligente sin espacios muertos ni saltos artificiales.
 """
 
 import os
@@ -13,8 +14,7 @@ import subprocess
 import shutil
 import time
 
-def build_manual_letter():
-    html_content = """<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -158,7 +158,7 @@ def build_manual_letter():
     }
 
     .cover-main-title {
-      font-size: 24pt;
+      font-size: 23pt;
       font-weight: 800;
       line-height: 1.15;
       color: #0f172a;
@@ -167,7 +167,7 @@ def build_manual_letter():
     }
 
     .cover-subtitle {
-      font-size: 9.5pt;
+      font-size: 9.2pt;
       color: #334155;
       line-height: 1.5;
       max-width: 620px;
@@ -220,7 +220,7 @@ def build_manual_letter():
       margin-bottom: 1px;
     }
 
-    /* ENCABEZADOS DE SECCIÓN COMPACTOS Y ELEGANTES */
+    /* ENCABEZADOS DE SECCIÓN COMPACTOS */
     .section-title-banner {
       background: #0f172a;
       color: #ffffff;
@@ -307,7 +307,7 @@ def build_manual_letter():
 
     .work-img-frame img {
       width: 100%;
-      max-height: 215px;
+      max-height: 205px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
@@ -324,6 +324,36 @@ def build_manual_letter():
       color: #0f172a;
     }
 
+    /* CAJA DE EXPLICACIÓN FUNCIÓN POR FUNCIÓN */
+    .feature-explanation-box {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 4px;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+    }
+
+    .feature-explanation-box h5 {
+      font-size: 7.4pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .feature-item-row {
+      margin-bottom: 3px;
+      font-size: 6.8pt;
+      color: #334155;
+      line-height: 1.32;
+    }
+
+    .feature-item-row strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
     /* GRID DE PASOS PLANOS COMPACTOS */
     .steps-compact-grid {
       display: grid;
@@ -334,7 +364,7 @@ def build_manual_letter():
 
     .step-compact-card {
       border: 1px solid #e2e8f0;
-      background: #f8fafc;
+      background: #ffffff;
       border-radius: 3px;
       padding: 5px 7px;
       display: flex;
@@ -587,177 +617,196 @@ def build_manual_letter():
     </table>
   </div>
 
-  <div class="info-box">
-    <h4>Tabla de Contenido Oficial del Manual</h4>
-    <table class="flat-table">
-      <thead>
-        <tr>
-          <th style="width: 15%;">Sección</th>
-          <th style="width: 45%;">Módulo Funcional</th>
-          <th>Foco de Gestión &amp; Alcance</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Sección 1</strong></td>
-          <td>Inicio / Dashboard General</td>
-          <td>KPIs globales, velocímetro Q4, cuota de sprints y portafolio de sistemas.</td>
-        </tr>
-        <tr>
-          <td><strong>Sección 2</strong></td>
-          <td>Aplicativos &amp; Ciclo de Vida SDLC</td>
-          <td>Gobernanza de las 6 etapas ponderadas, acordeones modulares y certificación.</td>
-        </tr>
-        <tr>
-          <td><strong>Sección 3</strong></td>
-          <td>Tareas &amp; Asignaciones Operativas</td>
-          <td>Carpetas individuales por desarrollador, semáforo de tiempos y auditoría directa.</td>
-        </tr>
-        <tr>
-          <td><strong>Sección 4</strong></td>
-          <td>Cronograma &amp; Calendario de Entregas</td>
-          <td>Vistas mes/semana/día, jornada laboral (6am-1pm), festivos y drag-and-drop.</td>
-        </tr>
-        <tr>
-          <td><strong>Sección 5</strong></td>
-          <td>Equipo de Desarrollo &amp; Perfiles</td>
-          <td>Directorio de los 5 ingenieros, capacidad asignada, correos y cambio de avatar.</td>
-        </tr>
-        <tr>
-          <td><strong>Sección 6</strong></td>
-          <td>Métricas de Calidad, QA &amp; AQL</td>
-          <td>Tablero analítico, índice SLA (94%), dictamen AQL (98.5%) y balanceo de carga.</td>
-        </tr>
-        <tr>
-          <td><strong>Sección 7</strong></td>
-          <td>Mesa de Ayuda &amp; Soporte Técnico</td>
-          <td>Bandeja de tickets de planta, enlace de 7 terminales y auto-enrutamiento a Juan David.</td>
-        </tr>
-        <tr>
-          <td><strong>Sección 8</strong></td>
-          <td>Ajustes del Sistema &amp; Motor Cloud</td>
-          <td>Ponderaciones SDLC, 5 hojas maestras de Sheets, metas de sprint y bóveda JSON.</td>
-        </tr>
-        <tr>
-          <td><strong>Sección 9</strong></td>
-          <td>Credenciales Oficiales &amp; Seguridad</td>
-          <td>Matriz RBAC (Admin vs Dev), autenticación blindada y restablecimiento por OTP.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- SECCIÓN 1: INICIO / DASHBOARD GENERAL -->
+  <!-- SECCIÓN 1: INICIO / DASHBOARD GENERAL (DETALLE COMPLETO FUNCIÓN POR FUNCIÓN) -->
   <div class="section-title-banner">
     <h2><span class="num-tag">1</span> Inicio / Dashboard General</h2>
-    <span class="subtag">Consola Ejecutiva de Supervisión &middot; Rol Administrador</span>
+    <span class="subtag">Curva S &middot; Baraja de Aplicativos &middot; Ficha Técnica &middot; Velocidad &middot; Portafolio</span>
   </div>
 
-  <!-- BLOQUE DE TRABAJO 1.1 -->
+  <!-- BLOQUE DE TRABAJO 1.1: CURVA DE AVANCE VS ESTIMADO & BARAJA DE SISTEMAS (DEV TOP) -->
   <div class="work-block">
     <div class="work-block-header">
-      <span class="work-block-title">Figura 1.1 &middot; Panel Superior de Resumen Ejecutivo y Barra de Acciones</span>
-      <span class="work-block-badge">Dashboard &middot; Vista Superior</span>
+      <span class="work-block-title">Figura 1.1 &middot; Panel Superior de Ingeniería: Curva de Avance S vs. Estimado &amp; Baraja de Sistemas</span>
+      <span class="work-block-badge">Dashboard &middot; Curva S &middot; Baraja</span>
     </div>
     <div class="work-img-frame">
-      <img src="assets/manual/pdf_assets/dashboard_admin_top.jpg" alt="Dashboard Admin Top">
+      <img src="assets/manual/pdf_assets/dashboard_dev_top.jpg" alt="Panel Superior del Desarrollador - Curva S y Baraja">
     </div>
     <div class="work-caption">
-      <strong>Figura 1.1:</strong> Encabezado ejecutivo del sistema mostrando los chips de estado en tiempo real (7 Aplicativos Activos, 0 En Riesgo, Promedio General: 56.1%), buscador contextual (⌘K) y botones de acción superior.
+      <strong>Figura 1.1:</strong> Vista superior del panel de desarrollo: barra de KPIs personales (3 Mis Aplicativos, 0 En Riesgo, 69.3% Promedio), Baraja interactiva de aplicativos a cargo (Stacked Deck), Curva de Avance S vs. Estimado y tarjeta de Avance Trimestral.
     </div>
+
+    <!-- EXPLICACIÓN FUNCIÓN POR FUNCIÓN: CURVA S Y BARAJA -->
+    <div class="feature-explanation-box">
+      <h5>Explicación Funcional &amp; Operativa (Función por Función)</h5>
+      <div class="feature-item-row">
+        <strong>1. Curva de Avance vs. Estimado (Curva S Matemática):</strong> Gráfica analítica de alta precisión que compara el rendimiento técnico en tiempo real frente a la proyección planificada. La <strong>Línea Continua (Púrpura/Naranja)</strong> traza el progreso real acumulado basado en las fases SDLC formalmente aprobadas por auditoría. La <strong>Línea Punteada</strong> representa la meta teórica que el proyecto debería alcanzar para la fecha en curso. En la esquina superior derecha dispone de selectores de rango temporal (<em>Últimos 30 días, Trimestre, Año</em>) para auditar la aceleración de entregas.
+      </div>
+      <div class="feature-item-row">
+        <strong>2. Baraja de Aplicativos a Cargo (Stacked Deck):</strong> En el lateral izquierdo, las tarjetas apiladas representan los sistemas donde el ingeniero es líder técnico (ej. <em>GEO UBICACION TALLERES [10%], OFICINA - APLICATIVOS [100%], COLCHAS [98%]</em>). Al hacer clic en cada pestaña, se conmuta dinámicamente el sistema activo en pantalla, actualizando la ficha técnica, la fecha límite oficial y el nivel de prioridad (*Alta, Media, Baja*). El <strong>ícono del ojo azul</strong> permite desplegar al instante la auditoría de fases de dicho software.
+      </div>
+      <div class="feature-item-row">
+        <strong>3. Chips Superiores de Estado Personal:</strong> <em>Mis Aplicativos</em> (conteo de sistemas bajo su responsabilidad técnica), <em>En Riesgo</em> (monitor de advertencia si la fecha de entrega está próxima a vencer), <em>Promedio General</em> (avance consolidado personal) y <em>Sheets Conectado</em> (validación de sincronización cloud).
+      </div>
+    </div>
+
     <div class="steps-compact-grid">
       <div class="step-compact-card">
         <div class="step-compact-num">01</div>
         <div class="step-compact-content">
-          <h5>Barra de Herramientas Superior</h5>
-          <ul>
-            <li><strong>+ Nuevo Aplicativo:</strong> Modal para registrar nuevos desarrollos en planta.</li>
-            <li><strong>Asignar Tarea:</strong> Ventana emergente para asignar compromisos con deadline.</li>
-            <li><strong>Reporte Ejecutivo:</strong> Ficha imprimible con resumen gerencial.</li>
-            <li><strong>Sheets Conectado:</strong> Chip dinámico que valida la sincronización.</li>
-          </ul>
+          <h5>Conmutación en la Baraja</h5>
+          <p>Al seleccionar una tarjeta en la baraja, la Curva S y los KPIs inferiores se re-calculan automáticamente para ese aplicativo específico.</p>
         </div>
       </div>
       <div class="step-compact-card">
         <div class="step-compact-num">02</div>
         <div class="step-compact-content">
-          <h5>Buscador y Métricas Clave</h5>
-          <ul>
-            <li><strong>Buscador (⌘K):</strong> Filtra por aplicativo, módulo o desarrollador.</li>
-            <li><strong>7 Aplicativos Activos:</strong> Total de soluciones bajo control.</li>
-            <li><strong>0 En Riesgo:</strong> Monitor preventivo de retrasos críticos.</li>
-            <li><strong>Promedio (56.1%):</strong> Avance porcentual acumulado de todo el portafolio.</li>
-          </ul>
+          <h5>Auditoría de Desviación</h5>
+          <p>Si la línea continua se sitúa por debajo de la línea punteada, el sistema emite una alerta de desviación para reprogramar plazos en Sprint.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- BLOQUE DE TRABAJO 1.2 -->
+  <!-- BLOQUE DE TRABAJO 1.2: VELOCIDAD DE SPRINTS & FICHA TÉCNICA (DEV BOTTOM) -->
   <div class="work-block">
     <div class="work-block-header">
-      <span class="work-block-title">Figura 1.2 &middot; Velocímetro de Metas Semanales y Cuotas de Sprints</span>
-      <span class="work-block-badge">Dashboard &middot; Métricas Ágiles</span>
+      <span class="work-block-title">Figura 1.2 &middot; Velocidad de Entrega en Sprints, Ficha Técnica y Sistemas Asignados</span>
+      <span class="work-block-badge">Dashboard &middot; Velocidad &middot; Ficha Técnica</span>
     </div>
     <div class="work-img-frame">
-      <img src="assets/manual/pdf_assets/dashboard_admin_sprints.jpg" alt="Dashboard Admin Sprints">
+      <img src="assets/manual/pdf_assets/dashboard_dev_bottom.jpg" alt="Velocidad de Sprints y Ficha Técnica">
     </div>
     <div class="work-caption">
-      <strong>Figura 1.2:</strong> Velocímetro semicircular comparado contra la meta Q4 del 85%, tarjeta de velocidad del equipo (25 módulos/mes) y ritmo semanal esperado de 8 módulos.
+      <strong>Figura 1.2:</strong> Métricas históricas de velocidad en Sprints (67 Módulos entregados, Mes récord Octubre con 17 mods al 170%, 468 horas invertidas, 95% en tiempo) y Ficha Técnica de Sistemas Asignados.
     </div>
+
+    <!-- EXPLICACIÓN FUNCIÓN POR FUNCIÓN: VELOCIDAD Y FICHA TÉCNICA -->
+    <div class="feature-explanation-box">
+      <h5>Explicación Funcional &amp; Operativa (Función por Función)</h5>
+      <div class="feature-item-row">
+        <strong>1. Gráfico de Velocidad de Entrega (Sprints Semanales):</strong> Evalúa la cadencia de producción de software de los últimos 6 meses. Mide: <em>Módulos Entregados</em> (volumen de funcionalidades cerradas y certificadas), <em>Mes Récord (Pico Personal)</em> que identifica el sprint más productivo (ej. Octubre con 17 módulos entregados, equivalente al 170% de la cuota mensual), <em>Tiempo Total Invertido</em> (horas netas registradas en desarrollo industrial con promedio de 7.0 horas por entrega) e <em>Índice de Estabilidad en Planta</em> (95% de módulos funcionando en líneas textiles sin incidencias).
+      </div>
+      <div class="feature-item-row">
+        <strong>2. Ficha Técnica y Sistemas a Cargo:</strong> Bloque estructurado con la metadata oficial de cada proyecto: Nombre y código STF (ej. <em>STF-GEO-04</em>), Líder de Ingeniería asignado, Fecha Límite Oficial pactada con planta, Estado de Salud (<em>En Tiempo / Desplegado</em>), porcentaje acumulado de avance y botón verde <code>Abrir Sistema Web ↗</code> para acceder directamente a la aplicación en vivo.
+      </div>
+    </div>
+
     <div class="steps-compact-grid">
       <div class="step-compact-card">
         <div class="step-compact-num">03</div>
         <div class="step-compact-content">
-          <h5>Velocímetro Semicircular (Meta Q4: 85%)</h5>
-          <p>Mide el avance ponderado acumulado frente al objetivo fijado para el cierre de trimestre, actualizándose al certificar fases.</p>
+          <h5>Monitoreo de Horas vs Módulos</h5>
+          <p>Permite a la Dirección de Aplicativos contrastar el esfuerzo en horas reportadas frente a la cantidad de entregables técnicos validados.</p>
         </div>
       </div>
       <div class="step-compact-card">
         <div class="step-compact-num">04</div>
         <div class="step-compact-content">
-          <h5>Velocidad del Equipo (25 Módulos / Mes)</h5>
-          <p>Monitorea el ritmo semanal de 8 módulos. Incluye botón <em>'Ver Desglose'</em> para consultar la cuota individual por ingeniero.</p>
+          <h5>Acción Directa 'Abrir Sistema'</h5>
+          <p>Abre la URL oficial del aplicativo en producción para realizar pruebas funcionales con operarios de planta o validar cambios en vivo.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- BLOQUE DE TRABAJO 1.3 -->
+  <!-- BLOQUE DE TRABAJO 1.3: PANEL SUPERIOR ADMIN -->
   <div class="work-block">
     <div class="work-block-header">
-      <span class="work-block-title">Figura 1.3 &middot; Modal de Auditoría de Velocidad y Cuota Semanal por Desarrollador</span>
+      <span class="work-block-title">Figura 1.3 &middot; Panel Superior Ejecutivo y Barra de Acciones Globales (Vista Administrador)</span>
+      <span class="work-block-badge">Dashboard &middot; Vista Admin Superior</span>
+    </div>
+    <div class="work-img-frame">
+      <img src="assets/manual/pdf_assets/dashboard_admin_top.jpg" alt="Dashboard Admin Top">
+    </div>
+    <div class="work-caption">
+      <strong>Figura 1.3:</strong> Consola de control gerencial mostrando buscador global con atajo de teclado (⌘K / Ctrl+K), chips de estado en vivo de la compañía y barra de botones de alta frecuencia.
+    </div>
+
+    <div class="feature-explanation-box">
+      <h5>Explicación de Botones y Controles Superiores</h5>
+      <div class="feature-item-row">
+        <strong>• Botón '+ Nuevo Aplicativo':</strong> Despliega el formulario de alta para registrar un nuevo sistema industrial, asignando líder, repositorio, SharePoint y fecha estimada.
+      </div>
+      <div class="feature-item-row">
+        <strong>• Botón 'Asignar Tarea':</strong> Modal de despacho ágil para asignar requerimientos inmediatos con deadline y prioridad a cualquier ingeniero.
+      </div>
+      <div class="feature-item-row">
+        <strong>• Botón 'Reporte Ejecutivo':</strong> Compila y genera el documento gerencial imprimible con métricas consolidadas y marca de agua STF GROUP.
+      </div>
+      <div class="feature-item-row">
+        <strong>• Buscador Contextual (⌘K):</strong> Filtro predictivo ultra rápido para localizar cualquier aplicativo, módulo, tabla o ingeniero en milisegundos.
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE DE TRABAJO 1.4: VELOCÍMETRO SPRINTS ADMIN -->
+  <div class="work-block">
+    <div class="work-block-header">
+      <span class="work-block-title">Figura 1.4 &middot; Velocímetro de Metas Semanales, Cuotas de Sprints y Benchmark</span>
+      <span class="work-block-badge">Dashboard &middot; Métricas Ágiles Admin</span>
+    </div>
+    <div class="work-img-frame">
+      <img src="assets/manual/pdf_assets/dashboard_admin_sprints.jpg" alt="Dashboard Admin Sprints">
+    </div>
+    <div class="work-caption">
+      <strong>Figura 1.4:</strong> Velocímetro semicircular de avance trimestral comparado contra la meta Q4 del 85%, tarjeta de velocidad del equipo (25 módulos/mes) y ritmo semanal esperado de 8 módulos.
+    </div>
+
+    <div class="feature-explanation-box">
+      <h5>Explicación de la Velocidad del Equipo y Velocímetro Q4</h5>
+      <div class="feature-item-row">
+        <strong>• Velocímetro Semicircular de Metas:</strong> Compara el porcentaje acumulado actual (56.1%) contra el umbral trimestral (85%). La aguja se desplaza matemáticamente cada vez que se aprueba una fase en el sistema.
+      </div>
+      <div class="feature-item-row">
+        <strong>• Tarjeta de Velocidad (25 Módulos / Mes):</strong> Benchmark de ingeniería que establece un ritmo de 8 módulos por semana entre los 5 desarrolladores. El botón <em>'Ver Desglose'</em> abre el modal de cuotas proporcionales.
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE DE TRABAJO 1.5: MODAL DE DESGLOSE DE VELOCIDAD -->
+  <div class="work-block">
+    <div class="work-block-header">
+      <span class="work-block-title">Figura 1.5 &middot; Modal de Auditoría de Velocidad y Cuota Semanal por Desarrollador</span>
       <span class="work-block-badge">Dashboard &middot; Modal de Desglose</span>
     </div>
     <div class="work-img-frame">
       <img src="assets/manual/pdf_assets/dashboard_admin_modal_velocidad.jpg" alt="Dashboard Modal Velocidad">
     </div>
     <div class="work-caption">
-      <strong>Figura 1.3:</strong> Desglose granular de la meta mensual (25 mods/mes) dividida proporcionalmente: Jose Guzman (10 mods), Juan David (6 mods), Jhon Eyder (6 mods) y Esteban Escobar (5 mods).
+      <strong>Figura 1.5:</strong> Desglose granular de la meta mensual (25 mods/mes) dividida proporcionalmente según el volumen de aplicativos a cargo de cada ingeniero.
     </div>
-    <div class="info-box">
-      <h4>Distribución Proporcional de Metas de Ingeniería STF</h4>
-      <p>
-        <strong>Jose Guzman (10 Mods/Mes · 40%):</strong> 3 sistemas (Geo Ubicación, Oficina Aplicativos, Colchas).<br>
-        <strong>Juan David (6 Mods/Mes · 24%):</strong> Control de Calidad AQL (muestreo en corte y confección).<br>
-        <strong>Jhon Eyder - Mocho (6 Mods/Mes · 24%):</strong> Tintorería Industrial (dosificación y recetas químicas).<br>
-        <strong>Esteban Escobar (5 Mods/Mes · 20%):</strong> Torre de Control (trazabilidad y logística de despachos).
-      </p>
+
+    <div class="feature-explanation-box">
+      <h5>Cuota Proporcional por Desarrollador (25 Módulos / Mes)</h5>
+      <div class="feature-item-row">
+        <strong>• Jose Guzman (10 Mods/Mes &middot; 40% de la cuota de equipo):</strong> Lidera 3 sistemas (Geo Ubicación Talleres, Oficina de Aplicativos y Manufactura de Colchas).
+      </div>
+      <div class="feature-item-row">
+        <strong>• Juan David (6 Mods/Mes &middot; 24% de la cuota de equipo):</strong> Lidera el sistema Control de Calidad AQL en planta de corte.
+      </div>
+      <div class="feature-item-row">
+        <strong>• Jhon Eyder - Mocho (6 Mods/Mes &middot; 24% de la cuota de equipo):</strong> Lidera el aplicativo de Tintorería Industrial y control textil.
+      </div>
+      <div class="feature-item-row">
+        <strong>• Esteban Escobar (5 Mods/Mes &middot; 20% de la cuota de equipo):</strong> Lidera el aplicativo Torre de Control y logística de despachos.
+      </div>
     </div>
   </div>
 
-  <!-- BLOQUE DE TRABAJO 1.4 -->
+  <!-- BLOQUE DE TRABAJO 1.6: PORTAFOLIO CENTRAL DE APLICATIVOS -->
   <div class="work-block">
     <div class="work-block-header">
-      <span class="work-block-title">Figura 1.4 &middot; Portafolio Central de Aplicativos y Estado del Ciclo de Vida</span>
+      <span class="work-block-title">Figura 1.6 &middot; Portafolio Central de Aplicativos y Estado del Ciclo de Vida</span>
       <span class="work-block-badge">Dashboard &middot; Portafolio General</span>
     </div>
     <div class="work-img-frame">
       <img src="assets/manual/pdf_assets/dashboard_admin_table.jpg" alt="Dashboard Admin Table">
     </div>
     <div class="work-caption">
-      <strong>Figura 1.4:</strong> Matriz consolidada de los 7 sistemas industriales de STF GROUP con líder responsable, fase SDLC actual, barra de progreso ponderado y accesos directos.
+      <strong>Figura 1.6:</strong> Matriz consolidada de los 7 sistemas industriales de STF GROUP con líder responsable, fase SDLC actual, barra de progreso ponderado y accesos directos.
     </div>
+
     <table class="flat-table">
       <thead>
         <tr>
@@ -765,7 +814,7 @@ def build_manual_letter():
           <th>Líder Responsable</th>
           <th>Fase SDLC Actual</th>
           <th>Progreso</th>
-          <th>Área en Planta</th>
+          <th>Área en Planta STF</th>
         </tr>
       </thead>
       <tbody>
@@ -830,13 +879,16 @@ def build_manual_letter():
 
   <div class="info-box">
     <h4>El Estándar Oficial de 6 Fases SDLC de STF GROUP</h4>
+    <p>
+      Ningún desarrollo en la organización pasa a producción sin superar secuencialmente las 6 fases de ingeniería. El avance porcentual de cada aplicativo se calcula sumando el peso oficial de las fases certificadas:
+    </p>
     <table class="flat-table">
       <thead>
         <tr>
           <th>Fase</th>
           <th>Etapa Oficial</th>
           <th style="width: 12%;">Ponderación</th>
-          <th>Entregables Obligatorios</th>
+          <th>Entregables Obligatorios Requeridos</th>
         </tr>
       </thead>
       <tbody>
@@ -844,37 +896,37 @@ def build_manual_letter():
           <td>Fase 1</td>
           <td>Levantamiento &amp; Requisitos</td>
           <td><strong>10 %</strong></td>
-          <td>Historias de usuario documentadas y alcance técnico acordado con planta.</td>
+          <td>Historias de usuario documentadas y alcance técnico acordado con líderes de taller.</td>
         </tr>
         <tr>
           <td>Fase 2</td>
           <td>Arquitectura &amp; Diseño UI/UX</td>
           <td><strong>15 %</strong></td>
-          <td>Diagrama relacional de base de datos y prototipos validados en Figma.</td>
+          <td>Diagrama relacional de base de datos, flujos operativos y prototipos aprobados en Figma.</td>
         </tr>
         <tr>
           <td>Fase 3</td>
           <td>Desarrollo Backend &amp; Lógica Core</td>
           <td><strong>30 %</strong></td>
-          <td>Modelado de datos, APIs RESTful, reglas de negocio y validaciones.</td>
+          <td>Modelado de datos, APIs RESTful, reglas de negocio, validaciones y conexión de servidores.</td>
         </tr>
         <tr>
           <td>Fase 4</td>
           <td>Frontend &amp; Integración de Interfaces</td>
           <td><strong>25 %</strong></td>
-          <td>Pantallas conectadas, interacción reactiva y adaptación a tablets de taller.</td>
+          <td>Pantallas conectadas, interacción reactiva, validaciones y diseño adaptado a tablets de planta.</td>
         </tr>
         <tr>
           <td>Fase 5</td>
           <td>Pruebas QA, Seguridad &amp; UAT</td>
           <td><strong>15 %</strong></td>
-          <td>Pruebas de funcionalidad, corrección de bugs y validación con operarios.</td>
+          <td>Pruebas de funcionalidad integral, corrección de bugs y validación directa con operarios.</td>
         </tr>
         <tr>
           <td>Fase 6</td>
           <td>Despliegue &amp; Salida a Producción</td>
           <td><strong>5 %</strong></td>
-          <td>Pase a producción formal, capacitación a usuarios y monitoreo inicial.</td>
+          <td>Pase a producción formal, manual operativo, capacitación y monitoreo inicial en vivo.</td>
         </tr>
       </tbody>
     </table>
@@ -892,20 +944,14 @@ def build_manual_letter():
     <div class="work-caption">
       <strong>Figura 2.1:</strong> Vista expandida de Torre de Control mostrando la tarjeta de Fase 1 con el 10% ponderado, entregables requeridos y botón de auditoría técnica directa.
     </div>
-    <div class="steps-compact-grid">
-      <div class="step-compact-card">
-        <div class="step-compact-num">01</div>
-        <div class="step-compact-content">
-          <h5>Despliegue de Acordeones</h5>
-          <p>Al hacer clic en cualquier sistema se despliegan sus 6 etapas con código de color. Si una fase está incompleta, figura como 'Pendiente' y no suma puntaje.</p>
-        </div>
+
+    <div class="feature-explanation-box">
+      <h5>Explicación de Funcionalidades en Acordeones</h5>
+      <div class="feature-item-row">
+        <strong>• Acordeón Desplegable:</strong> Al hacer clic sobre cualquier aplicativo se expanden sus 6 fases con código de color. Si una fase está incompleta, figura como 'Pendiente' y no suma al porcentaje acumulado.
       </div>
-      <div class="step-compact-card">
-        <div class="step-compact-num">02</div>
-        <div class="step-compact-content">
-          <h5>Botón 'Auditar Fase'</h5>
-          <p>Exclusivo del Administrador para verificar los entregables de alcance y autorizar la transición formal a la siguiente etapa técnica.</p>
-        </div>
+      <div class="feature-item-row">
+        <strong>• Botón 'Auditar Fase':</strong> Abre el modal de certificación exclusivo de la Dirección de Aplicativos para revisar los entregables técnicos y habilitar la transición a la siguiente etapa.
       </div>
     </div>
   </div>
@@ -922,20 +968,14 @@ def build_manual_letter():
     <div class="work-caption">
       <strong>Figura 2.2:</strong> Modal interactivo de auditoría técnica exclusivo del Super Administrador para calificar entregables, aprobar formalmente el paso de etapa y emitir observaciones.
     </div>
-    <div class="steps-compact-grid">
-      <div class="step-compact-card">
-        <div class="step-compact-num">03</div>
-        <div class="step-compact-content">
-          <h5>Inspección de Entregables</h5>
-          <p>El Administrador revisa contratos de datos, diagramas y casos de uso antes de otorgar el visto bueno. Es un proceso secuencial obligatorio.</p>
-        </div>
+
+    <div class="feature-explanation-box">
+      <h5>Flujo de Aprobación y Dictamen Técnico</h5>
+      <div class="feature-item-row">
+        <strong>• Revisión de Evidencias:</strong> El Administrador valida que los diagramas de base de datos, endpoints o wireframes cumplan con la arquitectura STF.
       </div>
-      <div class="step-compact-card">
-        <div class="step-compact-num">04</div>
-        <div class="step-compact-content">
-          <h5>Aprobación &amp; Sincronización</h5>
-          <p>Al pulsar 'Aprobar y Certificar', el porcentaje ponderado se actualiza en tiempo real en Google Sheets y en los velocímetros del Dashboard.</p>
-        </div>
+      <div class="feature-item-row">
+        <strong>• Aprobación y Sincronización Inmediata:</strong> Al certificar una fase, el avance global del aplicativo sube automáticamente y se refleja en Google Sheets y en los velocímetros de gerencia.
       </div>
     </div>
   </div>
@@ -972,20 +1012,14 @@ def build_manual_letter():
     <div class="work-caption">
       <strong>Figura 3.1:</strong> Vista agrupada en 5 carpetas por programador: Jose Guzman (0 asignadas), Juan David (3 asignadas · 3 vencidas), Esteban Escobar (2 asignadas · 2 vencidas), Jhon Eyder (2 asignadas · 2 vencidas) y Edwin Diaz (0 asignadas).
     </div>
-    <div class="steps-compact-grid">
-      <div class="step-compact-card">
-        <div class="step-compact-num">01</div>
-        <div class="step-compact-content">
-          <h5>Jerarquía por Ingeniero</h5>
-          <p>Cada desarrollador cuenta con su carpeta con avatar, rol y contadores automáticos de tareas activas, cumplimiento y vencimientos en rojo.</p>
-        </div>
+
+    <div class="feature-explanation-box">
+      <h5>Explicación de Carpetas y Controles de Despliegue</h5>
+      <div class="feature-item-row">
+        <strong>• Carpetas Personales:</strong> Cada ingeniero dispone de un contenedor con su fotografía, usuario, tareas asignadas, porcentaje de cumplimiento y alertas de vencimiento en color rojo.
       </div>
-      <div class="step-compact-card">
-        <div class="step-compact-num">02</div>
-        <div class="step-compact-content">
-          <h5>Despliegue Rápido</h5>
-          <p>Botones 'Expandir Todo' y 'Colapsar Todo' en el extremo superior para auditar en un solo vistazo toda la carga semanal del equipo.</p>
-        </div>
+      <div class="feature-item-row">
+        <strong>• Botones 'Expandir Todo' y 'Colapsar Todo':</strong> Permite abrir o plegar todas las carpetas simultáneamente para auditar de forma inmediata la carga global del equipo.
       </div>
     </div>
   </div>
@@ -1002,13 +1036,21 @@ def build_manual_letter():
     <div class="work-caption">
       <strong>Figura 3.2:</strong> Despliegue granular de la carpeta de Juan David (Desarrollador) mostrando 3 tareas asignadas con semáforo rojo por caducidad de fecha límite en el aplicativo Control de Calidad AQL.
     </div>
-    <div class="info-box">
-      <h4>Semáforo Oficial de Estado Temporal</h4>
-      <p>
-        <span class="status-badge status-yellow">Amarillo: En Proceso</span> Tarea dentro de los plazos hábiles fijados.<br>
-        <span class="status-badge status-green">Verde: Cumplida</span> Verificada y certificada con 100% de cumplimiento.<br>
-        <span class="status-badge status-red">Rojo: Vencida</span> Fecha límite superada, activando alertas por correo corporativo (MailApp).
-      </p>
+
+    <div class="feature-explanation-box">
+      <h5>Semáforo Temporal y Auditoría Técnica Directa</h5>
+      <div class="feature-item-row">
+        <strong>• Amarillo (En Proceso):</strong> Tarea activa dentro de los plazos hábiles fijados.
+      </div>
+      <div class="feature-item-row">
+        <strong>• Verde (Cumplida):</strong> Tarea entregada, probada y certificada con 100% de cumplimiento.
+      </div>
+      <div class="feature-item-row">
+        <strong>• Rojo (En Riesgo / Vencida):</strong> Plazo caducado o riesgo inminente, disparando alertas por correo corporativo (MailApp).
+      </div>
+      <div class="feature-item-row">
+        <strong>• Auditoría Directa:</strong> El Administrador puede recalificar, modificar fecha límite o reasignar responsable en tiempo real.
+      </div>
     </div>
   </div>
 
@@ -1021,8 +1063,8 @@ def build_manual_letter():
   <div class="info-box">
     <h4>Parámetros de la Jornada Laboral Oficial de STF GROUP</h4>
     <p>
-      <strong>Horario Oficial:</strong> Lunes a Sábado de 6:00 AM a 1:00 PM (Turno matutino continuo de 7 horas de ingeniería).<br>
-      <strong>Días de Descanso:</strong> Domingos no laborables (marcados con patrón gris diagonal).<br>
+      <strong>Horario Oficial:</strong> Lunes a Sábado de 6:00 AM a 1:00 PM (Turno matutino continuo de 7 horas hábiles de desarrollo).<br>
+      <strong>Días de Descanso:</strong> Domingos no laborables (marcados con patrón gris diagonal en la cuadrícula).<br>
       <strong>Festivos Nacionales:</strong> Sombreados en rojo con franjas oblicuas distintivas (sin cómputo de horas hábiles).<br>
       <strong>Día Actual en Vivo:</strong> Enmarcado con borde dorado reflectante y etiqueta dorada superior.
     </p>
@@ -1039,6 +1081,19 @@ def build_manual_letter():
     </div>
     <div class="work-caption">
       <strong>Figura 4.1:</strong> Malla mensual de Noviembre 2026: festivos nacionales (2 y 16 de noviembre) sombreados en rojo, domingos de descanso en gris y día activo (28 de noviembre) enmarcado en amarillo dorado.
+    </div>
+
+    <div class="feature-explanation-box">
+      <h5>Explicación de Convenciones Visuales del Calendario</h5>
+      <div class="feature-item-row">
+        <strong>• Rojo (Festivos):</strong> Días festivos de ley en Colombia donde el contador de horas hábiles se pausa automáticamente.
+      </div>
+      <div class="feature-item-row">
+        <strong>• Verde (Compromisos y Entregas):</strong> Reuniones de sprint, despliegues y revisiones técnicas agendadas en franjas laborales.
+      </div>
+      <div class="feature-item-row">
+        <strong>• Arrastre de Tareas (Drag &amp; Drop):</strong> Permite arrastrar etiquetas entre casillas de días para reprogramar fechas límite oficiales al instante.
+      </div>
     </div>
   </div>
 
@@ -1083,7 +1138,7 @@ def build_manual_letter():
     </div>
   </div>
 
-  <!-- SECCIÓN 5: EQUIPO DE DESARROLLO & PERFILES (TOTALMENTE REAL Y COMPACTA) -->
+  <!-- SECCIÓN 5: EQUIPO DE DESARROLLO & PERFILES -->
   <div class="section-title-banner">
     <h2><span class="num-tag">5</span> Equipo de Desarrollo &amp; Perfiles</h2>
     <span class="subtag">Directorio de Talento &middot; Sincronización Hoja USUARIOS &middot; Avatares</span>
@@ -1101,25 +1156,20 @@ def build_manual_letter():
     <div class="work-caption">
       <strong>Figura 5.1:</strong> Directorio consolidado de la Oficina de Aplicativos: las 4 métricas superiores (5 Programadores, 91.8% Cumplimiento, 92.8% Calidad QA, 8.4 Tareas/Sem) y listado oficial sincronizado con Google Sheets.
     </div>
-    <div class="steps-compact-grid">
-      <div class="step-compact-card">
-        <div class="step-compact-num">01</div>
-        <div class="step-compact-content">
-          <h5>Indicadores de Ingeniería</h5>
-          <ul>
-            <li><strong>5 Programadores Activos:</strong> 100% capacidad asignada.</li>
-            <li><strong>91.8% Cumplimiento:</strong> Entregas puntuales en sprint.</li>
-            <li><strong>92.8% Calidad QA:</strong> Sin fallas críticas en planta.</li>
-            <li><strong>8.4 Tareas / Sem:</strong> Cadencia sostenida de entregas.</li>
-          </ul>
-        </div>
+
+    <div class="feature-explanation-box">
+      <h5>Explicación de Indicadores de Talento</h5>
+      <div class="feature-item-row">
+        <strong>• 5 Programadores Activos:</strong> Capacidad técnica total disponible para atención de proyectos industriales.
       </div>
-      <div class="step-compact-card">
-        <div class="step-compact-num">02</div>
-        <div class="step-compact-content">
-          <h5>Sincronización Cloud</h5>
-          <p>El indicador <code>● Hoja Sheets: Usuarios (Sincronizado)</code> certifica que nombres, correos corporativos y roles provienen de la hoja <code>USUARIOS</code> sin alteraciones locales.</p>
-        </div>
+      <div class="feature-item-row">
+        <strong>• 91.8% Cumplimiento a Tiempo:</strong> Índice de cumplimiento en sprint (+3.4% frente al mes anterior).
+      </div>
+      <div class="feature-item-row">
+        <strong>• 92.8% Índice de Calidad QA:</strong> Entregas probadas satisfactoriamente sin defectos bloqueantes en planta.
+      </div>
+      <div class="feature-item-row">
+        <strong>• Sincronización Hoja USUARIOS:</strong> Nombres, roles y credenciales provienen de la hoja maestra de Google Sheets.
       </div>
     </div>
   </div>
@@ -1188,24 +1238,17 @@ def build_manual_letter():
     <div class="work-caption">
       <strong>Figura 5.2:</strong> Modal interactivo de personalización de foto de perfil para el Administrador (Edwin Diaz · Admin &amp; Desarrollo): vista previa en tiempo real, carga directa de archivos (JPG, PNG, WEBP, GIF), enlace web con botón Probar y selección de avatares oficiales.
     </div>
-    <div class="steps-compact-grid">
-      <div class="step-compact-card">
-        <div class="step-compact-num">03</div>
-        <div class="step-compact-content">
-          <h5>Apertura del Modal</h5>
-          <p>El usuario pulsa <strong>'📷 Cambiar Mi Foto'</strong> en su fila del directorio o hace clic en su avatar en la esquina superior derecha.</p>
-        </div>
+
+    <div class="feature-explanation-box">
+      <h5>Los 3 Métodos de Asignación de Fotografía</h5>
+      <div class="feature-item-row">
+        <strong>1. Arrastre / Carga Local:</strong> Admite JPG, PNG, WEBP o GIF con auto-recorte circular automático.
       </div>
-      <div class="step-compact-card">
-        <div class="step-compact-num">04</div>
-        <div class="step-compact-content">
-          <h5>Métodos de Carga</h5>
-          <ul>
-            <li><strong>Carga Local:</strong> JPG, PNG, WEBP con auto-recorte.</li>
-            <li><strong>Enlace Web:</strong> Pega la URL y pulsa <em>'Probar'</em>.</li>
-            <li><strong>Avatares Oficiales:</strong> 5 avatares listos para asignar.</li>
-          </ul>
-        </div>
+      <div class="feature-item-row">
+        <strong>2. Enlace Directo URL:</strong> Permite ingresar una dirección web y verificarla con el botón <em>'Probar'</em>.
+      </div>
+      <div class="feature-item-row">
+        <strong>3. Avatares Oficiales:</strong> Galería predeterminada de 5 avatares ejecutivos para selección inmediata.
       </div>
     </div>
   </div>
@@ -1228,38 +1271,30 @@ def build_manual_letter():
     <div class="work-caption">
       <strong>Figura 6.1:</strong> Consolidado global de la compañía: selector de filtro de equipo (Todo el Equipo · Consolidado STF), las 4 tarjetas maestras (7 Sistemas, 56.0% Avance, 85 Incidencias QA con 79% subsanadas, 94% Eficiencia SLA) y los dos primeros cuadrantes analíticos.
     </div>
-    <div class="steps-compact-grid">
-      <div class="step-compact-card">
-        <div class="step-compact-num">01</div>
-        <div class="step-compact-content">
-          <h5>Selector de Filtro de Equipo</h5>
-          <p>Permite auditar el consolidado de planta o filtrar individualmente por Jose, Juan, Esteban, Jhon o Edwin para evaluar su aporte.</p>
-        </div>
+
+    <div class="feature-explanation-box">
+      <h5>Explicación de Macro-KPIs y Cuadrantes Superiores</h5>
+      <div class="feature-item-row">
+        <strong>• Selector de Filtro de Equipo:</strong> Permite consultar el rendimiento consolidado de toda la compañía o filtrar por un ingeniero en específico (Jose, Juan, Esteban, Jhon, Edwin).
       </div>
-      <div class="step-compact-card">
-        <div class="step-compact-num">02</div>
-        <div class="step-compact-content">
-          <h5>Las 4 Tarjetas Maestras</h5>
-          <ul>
-            <li><strong>7 Sistemas:</strong> Portafolio completo bajo control.</li>
-            <li><strong>56.0% Avance:</strong> 1 en producción, 6 en curso.</li>
-            <li><strong>85 Incidencias:</strong> 67 subsanadas formalmente (79%).</li>
-            <li><strong>94% SLA:</strong> Cumplimiento estricto en tiempo.</li>
-          </ul>
-        </div>
+      <div class="feature-item-row">
+        <strong>• Cuadrante 1 (Dona de Avance):</strong> Promedio general del 56% con el desglose exacto de los 7 sistemas de STF GROUP.
+      </div>
+      <div class="feature-item-row">
+        <strong>• Cuadrante 2 (Pruebas QA):</strong> Comparativa de 85 incidencias detectadas vs 67 subsanadas formalmente (79%), con 0 bugs críticos en producción y <strong>98.5% AQL</strong> en auditoría de calidad.
       </div>
     </div>
   </div>
 
   <div class="info-box">
-    <h4>Cuadrante 1: Avance Ponderado por Marca / Categoría (Dona Central 56% Promedio)</h4>
+    <h4>Desglose de Avance Ponderado por Sistema (Dona Central 56% Promedio)</h4>
     <table class="flat-table">
       <thead>
         <tr>
           <th>Aplicativo</th>
           <th>Líder Técnico</th>
           <th>Avance Real</th>
-          <th>Estado de Madurez</th>
+          <th>Estado de Madurez Tecnológica</th>
         </tr>
       </thead>
       <tbody>
@@ -1307,12 +1342,9 @@ def build_manual_letter():
         </tr>
       </tbody>
     </table>
-    <p style="font-size: 6.8pt; color: #475569; margin-top: 3px;">
-      <strong>Cuadrante 2 &middot; Pruebas QA:</strong> 0 Bugs Críticos en Planta y un Dictamen de Auditoría AQL del <strong>98.5%</strong>.
-    </p>
   </div>
 
-  <!-- BLOQUE DE TRABAJO 6.2 (FLUJO CONTINUO SIN SALTO ARTIFICIAL) -->
+  <!-- BLOQUE DE TRABAJO 6.2 -->
   <div class="work-block">
     <div class="work-block-header">
       <span class="work-block-title">Figura 6.2 &middot; Gráficas Analíticas Inferiores: Cobertura por Área y Balanceo de Equipo</span>
@@ -1324,34 +1356,19 @@ def build_manual_letter():
     <div class="work-caption">
       <strong>Figura 6.2:</strong> Panel inferior de Analítica: Cuadrante 3 (Cobertura de Digitalización por Área de Planta al 69%) y Cuadrante 4 (Balanceo de Capacidad &amp; Carga del Equipo con saturación real de cada ingeniero).
     </div>
-    <div class="steps-compact-grid">
-      <div class="step-compact-card">
-        <div class="step-compact-num">03</div>
-        <div class="step-compact-content">
-          <h5>Cobertura por Área (69%)</h5>
-          <ul>
-            <li><strong>Colchas, Corte, Tintorería, Torre:</strong> 100% en producción.</li>
-            <li><strong>Logística:</strong> 10% en desarrollo.</li>
-            <li><strong>Laboratorio:</strong> 5% en desarrollo.</li>
-          </ul>
-        </div>
+
+    <div class="feature-explanation-box">
+      <h5>Explicación de Cobertura de Planta y Balanceo de Carga</h5>
+      <div class="feature-item-row">
+        <strong>• Cuadrante 3 &mdash; Cobertura de Digitalización (69% Global):</strong> Manufactura Colchas (100%), Aseguramiento Calidad (100%), Torre de Control (100%), Planta Tintorería (100%), Logística y Satélites (10%) y Laboratorio Textil (5%).
       </div>
-      <div class="step-compact-card">
-        <div class="step-compact-num">04</div>
-        <div class="step-compact-content">
-          <h5>Balanceo de Capacidad</h5>
-          <ul>
-            <li><strong>Jose Guzman:</strong> 60% asignado (Carga Óptima).</li>
-            <li><strong>Juan David:</strong> 45% asignado (Carga Óptima).</li>
-            <li><strong>Esteban &amp; Jhon:</strong> 30% asignado cada uno.</li>
-            <li><strong>Edwin Diaz:</strong> 20% (Capacidad Libre).</li>
-          </ul>
-        </div>
+      <div class="feature-item-row">
+        <strong>• Cuadrante 4 &mdash; Balanceo de Capacidad (Benchmark 100%):</strong> Pondera la saturación de tareas: Jose Guzman 60% (Carga Óptima), Juan David 45% (Carga Óptima), Esteban Escobar 30%, Jhon Eyder 30% y Edwin Diaz 20% (Capacidad Libre para supervisión).
       </div>
     </div>
   </div>
 
-  <!-- SECCIÓN 7: MESA DE AYUDA & SOPORTE TÉCNICO (CONTINÚA NATURALMENTE) -->
+  <!-- SECCIÓN 7: MESA DE AYUDA & SOPORTE TÉCNICO -->
   <div class="section-title-banner">
     <h2><span class="num-tag">7</span> Mesa de Ayuda &amp; Soporte Técnico</h2>
     <span class="subtag">Telemetría en Vivo &middot; 7 Terminales Conectadas &middot; Auto-Enrutamiento</span>
@@ -1369,29 +1386,14 @@ def build_manual_letter():
     <div class="work-caption">
       <strong>Figura 7.1:</strong> Consolidado administrativo de soporte: telemetría en vivo (7 terminales conectadas, protocolo SLA activo, botón Dejar en 0), botón '+ Nueva Solicitud (Simular Planta)', las 4 tarjetas de estado (Total 7, Pendientes 1, Aceptadas 4, Rechazadas 2) y solicitud real STF-SUP-8271 auto-enrutada a Juan David.
     </div>
-    <div class="steps-compact-grid">
-      <div class="step-compact-card">
-        <div class="step-compact-num">01</div>
-        <div class="step-compact-content">
-          <h5>Cápsula de Telemetría de Planta</h5>
-          <ul>
-            <li><strong>7 Terminales Conectadas:</strong> Estaciones de taller activas.</li>
-            <li><strong>Protocolo SLA Activo:</strong> Temporizador en horas hábiles.</li>
-            <li><strong>Botón 'Sincronizar Planta':</strong> Actualiza tickets desde Sheets.</li>
-            <li><strong>Botón 'Dejar en 0':</strong> Reseteo de pruebas administrativas.</li>
-          </ul>
-        </div>
+
+    <div class="feature-explanation-box">
+      <h5>Explicación de Telemetría y Auto-Enrutamiento</h5>
+      <div class="feature-item-row">
+        <strong>• Telemetría en Vivo:</strong> Enlace continuo con 7 terminales industriales de planta textil. Incluye temporizador SLA activo y botón 'Sincronizar Planta'.
       </div>
-      <div class="step-compact-card">
-        <div class="step-compact-num">02</div>
-        <div class="step-compact-content">
-          <h5>Gestión y Enrutamiento</h5>
-          <ul>
-            <li><strong>+ Nueva Solicitud:</strong> Simula tickets de operarios de taller.</li>
-            <li><strong>Tarjetas de Estado:</strong> 7 Total, 1 Pendiente, 4 Aceptadas, 2 Rechazadas.</li>
-            <li><strong>Pestaña 'Eliminadas':</strong> Auditoría de descartes.</li>
-          </ul>
-        </div>
+      <div class="feature-item-row">
+        <strong>• Auto-Enrutamiento Inteligente:</strong> Cuando un operario reporta una novedad en un módulo (ej. Corte), el sistema remite el ticket automáticamente al desarrollador asignado a ese aplicativo.
       </div>
     </div>
   </div>
@@ -1441,25 +1443,14 @@ def build_manual_letter():
     <div class="work-caption">
       <strong>Figura 8.1:</strong> Panel superior de Ajustes: las 4 tarjetas de diagnóstico (Estándar SDLC 6 Fases 100%, Sincronización 5 Hojas Maestras, Benchmark 25 Mods/Mes, Alertas a 5 Días), Bloque 1 de Gobernanza de Fases y Bloque 2 de Motor Cloud.
     </div>
-    <div class="steps-compact-grid">
-      <div class="step-compact-card">
-        <div class="step-compact-num">01</div>
-        <div class="step-compact-content">
-          <h5>Diagnóstico Maestro</h5>
-          <ul>
-            <li><strong>SDLC 6 Fases (100%):</strong> Calidad mín. 95% AQL.</li>
-            <li><strong>5 Hojas Maestras:</strong> Enlace bidireccional permanente.</li>
-            <li><strong>25 Módulos / Mes:</strong> Meta trimestral Q4 del 85%.</li>
-            <li><strong>Alerta a 5 Días:</strong> Notificaciones activas por MailApp.</li>
-          </ul>
-        </div>
+
+    <div class="feature-explanation-box">
+      <h5>Explicación de Gobernanza y Motor Cloud</h5>
+      <div class="feature-item-row">
+        <strong>• Calibración SDLC:</strong> Permite ajustar la ponderación de las 6 etapas garantizando una suma exacta del 100% antes de pulsar 'Aplicar'.
       </div>
-      <div class="step-compact-card">
-        <div class="step-compact-num">02</div>
-        <div class="step-compact-content">
-          <h5>Calibración de Fases SDLC</h5>
-          <p>Permite ajustar porcentajes asegurando una suma exacta del 100%: Levantamiento 10%, Diseño 15%, Backend 30%, Frontend 25%, QA 15% y Despliegue 5%.</p>
-        </div>
+      <div class="feature-item-row">
+        <strong>• Switches de Automatización:</strong> Notificaciones por Correo MailApp, Sincronización Cloud Instantánea (Auto-Sync) y Alertas Preventivas en campana de supervisión.
       </div>
     </div>
   </div>
@@ -1522,30 +1513,14 @@ def build_manual_letter():
     <div class="work-caption">
       <strong>Figura 8.2:</strong> Panel inferior de Ajustes: Bloque 3 (Metas de Sprints, Cuota Mensual Proporcional por Desarrollador y botón Guardar Metas) y Bloque 4 (Bóveda de Respaldo JSON, Exportación a Excel CSV, Restablecimiento de Fábrica y selector de Modo Claro/Oscuro).
     </div>
-    <div class="steps-compact-grid">
-      <div class="step-compact-card">
-        <div class="step-compact-num">03</div>
-        <div class="step-compact-content">
-          <h5>Metas Cuantitativas de Sprint</h5>
-          <ul>
-            <li><strong>25 Mods/Mes:</strong> Ritmo de 8 Mods/Semana.</li>
-            <li><strong>85% Q4:</strong> Meta global trimestral de avance.</li>
-            <li><strong>5 Días SLA:</strong> Alerta anticipada de retraso.</li>
-            <li><strong>Cuotas:</strong> Jose (10), Juan (6), Jhon (6), Esteban (5).</li>
-          </ul>
-        </div>
+
+    <div class="feature-explanation-box">
+      <h5>Explicación de Bóveda y Metas de Sprints</h5>
+      <div class="feature-item-row">
+        <strong>• Umbrales de Sprint:</strong> Meta mensual de 25 módulos, meta semanal de 8 módulos, meta trimestral del 85% y alerta SLA a 5 días hábiles.
       </div>
-      <div class="step-compact-card">
-        <div class="step-compact-num">04</div>
-        <div class="step-compact-content">
-          <h5>Bóveda de Respaldo y Mantenimiento</h5>
-          <ul>
-            <li><strong>Descargar JSON:</strong> Snapshot completo de seguridad.</li>
-            <li><strong>Restaurar JSON:</strong> Recuperación total ante contingencias.</li>
-            <li><strong>Exportar CSV:</strong> Tabla ejecutiva para gerencia.</li>
-            <li><strong>Tema Visual:</strong> Selector de Modo Claro y Oscuro.</li>
-          </ul>
-        </div>
+      <div class="feature-item-row">
+        <strong>• Bóveda de Respaldo:</strong> Descarga instantánea de copias completas en JSON, restauración de emergencia, exportación a Excel (CSV) y selector de tema visual (Modo Claro vs Modo Oscuro).
       </div>
     </div>
   </div>
@@ -1646,24 +1621,25 @@ def build_manual_letter():
 </html>
 """
 
+def generate_pdf():
     html_file = os.path.abspath("manual_document.html")
     with open(html_file, "w", encoding="utf-8") as f:
         f.write(html_content)
-
+    
     chrome_path = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
     if not os.path.exists(chrome_path):
         chrome_path = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-
-    temp_pdf = os.path.join(os.environ.get("TEMP", "."), "manual_letter_temp.pdf")
+    
+    temp_pdf = os.path.join(os.environ.get("TEMP", "."), "manual_full_temp.pdf")
     final_pdf = os.path.abspath(r"assets\manual\Manual_Oficial_STF_Aplicativos.pdf")
-
+    
     if os.path.exists(temp_pdf):
         try: os.remove(temp_pdf)
         except Exception: pass
-
+    
     url = "file:///" + html_file.replace("\\", "/").replace(" ", "%20")
-    print(f"Compilando documento en formato carta desde {url}...")
-
+    print(f"Compilando documento completo en formato carta desde {url}...")
+    
     cmd = [
         chrome_path,
         "--headless=new",
@@ -1673,14 +1649,14 @@ def build_manual_letter():
         f"--print-to-pdf={temp_pdf}",
         url
     ]
-
+    
     subprocess.run(cmd, capture_output=True)
     time.sleep(2)
-
+    
     if os.path.exists(temp_pdf) and os.path.getsize(temp_pdf) > 0:
         shutil.copy2(temp_pdf, final_pdf)
         size_mb = os.path.getsize(final_pdf) / (1024 * 1024)
-        print(f"✓ PDF Formato Carta generado exitosamente: {final_pdf} ({size_mb:.2f} MB)")
+        print(f"✓ Manual Maestro generado exitosamente: {final_pdf} ({size_mb:.2f} MB)")
         try:
             os.remove(temp_pdf)
             os.remove(html_file)
@@ -1691,4 +1667,4 @@ def build_manual_letter():
         return False
 
 if __name__ == "__main__":
-    build_manual_letter()
+    generate_pdf()
