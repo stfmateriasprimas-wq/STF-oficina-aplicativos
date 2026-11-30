@@ -131,7 +131,7 @@ function renderManualNativeView() {
 
   // Botón directo para Exportar y Descargar el Documento PDF Oficial
   topBarHtml += `
-        <a href="assets/manual/Manual_Oficial_STF_Aplicativos.pdf" download="Manual_Oficial_STF_Aplicativos.pdf" class="btn-manual-download-pdf" title="Descargar la documentación oficial completa en archivo PDF">
+        <a href="assets/manual/Manual_Oficial_STF_Aplicativos.pdf?v=20261130" download="Manual_Oficial_STF_Aplicativos.pdf" class="btn-manual-download-pdf" onclick="handleManualDownloadClick(event)" title="Descargar la documentación oficial completa en archivo PDF (26 páginas)">
           <i data-lucide="download"></i>
           <span>Exportar Manual PDF Oficial</span>
         </a>
@@ -248,6 +248,30 @@ function setManualSimulatedDev(username) {
   manualSimulatedDevUsername = username;
   manualSimulatedRole = 'desarrollador';
   renderManualNativeView();
+}
+
+/**
+ * Notificación y retroalimentación interactiva al descargar el manual PDF oficial
+ */
+function handleManualDownloadClick(e) {
+  if (typeof showToast === 'function') {
+    showToast('📥 Descargando Manual Oficial PDF (26 páginas con capturas 4K, introducción y estándares SDLC)...', 'info');
+  }
+}
+
+/**
+ * Función global para invocar la exportación del PDF oficial desde cualquier módulo o botón
+ */
+function exportManualPDF() {
+  const link = document.createElement('a');
+  link.href = 'assets/manual/Manual_Oficial_STF_Aplicativos.pdf?v=' + Date.now();
+  link.download = 'Manual_Oficial_STF_Aplicativos.pdf';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  if (typeof showToast === 'function') {
+    showToast('📥 Descargando Manual Oficial PDF (26 páginas con capturas 4K, introducción y estándares SDLC)...', 'info');
+  }
 }
 
 // ============================================================================
