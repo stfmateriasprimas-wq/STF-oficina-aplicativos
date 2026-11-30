@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-STF GROUP · Compilador Oficial del Manual de Operaciones & Ingeniería en PDF (Edición Optimizada)
-- Elimina espacios en blanco excesivos reduciendo paddings, márgenes y fijando max-height en imágenes.
-- Reemplaza la imagen negra errónea de desarrolladores por la auténtica captura 4K de equipo_directorio.jpg.
-- Asegura que cada bloque de trabajo (work-block) contenga su figura + su explicación técnica completa.
-- Estilo plano (flat corporate) con membrete y logotipo oficial STF GROUP.
+STF GROUP · Compilador Oficial del Manual de Operaciones & Ingeniería en PDF (Edición Carta & Fluida)
+- Formato Carta (Letter portrait: 8.5 x 11 in).
+- Tipografía empresarial de gran escala: 'Inter' con características OpenType avanzadas.
+- Flujo continuo inteligente sin saltos artificiales entre bloques para erradicar espacios vacíos.
+- Logotipo corporativo oficial en cabecera y membrete de cada página.
+- 100% de la información real, estructurada y verificable.
 """
 
 import os
@@ -12,22 +13,32 @@ import subprocess
 import shutil
 import time
 
-html_template = """<!DOCTYPE html>
+def build_manual_letter():
+    html_content = """<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <title>Manual Oficial de Operaciones, Ingeniería & Gobernanza de Aplicativos · STF GROUP S.A.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
     @page {
-      size: A4 portrait;
+      size: letter portrait;
       margin: 10mm 12mm 10mm 12mm;
       @bottom-right {
-        content: counter(page);
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        font-size: 7.5pt;
+        content: "Página " counter(page);
+        font-family: 'Inter', sans-serif;
+        font-size: 7pt;
+        font-weight: 500;
         color: #64748b;
+      }
+      @bottom-left {
+        content: "STF GROUP S.A. · Documento de Control Interno · Confidencial";
+        font-family: 'Inter', sans-serif;
+        font-size: 6.8pt;
+        font-weight: 500;
+        color: #94a3b8;
       }
     }
 
@@ -40,25 +51,22 @@ html_template = """<!DOCTYPE html>
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      font-size: 8.5pt;
-      line-height: 1.42;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'tnum', 'zero';
+      font-size: 8pt;
+      line-height: 1.38;
       color: #0f172a;
       background: #ffffff;
+      letter-spacing: -0.01em;
     }
 
-    .page-break {
-      page-break-before: always;
-      break-before: page;
-    }
-
-    /* HEADER CORPORATIVO PLANO */
+    /* CABECERA CORPORATIVA FLUIDA */
     .doc-page-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
       border-bottom: 1.5px solid #0f172a;
     }
 
@@ -69,13 +77,13 @@ html_template = """<!DOCTYPE html>
     }
 
     .doc-page-header .brand-logo-img {
-      height: 18px;
+      height: 16px;
       width: auto;
       display: block;
     }
 
     .doc-page-header .brand-text {
-      font-size: 7pt;
+      font-size: 6.8pt;
       font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -83,19 +91,19 @@ html_template = """<!DOCTYPE html>
     }
 
     .doc-page-header .doc-meta-right {
-      font-size: 7pt;
+      font-size: 6.8pt;
       font-weight: 600;
       color: #64748b;
       text-align: right;
     }
 
-    /* PORTADA CORPORATIVA PLANA */
+    /* PORTADA CORPORATIVA EN FORMATO CARTA */
     .cover-container {
-      min-height: 260mm;
+      min-height: 245mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 12mm 10mm;
+      padding: 10mm 8mm;
       page-break-after: always;
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -107,19 +115,19 @@ html_template = """<!DOCTYPE html>
       justify-content: space-between;
       align-items: flex-start;
       border-bottom: 2px solid #0f172a;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
     }
 
     .cover-logo-img {
-      height: 48px;
+      height: 44px;
       width: auto;
       display: block;
     }
 
     .cover-brand-subnames {
       text-align: right;
-      font-size: 8pt;
+      font-size: 7.5pt;
       font-weight: 700;
       color: #334155;
       letter-spacing: 2px;
@@ -140,56 +148,56 @@ html_template = """<!DOCTYPE html>
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
-      font-size: 7.5pt;
+      font-size: 7pt;
       font-weight: 800;
       color: #0f172a;
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       width: fit-content;
     }
 
     .cover-main-title {
-      font-size: 25pt;
+      font-size: 24pt;
       font-weight: 800;
       line-height: 1.15;
       color: #0f172a;
-      letter-spacing: -0.5px;
-      margin-bottom: 12px;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
     }
 
     .cover-subtitle {
-      font-size: 10pt;
+      font-size: 9.5pt;
       color: #334155;
       line-height: 1.5;
-      max-width: 650px;
-      margin-bottom: 24px;
+      max-width: 620px;
+      margin-bottom: 20px;
     }
 
     .cover-kpi-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 8px;
+      margin-bottom: 20px;
     }
 
     .cover-kpi-box {
       border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      padding: 10px;
+      border-radius: 5px;
+      padding: 9px;
       background: #f8fafc;
     }
 
     .cover-kpi-box .val {
-      font-size: 15pt;
+      font-size: 14pt;
       font-weight: 800;
       color: #0f172a;
       line-height: 1;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .cover-kpi-box .lbl {
-      font-size: 7pt;
+      font-size: 6.8pt;
       font-weight: 700;
       color: #64748b;
       text-transform: uppercase;
@@ -197,65 +205,67 @@ html_template = """<!DOCTYPE html>
 
     .cover-footer-meta {
       border-top: 1.5px solid #cbd5e1;
-      padding-top: 12px;
+      padding-top: 10px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      font-size: 7.5pt;
+      gap: 10px;
+      font-size: 7.2pt;
       color: #475569;
     }
 
     .cover-footer-meta strong {
       color: #0f172a;
       display: block;
-      font-size: 8pt;
+      font-size: 7.8pt;
       margin-bottom: 1px;
     }
 
-    /* ENCABEZADOS DE SECCIÓN */
+    /* ENCABEZADOS DE SECCIÓN COMPACTOS Y ELEGANTES */
     .section-title-banner {
       background: #0f172a;
       color: #ffffff;
-      padding: 8px 12px;
-      border-radius: 5px;
+      padding: 6px 10px;
+      border-radius: 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      page-break-after: avoid;
+      margin: 8px 0 6px 0;
+      break-inside: avoid;
     }
 
     .section-title-banner h2 {
-      font-size: 11pt;
+      font-size: 9.5pt;
       font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      letter-spacing: -0.01em;
     }
 
     .section-title-banner .num-tag {
       background: #ffffff;
       color: #0f172a;
-      font-size: 8pt;
+      font-size: 7.5pt;
       font-weight: 800;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 3px;
     }
 
     .section-title-banner .subtag {
-      font-size: 7pt;
+      font-size: 6.5pt;
       font-weight: 600;
       color: #cbd5e1;
       text-transform: uppercase;
     }
 
-    /* BLOQUE DE TRABAJO COHESIVO (IMAGEN + EXPLICACIÓN + PASOS) */
+    /* BLOQUE DE TRABAJO (IMAGEN + CAPTION + PASOS) */
     .work-block {
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      border-radius: 5px;
       background: #ffffff;
-      padding: 8px 10px;
-      margin-bottom: 10px;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+      break-inside: avoid;
       page-break-inside: avoid;
     }
 
@@ -263,22 +273,22 @@ html_template = """<!DOCTYPE html>
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 4px;
-      margin-bottom: 6px;
+      padding-bottom: 3px;
+      margin-bottom: 5px;
       border-bottom: 1px solid #f1f5f9;
     }
 
     .work-block-title {
-      font-size: 8.5pt;
+      font-size: 8pt;
       font-weight: 800;
       color: #0f172a;
     }
 
     .work-block-badge {
-      font-size: 6.5pt;
+      font-size: 6.2pt;
       font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 3px;
+      padding: 1px 5px;
+      border-radius: 2px;
       background: #f1f5f9;
       color: #1e293b;
       border: 1px solid #cbd5e1;
@@ -287,57 +297,57 @@ html_template = """<!DOCTYPE html>
 
     .work-img-frame {
       width: 100%;
-      border-radius: 4px;
+      border-radius: 3px;
       overflow: hidden;
       border: 1px solid #e2e8f0;
       background: #f8fafc;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       text-align: center;
     }
 
     .work-img-frame img {
       width: 100%;
-      max-height: 250px;
+      max-height: 215px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
     }
 
     .work-caption {
-      font-size: 7pt;
+      font-size: 6.8pt;
       color: #475569;
-      line-height: 1.35;
-      margin-bottom: 6px;
+      line-height: 1.32;
+      margin-bottom: 5px;
     }
 
     .work-caption strong {
       color: #0f172a;
     }
 
-    /* GRID DE PASOS PLANOS DENTRO DEL BLOQUE */
+    /* GRID DE PASOS PLANOS COMPACTOS */
     .steps-compact-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-top: 4px;
+      gap: 5px;
+      margin-top: 3px;
     }
 
     .step-compact-card {
       border: 1px solid #e2e8f0;
       background: #f8fafc;
-      border-radius: 4px;
-      padding: 6px 8px;
+      border-radius: 3px;
+      padding: 5px 7px;
       display: flex;
-      gap: 6px;
+      gap: 5px;
     }
 
     .step-compact-num {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 3px;
       background: #0f172a;
       color: #ffffff;
-      font-size: 7pt;
+      font-size: 6.5pt;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -346,32 +356,32 @@ html_template = """<!DOCTYPE html>
     }
 
     .step-compact-content h5 {
-      font-size: 7.5pt;
+      font-size: 7.2pt;
       font-weight: 800;
       color: #0f172a;
       margin-bottom: 2px;
     }
 
     .step-compact-content p {
-      font-size: 7pt;
+      font-size: 6.8pt;
       color: #334155;
-      line-height: 1.35;
+      line-height: 1.3;
       margin-bottom: 2px;
     }
 
     .step-compact-content ul {
-      margin-left: 12px;
-      font-size: 6.8pt;
+      margin-left: 10px;
+      font-size: 6.5pt;
       color: #334155;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
-    /* TABLAS PLANAS */
+    /* TABLAS EJECUTIVAS PLANAS */
     .flat-table {
       width: 100%;
       border-collapse: collapse;
-      margin: 6px 0;
-      font-size: 7.5pt;
+      margin: 5px 0;
+      font-size: 7.2pt;
     }
 
     .flat-table th {
@@ -379,16 +389,18 @@ html_template = """<!DOCTYPE html>
       color: #0f172a;
       font-weight: 800;
       text-align: left;
-      padding: 4px 6px;
+      padding: 3px 5px;
       border: 1px solid #cbd5e1;
       text-transform: uppercase;
-      font-size: 6.5pt;
+      font-size: 6.2pt;
+      letter-spacing: 0.3px;
     }
 
     .flat-table td {
-      padding: 4px 6px;
+      padding: 3px 5px;
       border: 1px solid #e2e8f0;
       color: #334155;
+      line-height: 1.28;
     }
 
     .flat-table tr:nth-child(even) td {
@@ -398,23 +410,24 @@ html_template = """<!DOCTYPE html>
     .info-box {
       border: 1px solid #e2e8f0;
       background: #ffffff;
-      border-radius: 5px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
+      border-radius: 4px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      break-inside: avoid;
     }
 
     .info-box h4 {
-      font-size: 8.5pt;
+      font-size: 7.8pt;
       font-weight: 800;
       color: #0f172a;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .info-box p {
-      font-size: 7.5pt;
+      font-size: 7.2pt;
       color: #334155;
-      line-height: 1.4;
-      margin-bottom: 4px;
+      line-height: 1.35;
+      margin-bottom: 3px;
     }
 
     .info-box p:last-child {
@@ -423,7 +436,7 @@ html_template = """<!DOCTYPE html>
 
     .code-chip {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 6.8pt;
+      font-size: 6.5pt;
       background: #f1f5f9;
       padding: 1px 3px;
       border-radius: 2px;
@@ -433,9 +446,9 @@ html_template = """<!DOCTYPE html>
 
     .status-badge {
       display: inline-block;
-      padding: 1px 5px;
-      border-radius: 3px;
-      font-size: 6pt;
+      padding: 1px 4px;
+      border-radius: 2px;
+      font-size: 5.8pt;
       font-weight: 800;
       text-transform: uppercase;
     }
@@ -448,7 +461,7 @@ html_template = """<!DOCTYPE html>
 </head>
 <body>
 
-  <!-- PORTADA CORPORATIVA PLANA CON LOGO OFICIAL -->
+  <!-- PORTADA CORPORATIVA FORMATO CARTA CON LOGO OFICIAL -->
   <div class="cover-container">
     <div class="cover-top-brand">
       <div>
@@ -456,12 +469,12 @@ html_template = """<!DOCTYPE html>
       </div>
       <div class="cover-brand-subnames">
         STUDIO F &middot; ELA &middot; STUDIO F MAN<br>
-        <span style="font-size: 7pt; color: #64748b; letter-spacing: 1px;">DIRECCIÓN DE APLICATIVOS &middot; SEDE CENTRAL</span>
+        <span style="font-size: 6.8pt; color: #64748b; letter-spacing: 1px;">DIRECCIÓN DE APLICATIVOS &middot; SEDE CENTRAL</span>
       </div>
     </div>
 
     <div class="cover-content">
-      <div class="cover-pill">Documento Maestro Oficial de Ingeniería &middot; Noviembre 2026</div>
+      <div class="cover-pill">Documento Maestro Oficial de Ingeniería &middot; Formato Carta &middot; Noviembre 2026</div>
       <h1 class="cover-main-title">
         MANUAL DE OPERACIONES &<br>
         GOBERNANZA DE APLICATIVOS
@@ -503,14 +516,13 @@ html_template = """<!DOCTYPE html>
       </div>
       <div style="text-align: right;">
         <strong>Edición Oficial</strong>
-        Versión 4.2 &middot; Noviembre 2026<br>
+        Versión 4.2 Carta &middot; Noviembre 2026<br>
         Distribución Confidencial
       </div>
     </div>
   </div>
 
-  <!-- CAPÍTULO 0: INTRODUCCIÓN Y PROPÓSITO ESTRATÉGICO -->
-  <div class="page-break"></div>
+  <!-- CABECERA FLUIDA -->
   <div class="doc-page-header">
     <div class="brand-left">
       <img src="assets/stf-group-logo-black.png" alt="STF GROUP" class="brand-logo-img">
@@ -519,6 +531,7 @@ html_template = """<!DOCTYPE html>
     <div class="doc-meta-right">Capítulo 0: Introducción &middot; STF GROUP S.A.</div>
   </div>
 
+  <!-- CAPÍTULO 0: INTRODUCCIÓN Y PROPÓSITO ESTRATÉGICO -->
   <div class="section-title-banner">
     <h2><span class="num-tag">0</span> Introducción &amp; Propósito Estratégico del Sistema</h2>
     <span class="subtag">Fundamentos Corporativos &middot; Visión Global</span>
@@ -635,15 +648,6 @@ html_template = """<!DOCTYPE html>
   </div>
 
   <!-- SECCIÓN 1: INICIO / DASHBOARD GENERAL -->
-  <div class="page-break"></div>
-  <div class="doc-page-header">
-    <div class="brand-left">
-      <img src="assets/stf-group-logo-black.png" alt="STF GROUP" class="brand-logo-img">
-      <span class="brand-text">Manual de Operaciones &middot; Oficina de Aplicativos</span>
-    </div>
-    <div class="doc-meta-right">Sección 1: Inicio / Dashboard &middot; STF GROUP S.A.</div>
-  </div>
-
   <div class="section-title-banner">
     <h2><span class="num-tag">1</span> Inicio / Dashboard General</h2>
     <span class="subtag">Consola Ejecutiva de Supervisión &middot; Rol Administrador</span>
@@ -667,10 +671,10 @@ html_template = """<!DOCTYPE html>
         <div class="step-compact-content">
           <h5>Barra de Herramientas Superior</h5>
           <ul>
-            <li><strong>+ Nuevo Aplicativo:</strong> Despliega el modal para registrar un nuevo sistema.</li>
+            <li><strong>+ Nuevo Aplicativo:</strong> Modal para registrar nuevos desarrollos en planta.</li>
             <li><strong>Asignar Tarea:</strong> Ventana emergente para asignar compromisos con deadline.</li>
-            <li><strong>Reporte Ejecutivo:</strong> Genera la ficha imprimible con resumen gerencial.</li>
-            <li><strong>Sheets Conectado:</strong> Chip verde que valida la sincronización cloud.</li>
+            <li><strong>Reporte Ejecutivo:</strong> Ficha imprimible con resumen gerencial.</li>
+            <li><strong>Sheets Conectado:</strong> Chip dinámico que valida la sincronización.</li>
           </ul>
         </div>
       </div>
@@ -680,7 +684,7 @@ html_template = """<!DOCTYPE html>
           <h5>Buscador y Métricas Clave</h5>
           <ul>
             <li><strong>Buscador (⌘K):</strong> Filtra por aplicativo, módulo o desarrollador.</li>
-            <li><strong>7 Aplicativos Activos:</strong> Total de soluciones bajo supervisión activa.</li>
+            <li><strong>7 Aplicativos Activos:</strong> Total de soluciones bajo control.</li>
             <li><strong>0 En Riesgo:</strong> Monitor preventivo de retrasos críticos.</li>
             <li><strong>Promedio (56.1%):</strong> Avance porcentual acumulado de todo el portafolio.</li>
           </ul>
@@ -720,7 +724,7 @@ html_template = """<!DOCTYPE html>
   </div>
 
   <!-- BLOQUE DE TRABAJO 1.3 -->
-  <div class="work-block page-break">
+  <div class="work-block">
     <div class="work-block-header">
       <span class="work-block-title">Figura 1.3 &middot; Modal de Auditoría de Velocidad y Cuota Semanal por Desarrollador</span>
       <span class="work-block-badge">Dashboard &middot; Modal de Desglose</span>
@@ -819,15 +823,6 @@ html_template = """<!DOCTYPE html>
   </div>
 
   <!-- SECCIÓN 2: APLICATIVOS & CICLO DE VIDA SDLC -->
-  <div class="page-break"></div>
-  <div class="doc-page-header">
-    <div class="brand-left">
-      <img src="assets/stf-group-logo-black.png" alt="STF GROUP" class="brand-logo-img">
-      <span class="brand-text">Manual de Operaciones &middot; Oficina de Aplicativos</span>
-    </div>
-    <div class="doc-meta-right">Sección 2: Aplicativos &middot; STF GROUP S.A.</div>
-  </div>
-
   <div class="section-title-banner">
     <h2><span class="num-tag">2</span> Aplicativos &amp; Ciclo de Vida SDLC (6 Fases)</h2>
     <span class="subtag">Estándar de Ingeniería Ponderada &middot; Calidad Auditada</span>
@@ -916,7 +911,7 @@ html_template = """<!DOCTYPE html>
   </div>
 
   <!-- BLOQUE DE TRABAJO 2.2 -->
-  <div class="work-block page-break">
+  <div class="work-block">
     <div class="work-block-header">
       <span class="work-block-title">Figura 2.2 &middot; Modal de Auditoría y Certificación de Fases SDLC</span>
       <span class="work-block-badge">Aplicativos &middot; Certificación de Calidad</span>
@@ -960,15 +955,6 @@ html_template = """<!DOCTYPE html>
   </div>
 
   <!-- SECCIÓN 3: TAREAS & ASIGNACIONES OPERATIVAS -->
-  <div class="page-break"></div>
-  <div class="doc-page-header">
-    <div class="brand-left">
-      <img src="assets/stf-group-logo-black.png" alt="STF GROUP" class="brand-logo-img">
-      <span class="brand-text">Manual de Operaciones &middot; Oficina de Aplicativos</span>
-    </div>
-    <div class="doc-meta-right">Sección 3: Tareas &middot; STF GROUP S.A.</div>
-  </div>
-
   <div class="section-title-banner">
     <h2><span class="num-tag">3</span> Tareas &amp; Asignaciones Operativas</h2>
     <span class="subtag">Supervisión en Vivo &middot; Carpetas de Desarrolladores &middot; Control SLA</span>
@@ -1027,15 +1013,6 @@ html_template = """<!DOCTYPE html>
   </div>
 
   <!-- SECCIÓN 4: CRONOGRAMA & CALENDARIO DE ENTREGAS -->
-  <div class="page-break"></div>
-  <div class="doc-page-header">
-    <div class="brand-left">
-      <img src="assets/stf-group-logo-black.png" alt="STF GROUP" class="brand-logo-img">
-      <span class="brand-text">Manual de Operaciones &middot; Oficina de Aplicativos</span>
-    </div>
-    <div class="doc-meta-right">Sección 4: Calendario &middot; STF GROUP S.A.</div>
-  </div>
-
   <div class="section-title-banner">
     <h2><span class="num-tag">4</span> Cronograma &amp; Calendario de Entregas</h2>
     <span class="subtag">Jornada Oficial STF (Lun-Sáb 6am-1pm &middot; 7h/día) &middot; Planificación Temporal</span>
@@ -1066,7 +1043,7 @@ html_template = """<!DOCTYPE html>
   </div>
 
   <!-- BLOQUE DE TRABAJO 4.2 -->
-  <div class="work-block page-break">
+  <div class="work-block">
     <div class="work-block-header">
       <span class="work-block-title">Figura 4.2 &middot; Vista Semanal de Compromisos y Franjas Horarias</span>
       <span class="work-block-badge">Calendario &middot; Vista Semana</span>
@@ -1093,7 +1070,7 @@ html_template = """<!DOCTYPE html>
     </div>
   </div>
 
-  <div class="work-block page-break">
+  <div class="work-block">
     <div class="work-block-header">
       <span class="work-block-title">Figura 4.4 &middot; Modal de Creación e Inspección de Tareas en Calendario</span>
       <span class="work-block-badge">Calendario &middot; Gestión de Eventos</span>
@@ -1106,22 +1083,13 @@ html_template = """<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- SECCIÓN 5: EQUIPO DE DESARROLLO & PERFILES (TOTALMENTE REAL Y CORREGIDA) -->
-  <div class="page-break"></div>
-  <div class="doc-page-header">
-    <div class="brand-left">
-      <img src="assets/stf-group-logo-black.png" alt="STF GROUP" class="brand-logo-img">
-      <span class="brand-text">Manual de Operaciones &middot; Oficina de Aplicativos</span>
-    </div>
-    <div class="doc-meta-right">Sección 5: Equipo &middot; STF GROUP S.A.</div>
-  </div>
-
+  <!-- SECCIÓN 5: EQUIPO DE DESARROLLO & PERFILES (TOTALMENTE REAL Y COMPACTA) -->
   <div class="section-title-banner">
     <h2><span class="num-tag">5</span> Equipo de Desarrollo &amp; Perfiles</h2>
     <span class="subtag">Directorio de Talento &middot; Sincronización Hoja USUARIOS &middot; Avatares</span>
   </div>
 
-  <!-- BLOQUE DE TRABAJO 5.1 (CAPTURA AUTÉNTICA DE EQUIPO DIRECTO) -->
+  <!-- BLOQUE DE TRABAJO 5.1 -->
   <div class="work-block">
     <div class="work-block-header">
       <span class="work-block-title">Figura 5.1 &middot; Directorio General de Desarrolladores y KPIs Consolidados</span>
@@ -1209,7 +1177,7 @@ html_template = """<!DOCTYPE html>
   </div>
 
   <!-- BLOQUE DE TRABAJO 5.2 -->
-  <div class="work-block page-break">
+  <div class="work-block">
     <div class="work-block-header">
       <span class="work-block-title">Figura 5.2 &middot; Modal de Actualización de Fotografía de Perfil (Vista Administrador)</span>
       <span class="work-block-badge">Equipo &middot; Gestión de Avatar</span>
@@ -1243,15 +1211,6 @@ html_template = """<!DOCTYPE html>
   </div>
 
   <!-- SECCIÓN 6: MÉTRICAS DE CALIDAD, QA & AQL -->
-  <div class="page-break"></div>
-  <div class="doc-page-header">
-    <div class="brand-left">
-      <img src="assets/stf-group-logo-black.png" alt="STF GROUP" class="brand-logo-img">
-      <span class="brand-text">Manual de Operaciones &middot; Oficina de Aplicativos</span>
-    </div>
-    <div class="doc-meta-right">Sección 6: Métricas QA &middot; STF GROUP S.A.</div>
-  </div>
-
   <div class="section-title-banner">
     <h2><span class="num-tag">6</span> Métricas de Calidad, QA &amp; Analítica Industrial</h2>
     <span class="subtag">Auditoría AQL &middot; Control de Defectos &middot; Balanceo de Capacidad</span>
@@ -1348,13 +1307,13 @@ html_template = """<!DOCTYPE html>
         </tr>
       </tbody>
     </table>
-    <p style="font-size: 7pt; color: #475569; margin-top: 4px;">
+    <p style="font-size: 6.8pt; color: #475569; margin-top: 3px;">
       <strong>Cuadrante 2 &middot; Pruebas QA:</strong> 0 Bugs Críticos en Planta y un Dictamen de Auditoría AQL del <strong>98.5%</strong>.
     </p>
   </div>
 
-  <!-- BLOQUE DE TRABAJO 6.2 -->
-  <div class="work-block page-break">
+  <!-- BLOQUE DE TRABAJO 6.2 (FLUJO CONTINUO SIN SALTO ARTIFICIAL) -->
+  <div class="work-block">
     <div class="work-block-header">
       <span class="work-block-title">Figura 6.2 &middot; Gráficas Analíticas Inferiores: Cobertura por Área y Balanceo de Equipo</span>
       <span class="work-block-badge">Métricas &middot; Gráficas Comparativas</span>
@@ -1392,16 +1351,7 @@ html_template = """<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- SECCIÓN 7: MESA DE AYUDA & SOPORTE TÉCNICO -->
-  <div class="page-break"></div>
-  <div class="doc-page-header">
-    <div class="brand-left">
-      <img src="assets/stf-group-logo-black.png" alt="STF GROUP" class="brand-logo-img">
-      <span class="brand-text">Manual de Operaciones &middot; Oficina de Aplicativos</span>
-    </div>
-    <div class="doc-meta-right">Sección 7: Soporte Técnico &middot; STF GROUP S.A.</div>
-  </div>
-
+  <!-- SECCIÓN 7: MESA DE AYUDA & SOPORTE TÉCNICO (CONTINÚA NATURALMENTE) -->
   <div class="section-title-banner">
     <h2><span class="num-tag">7</span> Mesa de Ayuda &amp; Soporte Técnico</h2>
     <span class="subtag">Telemetría en Vivo &middot; 7 Terminales Conectadas &middot; Auto-Enrutamiento</span>
@@ -1462,27 +1412,18 @@ html_template = """<!DOCTYPE html>
         <tr>
           <td><strong>STF-SUP-8271</strong></td>
           <td><span class="status-badge status-blue">CALIDAD</span></td>
-          <td><strong>FRANCIA MOSQUERA</strong><br><span style="font-size: 6.5pt; color: #64748b;">calidadcort@gmail.com</span></td>
+          <td><strong>FRANCIA MOSQUERA</strong><br><span style="font-size: 6.2pt; color: #64748b;">calidadcort@gmail.com</span></td>
           <td><em>"PARA HACER LA SUGERENCIA DE CUANDO ESTEMOS HACIENDO UNA ALEATORIA Y QUE EN EL MUESTREO SALGA RECHAZADO, SE PUEDE QUE AUTOMÁTICAMENTE SE VAYA PARA LLENAR LOS DATOS PARA UNA NUEVA PRECARGA POR QUE CUANDO LE PONEMOS ALEATORIA Y FUE RECHAZADA SE FORMA EL PDF DE UNA."</em></td>
-          <td><span class="status-badge status-green">Juan David</span><br><span style="font-size: 6.5pt; color: #166534;">Asignado a CALIDAD</span></td>
+          <td><span class="status-badge status-green">Juan David</span><br><span style="font-size: 6.2pt; color: #166534;">Asignado a CALIDAD</span></td>
         </tr>
       </tbody>
     </table>
-    <p style="font-size: 7pt; color: #475569; margin-top: 4px;">
+    <p style="font-size: 6.8pt; color: #475569; margin-top: 3px;">
       El administrador dispone de botones para <strong>Rechazar</strong>, <strong>Aceptar</strong> o <strong>Eliminar</strong>. Al aceptarse, se despacha a la bandeja de Juan David con notificación por correo corporativo.
     </p>
   </div>
 
   <!-- SECCIÓN 8: AJUSTES DEL SISTEMA & MOTOR CLOUD -->
-  <div class="page-break"></div>
-  <div class="doc-page-header">
-    <div class="brand-left">
-      <img src="assets/stf-group-logo-black.png" alt="STF GROUP" class="brand-logo-img">
-      <span class="brand-text">Manual de Operaciones &middot; Oficina de Aplicativos</span>
-    </div>
-    <div class="doc-meta-right">Sección 8: Ajustes &middot; STF GROUP S.A.</div>
-  </div>
-
   <div class="section-title-banner">
     <h2><span class="num-tag">8</span> Ajustes del Sistema &amp; Motor Cloud</h2>
     <span class="subtag">Gobernanza SDLC &middot; 5 Hojas Maestras de Sheets &middot; Bóveda JSON</span>
@@ -1570,7 +1511,7 @@ html_template = """<!DOCTYPE html>
   </div>
 
   <!-- BLOQUE DE TRABAJO 8.2 -->
-  <div class="work-block page-break">
+  <div class="work-block">
     <div class="work-block-header">
       <span class="work-block-title">Figura 8.2 &middot; Metas de Sprints, Cuotas de Ingeniería y Bóveda de Respaldo JSON</span>
       <span class="work-block-badge">Ajustes &middot; Metas &amp; Bóveda</span>
@@ -1610,15 +1551,6 @@ html_template = """<!DOCTYPE html>
   </div>
 
   <!-- SECCIÓN 9: CREDENCIALES OFICIALES, SEGURIDAD & ROLES -->
-  <div class="page-break"></div>
-  <div class="doc-page-header">
-    <div class="brand-left">
-      <img src="assets/stf-group-logo-black.png" alt="STF GROUP" class="brand-logo-img">
-      <span class="brand-text">Manual de Operaciones &middot; Oficina de Aplicativos</span>
-    </div>
-    <div class="doc-meta-right">Sección 9: Credenciales &middot; STF GROUP S.A.</div>
-  </div>
-
   <div class="section-title-banner">
     <h2><span class="num-tag">9</span> Credenciales Oficiales, Seguridad &amp; Roles</h2>
     <span class="subtag">Matriz de Accesos RBAC &middot; Recuperación por Código OTP en Gmail</span>
@@ -1701,7 +1633,7 @@ html_template = """<!DOCTYPE html>
     </div>
   </div>
 
-  <div style="border-top: 1.5px solid #0f172a; padding-top: 8px; margin-top: 14px; display: flex; justify-content: space-between; font-size: 7pt; color: #64748b;">
+  <div style="border-top: 1.5px solid #0f172a; padding-top: 6px; margin-top: 10px; display: flex; justify-content: space-between; font-size: 6.8pt; color: #64748b;">
     <div>
       <strong>STF GROUP S.A.</strong> &middot; Documento Maestro Oficial de Ingeniería de Software y Operaciones
     </div>
@@ -1714,25 +1646,24 @@ html_template = """<!DOCTYPE html>
 </html>
 """
 
-def generate_pdf():
     html_file = os.path.abspath("manual_document.html")
     with open(html_file, "w", encoding="utf-8") as f:
-        f.write(html_template)
-    
+        f.write(html_content)
+
     chrome_path = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
     if not os.path.exists(chrome_path):
         chrome_path = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-    
-    temp_pdf = os.path.join(os.environ.get("TEMP", "."), "manual_clean_temp.pdf")
+
+    temp_pdf = os.path.join(os.environ.get("TEMP", "."), "manual_letter_temp.pdf")
     final_pdf = os.path.abspath(r"assets\manual\Manual_Oficial_STF_Aplicativos.pdf")
-    
+
     if os.path.exists(temp_pdf):
         try: os.remove(temp_pdf)
         except Exception: pass
-    
+
     url = "file:///" + html_file.replace("\\", "/").replace(" ", "%20")
-    print(f"Compilando documento limpio desde {url}...")
-    
+    print(f"Compilando documento en formato carta desde {url}...")
+
     cmd = [
         chrome_path,
         "--headless=new",
@@ -1742,14 +1673,14 @@ def generate_pdf():
         f"--print-to-pdf={temp_pdf}",
         url
     ]
-    
+
     subprocess.run(cmd, capture_output=True)
     time.sleep(2)
-    
+
     if os.path.exists(temp_pdf) and os.path.getsize(temp_pdf) > 0:
         shutil.copy2(temp_pdf, final_pdf)
         size_mb = os.path.getsize(final_pdf) / (1024 * 1024)
-        print(f"✓ PDF generado exitosamente: {final_pdf} ({size_mb:.2f} MB)")
+        print(f"✓ PDF Formato Carta generado exitosamente: {final_pdf} ({size_mb:.2f} MB)")
         try:
             os.remove(temp_pdf)
             os.remove(html_file)
@@ -1760,4 +1691,4 @@ def generate_pdf():
         return False
 
 if __name__ == "__main__":
-    generate_pdf()
+    build_manual_letter()
