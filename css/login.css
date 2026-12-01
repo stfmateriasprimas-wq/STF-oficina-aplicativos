@@ -211,26 +211,26 @@ html, body {
 .stf-split-container {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   width: 100%;
-  max-width: 1060px;
+  max-width: 1240px;
   margin: 0 auto;
-  gap: 56px;
+  gap: 48px;
   flex: 1;
-  padding: 10px 20px 20px 20px;
+  padding: 10px 10px 20px 10px;
 }
 
 /* ==========================================================================
    LEFT COLUMN: HERO HEADLINE, ANIMATION & SUB-BRANDS
    ========================================================================== */
 .stf-hero-col {
-  flex: 0 0 470px;
-  max-width: 480px;
+  flex: 1 1 auto;
+  max-width: 660px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  min-height: 560px;
+  min-height: 600px;
   padding: 4px 0 8px 0;
   position: relative;
   z-index: 10;
@@ -239,13 +239,13 @@ html, body {
 .hero-header-tag {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 11px;
+  gap: 10px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 2.4px;
   text-transform: uppercase;
   color: var(--cyan-primary);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.90);
   align-self: flex-start;
   text-align: left;
@@ -253,16 +253,16 @@ html, body {
 
 .tag-dash {
   color: var(--cyan-primary);
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .hero-title {
-  font-size: 45px;
+  font-size: clamp(46px, 4.3vw, 60px);
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.7px;
+  line-height: 1.12;
+  letter-spacing: -1.1px;
   color: #FFFFFF;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
   display: flex;
   flex-direction: column;
   align-self: flex-start;
@@ -287,10 +287,10 @@ html, body {
 }
 
 .hero-subtext {
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.55;
-  color: #94A3B8;
-  max-width: 440px;
+  color: #CBD5E1;
+  max-width: 540px;
   margin-bottom: 0;
   font-weight: 400;
   align-self: flex-start;
@@ -304,12 +304,12 @@ html, body {
 .stf-graphic-stage {
   position: relative;
   width: 100%;
-  max-width: 360px;
-  height: 250px;
+  max-width: 420px;
+  height: 280px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 12px 0 16px 0;
+  margin: 14px 0 18px 0;
   align-self: flex-start;
   cursor: pointer;
 }
@@ -547,15 +547,15 @@ body.verifying-credentials .isometric-cube {
 }
 
 .subbrand-name {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 2.2px;
   color: #CBD5E1;
   text-transform: uppercase;
 }
 
 .subbrand-ela-img {
-  height: 18px;
+  height: 21px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -569,7 +569,7 @@ body.verifying-credentials .isometric-cube {
 }
 
 .subbrand-man small {
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.5px;
   color: #94A3B8;
@@ -645,13 +645,12 @@ body.verifying-credentials .isometric-cube {
   will-change: transform, box-shadow;
 }
 
-/* Hover con micro-zoom sutil y resplandor blanco suave */
+/* Tarjeta de logueo fija (sin desplazamiento en hover, solo resplandor sutil) */
 .stf-terminal-card:hover {
-  transform: scale(1.02) translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.30);
   box-shadow: 
-    0 35px 80px -15px rgba(0, 0, 0, 0.90),
-    0 0 44px 0 rgba(255, 255, 255, 0.10),
+    0 30px 70px -15px rgba(0, 0, 0, 0.90),
+    0 0 40px 0 rgba(255, 255, 255, 0.10),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
