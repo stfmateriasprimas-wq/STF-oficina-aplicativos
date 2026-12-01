@@ -64,7 +64,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=76">
+  <link rel="stylesheet" href="css/styles.css?v=77">
 </head>
 
 <body>
@@ -332,42 +332,44 @@
             </button>
             <div class="header-dev-dropdown notif-center-dropdown" id="notificationsDropdown"
               style="width: 380px; right: 0;">
-              <div class="dropdown-session-header"
-                style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;">
-                <div style="display: flex; align-items: center; gap: 8px;">
-                  <span style="font-size: 13px; font-weight: 800; color: #1E293B;">🔔 Notificaciones</span>
-                  <span class="badge" id="notifRoleBadge"
-                    style="font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #EEF2FF; color: #4E65FF;">Super
-                    Admin</span>
+              <div class="notif-top-bar-wrap">
+                <div class="dropdown-session-header"
+                  style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;">
+                  <div class="notif-header-title-group" style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 13px; font-weight: 800; color: #1E293B;">🔔 Notificaciones</span>
+                    <span class="badge" id="notifRoleBadge"
+                      style="font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #EEF2FF; color: #4E65FF;">Super
+                      Admin</span>
+                  </div>
+                  <div class="notif-header-actions-group" style="display: flex; align-items: center; gap: 8px;">
+                    <button type="button" class="text-link-btn" onclick="markAllNotificationsRead()"
+                      style="font-size: 11px; font-weight: 600; color: #64748B; background: transparent; border: none; cursor: pointer; text-decoration: underline;"
+                      title="Marcar todas como leídas">Marcar leídas</button>
+                    <button type="button" class="btn-close-notif-dropdown" onclick="closeNotificationsDropdown()"
+                      title="Cerrar panel de notificaciones">
+                      <i data-lucide="x"></i>
+                    </button>
+                  </div>
                 </div>
-                <div style="display: flex; align-items: center; gap: 8px;">
-                  <button type="button" class="text-link-btn" onclick="markAllNotificationsRead()"
-                    style="font-size: 11px; font-weight: 600; color: #64748B; background: transparent; border: none; cursor: pointer; text-decoration: underline;"
-                    title="Marcar todas como leídas">Marcar leídas</button>
-                  <button type="button" class="btn-close-notif-dropdown" onclick="closeNotificationsDropdown()"
-                    title="Cerrar panel de notificaciones">
-                    <i data-lucide="x"></i>
+                <div class="notif-controls-bar">
+                  <button type="button" class="notif-ctrl-btn" onclick="testNotificationAlert()"
+                    title="Probar sonido y alerta visual">
+                    <i data-lucide="volume-2"></i>
+                    <span>Probar Sonido</span>
+                  </button>
+                  <button type="button" class="notif-ctrl-btn" id="btnToggleSound" onclick="toggleNotificationSound()"
+                    title="Silenciar o activar sonido">
+                    <i data-lucide="bell" id="iconSoundStatus"></i>
+                    <span id="labelSoundStatus">Sonido: ON</span>
+                  </button>
+                  <button type="button" class="notif-ctrl-btn" onclick="requestNotificationPermission()"
+                    title="Habilitar notificaciones en el celular">
+                    <i data-lucide="smartphone"></i>
+                    <span>Alertas Móvil</span>
                   </button>
                 </div>
               </div>
-              <div class="notif-controls-bar">
-                <button type="button" class="notif-ctrl-btn" onclick="testNotificationAlert()"
-                  title="Probar sonido y alerta visual">
-                  <i data-lucide="volume-2"></i>
-                  <span>Probar Sonido</span>
-                </button>
-                <button type="button" class="notif-ctrl-btn" id="btnToggleSound" onclick="toggleNotificationSound()"
-                  title="Silenciar o activar sonido">
-                  <i data-lucide="bell" id="iconSoundStatus"></i>
-                  <span id="labelSoundStatus">Sonido: ON</span>
-                </button>
-                <button type="button" class="notif-ctrl-btn" onclick="requestNotificationPermission()"
-                  title="Habilitar notificaciones en el celular">
-                  <i data-lucide="smartphone"></i>
-                  <span>Alertas Móvil</span>
-                </button>
-              </div>
-              <div class="dev-drop-divider" style="margin: 0 0 8px 0;"></div>
+              <div class="dev-drop-divider notif-desktop-divider" style="margin: 0 0 8px 0;"></div>
               <div id="notificationsListContainer"
                 style="max-height: 350px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px 4px;">
                 <!-- Populated dynamically via JS -->
@@ -4190,7 +4192,7 @@
   <script src="js/html2pdf.bundle.min.js"></script>
   <script src="js/data.js?v=47"></script>
   <script src="js/sheets-sync.js?v=53"></script>
-  <script src="js/app.js?v=71"></script>
+  <script src="js/app.js?v=72"></script>
   <script src="js/manual.js?v=28"></script>
   <script src="js/mobile-frame.js?v=2"></script>
 </body>

@@ -9531,14 +9531,19 @@ function initApp() {
     notifEl.classList.add('show');
     if (backdrop) backdrop.classList.add('show');
 
-    // Posicionamiento responsivo exacto
+    // Posicionamiento responsivo exacto (Horizontal en PC > 768px, Vertical intacto en Móvil <= 768px)
     if (window.innerWidth > 768 && btn) {
       const rect = btn.getBoundingClientRect();
+      const desktopWidth = Math.min(900, window.innerWidth - 48);
+      let rightOffset = Math.max(16, window.innerWidth - rect.right);
+      if (window.innerWidth - rightOffset - desktopWidth < 16) {
+        rightOffset = Math.max(16, Math.floor((window.innerWidth - desktopWidth) / 2));
+      }
       notifEl.style.position = 'fixed';
       notifEl.style.top = `${rect.bottom + 8}px`;
-      notifEl.style.right = `${Math.max(14, window.innerWidth - rect.right)}px`;
+      notifEl.style.right = `${rightOffset}px`;
       notifEl.style.left = 'auto';
-      notifEl.style.width = '380px';
+      notifEl.style.width = `${desktopWidth}px`;
     } else {
       notifEl.style.position = 'fixed';
       notifEl.style.top = '56px';
@@ -9595,10 +9600,15 @@ function initApp() {
     if (notifEl && notifEl.classList.contains('show')) {
       if (window.innerWidth > 768 && btn) {
         const rect = btn.getBoundingClientRect();
+        const desktopWidth = Math.min(900, window.innerWidth - 48);
+        let rightOffset = Math.max(16, window.innerWidth - rect.right);
+        if (window.innerWidth - rightOffset - desktopWidth < 16) {
+          rightOffset = Math.max(16, Math.floor((window.innerWidth - desktopWidth) / 2));
+        }
         notifEl.style.top = `${rect.bottom + 8}px`;
-        notifEl.style.right = `${Math.max(14, window.innerWidth - rect.right)}px`;
+        notifEl.style.right = `${rightOffset}px`;
         notifEl.style.left = 'auto';
-        notifEl.style.width = '380px';
+        notifEl.style.width = `${desktopWidth}px`;
       } else {
         notifEl.style.top = '56px';
         notifEl.style.left = '10px';
@@ -9607,6 +9617,19 @@ function initApp() {
       }
     }
   });
+
+  // Desplazamiento horizontal suave con rueda del ratón en el panel de notificaciones (Solo PC)
+  const notifListWheelEl = document.getElementById('notificationsListContainer');
+  if (notifListWheelEl) {
+    notifListWheelEl.addEventListener('wheel', (e) => {
+      if (window.innerWidth > 768 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        if (notifListWheelEl.scrollWidth > notifListWheelEl.clientWidth) {
+          e.preventDefault();
+          notifListWheelEl.scrollLeft += e.deltaY;
+        }
+      }
+    }, { passive: false });
+  }
 
   // Initial renders
   ensureTaskObservationsData();
