@@ -41,11 +41,11 @@
         });
       }
 
-      // Auto-sincronización inicial en segundo plano desde Google Sheets
+      // Auto-sincronización inicial rápida en segundo plano desde Google Sheets
       if (this.isConnected()) {
         setTimeout(() => {
           this.pullCloudData(true);
-        }, 1200);
+        }, 400);
       }
     },
 
@@ -218,7 +218,7 @@
           const parsedCfg = JSON.parse(rawCfg);
           if (parsedCfg.emailAlerts === false) sendEmailPref = false;
         }
-      } catch (e) {}
+      } catch (e) { }
 
       let cleanDeadline = data.deadline || '';
       if (cleanDeadline) {
@@ -666,9 +666,9 @@
         let canonicalId = null;
         if (typeof window.resolveCanonicalDevId === 'function') {
           canonicalId = window.resolveCanonicalDevId(username) ||
-                        window.resolveCanonicalDevId(idPassword) ||
-                        window.resolveCanonicalDevId(nameFromSheet) ||
-                        window.resolveCanonicalDevId(email);
+            window.resolveCanonicalDevId(idPassword) ||
+            window.resolveCanonicalDevId(nameFromSheet) ||
+            window.resolveCanonicalDevId(email);
         }
 
         // Buscar coincidencia en developers existentes por ID canónico, usuario, nombre o email
@@ -696,20 +696,20 @@
               customAvatars[match.id] = avatarFromSheet;
               if (match.username) customAvatars[match.username.toLowerCase()] = avatarFromSheet;
               localStorage.setItem('STF_DEV_CUSTOM_AVATARS', JSON.stringify(customAvatars));
-            } catch (e) {}
+            } catch (e) { }
           } else {
             try {
               const customAvatars = JSON.parse(localStorage.getItem('STF_DEV_CUSTOM_AVATARS') || '{}');
               const saved = customAvatars[match.id] || (match.username && customAvatars[match.username.toLowerCase()]);
               if (saved) match.avatar = saved;
-            } catch (e) {}
+            } catch (e) { }
           }
         } else {
           // Crear nuevo desarrollador importado desde la hoja de Sheets
           let customAvatars = {};
           try {
             customAvatars = JSON.parse(localStorage.getItem('STF_DEV_CUSTOM_AVATARS') || '{}');
-          } catch (e) {}
+          } catch (e) { }
           const cleanName = nameFromSheet || username.replace(/[@._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
           const newDev = {
             id: canonicalId || `dev_${username.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase()}`,
@@ -826,109 +826,114 @@
         return { success: false, message: 'Google Sheets no conectado.' };
       }
 
+      // Evitar peticiones solapadas si ya hay una sincronización en curso
+      if (this._pullInFlight) {
+        return this._pullInFlight;
+      }
+
       if (!silent) {
         this.setSyncingState(true);
       }
 
-      try {
-        let syncedCount = 0;
-        let phaseUpdatesCount = 0;
-        let syncedObsCount = 0;
-        let fullDataLoaded = false;
-
-        // 1. Intentar get_all_data (Endpoint directo de tablas en Apps Script)
+      const runPull = (async () => {
         try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 7000);
-          const res = await fetch(`${this.url}?action=get_all_data&_t=${Date.now()}`, { signal: controller.signal });
-          clearTimeout(timeoutId);
-          if (res.ok) {
-            const json = await res.json();
-            if (json && json.status === 'success') {
-              fullDataLoaded = true;
-              if (Array.isArray(json.tasks) && json.tasks.length > 0) {
-                syncedCount = this.mergeCloudTasks(json.tasks);
-              }
-              if (Array.isArray(json.systems) && json.systems.length > 0) {
-                this.mergeCloudSystems(json.systems);
-              }
-              if (Array.isArray(json.webSystems) && json.webSystems.length > 0) {
-                this.mergeCloudWebSystems(json.webSystems);
-              }
-              if (Array.isArray(json.observations) && json.observations.length > 0) {
-                syncedObsCount = this.mergeCloudObservations(json.observations);
-              }
-              if (Array.isArray(json.supportTickets) && json.supportTickets.length > 0) {
-                this.mergeCloudSupportTickets(json.supportTickets);
-              }
+          let syncedCount = 0;
+          let phaseUpdatesCount = 0;
+          let syncedObsCount = 0;
+          let usersSynced = false;
+          let avatarChangesCount = 0;
+
+          const fetchJsonWithTimeout = async (url, ms) => {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), ms);
+            try {
+              const res = await fetch(url, { signal: controller.signal });
+              return res.ok ? await res.json() : null;
+            } finally {
+              clearTimeout(timeoutId);
+            }
+          };
+
+          const ts = Date.now();
+          // Ejecutar las 3 consultas de Google Sheets EN PARALELO (~3x más rápido que secuencial)
+          const [allDataRes, usersRes, updatesRes] = await Promise.allSettled([
+            fetchJsonWithTimeout(`${this.url}?action=get_all_data&_t=${ts}`, 7000),
+            this.pullUsersFromSheets(true),
+            fetchJsonWithTimeout(`${this.url}?action=get_updates&_t=${ts}`, 8000)
+          ]);
+
+          // 1. Procesar tablas maestras (get_all_data)
+          if (allDataRes.status === 'fulfilled' && allDataRes.value && allDataRes.value.status === 'success') {
+            const json = allDataRes.value;
+            if (Array.isArray(json.tasks) && json.tasks.length > 0) {
+              syncedCount = this.mergeCloudTasks(json.tasks);
+            }
+            if (Array.isArray(json.systems) && json.systems.length > 0) {
+              this.mergeCloudSystems(json.systems);
+            }
+            if (Array.isArray(json.webSystems) && json.webSystems.length > 0) {
+              this.mergeCloudWebSystems(json.webSystems);
+            }
+            if (Array.isArray(json.observations) && json.observations.length > 0) {
+              syncedObsCount = this.mergeCloudObservations(json.observations);
+            }
+            if (Array.isArray(json.supportTickets) && json.supportTickets.length > 0) {
+              this.mergeCloudSupportTickets(json.supportTickets);
             }
           }
+
+          // 2. Procesar usuarios sincronizados
+          if (usersRes.status === 'fulfilled' && usersRes.value && usersRes.value.success) {
+            usersSynced = true;
+          }
+
+          // 3. Procesar bitácora en tiempo real (get_updates)
+          if (updatesRes.status === 'fulfilled' && updatesRes.value && updatesRes.value.status === 'success' && Array.isArray(updatesRes.value.data)) {
+            const result = this.mergeUpdatesFromBitacora(updatesRes.value.data);
+            syncedCount += (result.taskCount || 0);
+            phaseUpdatesCount += (result.phaseCount || 0);
+            avatarChangesCount += (result.avatarChangesCount || 0);
+          }
+
+          const now = new Date();
+          const timeStr = now.toLocaleDateString('es-CO') + ' ' + now.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+          localStorage.setItem(STORAGE_KEYS.LAST_SYNC, timeStr);
+
+          if (!silent) {
+            this.setSyncingState(false);
+            this.updateUiStatus();
+          }
+
+          // Refrescar vistas en pantalla SOLO si hubo cambios reales o si la sincronización fue manual
+          const hasRealChanges = (syncedCount > 0 || phaseUpdatesCount > 0 || syncedObsCount > 0 || avatarChangesCount > 0 || usersSynced);
+          if (hasRealChanges && typeof window.refreshAllViews === 'function') {
+            window.refreshAllViews();
+          } else if (!silent && typeof window.refreshAllViews === 'function') {
+            window.refreshAllViews();
+          }
+
+          if (!silent) {
+            let msg = `☁️ ¡Sincronización con Google Sheets completada!`;
+            if (syncedCount > 0) msg += ` Se cargaron ${syncedCount} solicitudes/tareas.`;
+            if (phaseUpdatesCount > 0) msg += ` Se actualizaron ${phaseUpdatesCount} fases.`;
+            if (syncedObsCount > 0) msg += ` Se sincronizaron ${syncedObsCount} observaciones.`;
+            if (typeof window.showToast === 'function') {
+              window.showToast(msg);
+            }
+          }
+
+          return { success: true, syncedCount, phaseUpdatesCount, syncedObsCount };
         } catch (err) {
-          // get_all_data puede no existir si el script desplegado es v2.6 anterior, usamos fallback
+          if (!silent) this.setSyncingState(false);
+          console.warn('[SheetsSync] Error en pullCloudData:', err);
+          return { success: false, message: err.message };
+        } finally {
+          this._pullInFlight = null;
         }
+      })();
 
-        // 1.1 Sincronizar siempre directorio de usuarios y fotos de perfil desde Google Sheets
-        let usersSynced = false;
-        try {
-          const userRes = await this.pullUsersFromSheets(true);
-          if (userRes && userRes.success) usersSynced = true;
-        } catch (errUsers) {
-          console.warn('[SheetsSync] Error trayendo usuarios en pullCloudData:', errUsers);
-        }
-
-        // 2. Consultar siempre la Bitácora de Cambios (get_updates) para sincronizar tickets de soporte en tiempo real
-        let avatarChangesCount = 0;
-        try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 8000);
-          const res = await fetch(`${this.url}?action=get_updates&_t=${Date.now()}`, { signal: controller.signal });
-          clearTimeout(timeoutId);
-          if (res.ok) {
-            const json = await res.json();
-            if (json.status === 'success' && Array.isArray(json.data)) {
-              const result = this.mergeUpdatesFromBitacora(json.data);
-              syncedCount += (result.taskCount || 0);
-              phaseUpdatesCount += (result.phaseCount || 0);
-              avatarChangesCount += (result.avatarChangesCount || 0);
-            }
-          }
-        } catch (e) {
-          console.warn('[SheetsSync] Error consultando bitácora de Google Sheets:', e);
-        }
-
-        const now = new Date();
-        const timeStr = now.toLocaleDateString('es-CO') + ' ' + now.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
-        localStorage.setItem(STORAGE_KEYS.LAST_SYNC, timeStr);
-
-        if (!silent) {
-          this.setSyncingState(false);
-          this.updateUiStatus();
-        }
-
-        // Refrescar vistas en pantalla SOLO si hubo cambios reales en los datos o si la sincronización fue manual
-        const hasRealChanges = (syncedCount > 0 || phaseUpdatesCount > 0 || syncedObsCount > 0 || avatarChangesCount > 0 || usersSynced);
-        if (hasRealChanges && typeof window.refreshAllViews === 'function') {
-          window.refreshAllViews();
-        } else if (!silent && typeof window.refreshAllViews === 'function') {
-          window.refreshAllViews();
-        }
-
-        if (!silent) {
-          let msg = `☁️ ¡Sincronización con Google Sheets completada!`;
-          if (syncedCount > 0) msg += ` Se cargaron ${syncedCount} solicitudes/tareas.`;
-          if (phaseUpdatesCount > 0) msg += ` Se actualizaron ${phaseUpdatesCount} fases.`;
-          if (syncedObsCount > 0) msg += ` Se sincronizaron ${syncedObsCount} observaciones.`;
-          if (typeof window.showToast === 'function') {
-            window.showToast(msg);
-          }
-        }
-
-        return { success: true, syncedCount, phaseUpdatesCount, syncedObsCount };
-      } catch (err) {
-        if (!silent) this.setSyncingState(false);
-        console.warn('[SheetsSync] Error en pullCloudData:', err);
-        return { success: false, message: err.message };
-      }
+      this._pullInFlight = runPull;
+      return runPull;
     },
 
     /**
@@ -989,8 +994,8 @@
         const isEval = rawStatus.includes('audit') || rawStatus.includes('aprob') || rawStatus === 'evaluated';
 
         // Fecha de referencia actual del sistema STF
-        const systemTodayStr = (typeof getSystemReferenceDate === 'function') 
-          ? getSystemReferenceDate().toISOString().substring(0, 10) 
+        const systemTodayStr = (typeof getSystemReferenceDate === 'function')
+          ? getSystemReferenceDate().toISOString().substring(0, 10)
           : '2026-11-18';
 
         // 1. Obtener y normalizar Fecha y Hora de Creación / Registro Real
@@ -1305,7 +1310,7 @@
 
         // Si el ticket fue purgado localmente de forma definitiva, no revivirlo
         let purgedCodes = [];
-        try { purgedCodes = JSON.parse(localStorage.getItem('STF_PURGED_SUPPORT_TICKETS') || '[]'); } catch(e){}
+        try { purgedCodes = JSON.parse(localStorage.getItem('STF_PURGED_SUPPORT_TICKETS') || '[]'); } catch (e) { }
         if (purgedCodes.includes(ctCode.toUpperCase())) {
           return;
         }
@@ -1337,7 +1342,7 @@
         if (typeof window.saveData === 'function') {
           window.saveData(state);
         } else {
-          try { localStorage.setItem('STF_DATA_V1', JSON.stringify(state)); } catch(e){}
+          try { localStorage.setItem('STF_DATA_V1', JSON.stringify(state)); } catch (e) { }
         }
 
         if (typeof window.renderSupportView === 'function') {
@@ -1414,7 +1419,7 @@
               appObj.progress = auditedStore[appObj.id].progress;
             }
           }
-        } catch (e) {}
+        } catch (e) { }
 
         if (!hasAdminAudit) {
           const cloudProg = Number(sys.progress);
@@ -1716,7 +1721,7 @@
 
           // Si el ticket fue purgado localmente, ignorar
           let purgedCodes = [];
-          try { purgedCodes = JSON.parse(localStorage.getItem('STF_PURGED_SUPPORT_TICKETS') || '[]'); } catch(e){}
+          try { purgedCodes = JSON.parse(localStorage.getItem('STF_PURGED_SUPPORT_TICKETS') || '[]'); } catch (e) { }
           if (purgedCodes.includes(cleanCode.toUpperCase())) {
             return;
           }
@@ -1764,7 +1769,7 @@
                   badge: isAct ? 'Actualización' : 'Soporte Técnico'
                 });
               }
-            } catch(e) {}
+            } catch (e) { }
           }
         }
 
@@ -1813,7 +1818,7 @@
                   customAvatars[targetDev.id] = pData.avatar;
                   if (targetDev.username) customAvatars[targetDev.username.toLowerCase()] = pData.avatar;
                   localStorage.setItem('STF_DEV_CUSTOM_AVATARS', JSON.stringify(customAvatars));
-                } catch (e) {}
+                } catch (e) { }
                 avatarChangesCount++;
               }
             }
@@ -1827,7 +1832,7 @@
         if (typeof window.saveData === 'function') {
           window.saveData(state);
         } else {
-          try { localStorage.setItem('STF_DATA_V1', JSON.stringify(state)); } catch(e){}
+          try { localStorage.setItem('STF_DATA_V1', JSON.stringify(state)); } catch (e) { }
         }
 
         if (avatarChangesCount > 0 && typeof window.refreshAllViews === 'function') {

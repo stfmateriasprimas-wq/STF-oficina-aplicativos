@@ -929,8 +929,9 @@ function startAutomatedNotificationPolling() {
   const initialNotifs = getNotificationsData();
   initialNotifs.forEach(n => lastKnownNotifIds.add(n.id));
 
-  // Sondeo en segundo plano silencioso y fluido cada 25 segundos
+  // Sondeo en segundo plano inteligente cada 35 segundos (pausa cuando la pestaña está oculta)
   automatedPollingInterval = setInterval(async () => {
+    if (document.hidden) return;
     try {
       if (window.SheetsSync && typeof window.SheetsSync.pullCloudData === 'function') {
         await window.SheetsSync.pullCloudData(true);
@@ -939,7 +940,7 @@ function startAutomatedNotificationPolling() {
     } catch (err) {
       console.warn('[Polling Automatizado]', err);
     }
-  }, 25000);
+  }, 35000);
 }
 
 function checkAndAlertNewNotifications() {
@@ -6743,7 +6744,25 @@ function hashString(str) {
   return hash;
 }
 
-function downloadExecutiveReportDoc() {
+// Carga diferida bajo demanda de librerías pesadas (ahorra >1 MB en el arranque inicial)
+const _stfLoadedScripts = {};
+function loadScriptOnce(src) {
+  if (_stfLoadedScripts[src]) return _stfLoadedScripts[src];
+  _stfLoadedScripts[src] = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = (e) => {
+      delete _stfLoadedScripts[src];
+      reject(e);
+    };
+    document.head.appendChild(s);
+  });
+  return _stfLoadedScripts[src];
+}
+
+async function downloadExecutiveReportDoc() {
   const element = document.getElementById('executiveReportDocumentPaper');
   if (!element) {
     showToast('Error: No se encontró el documento para exportar.');
@@ -6754,6 +6773,17 @@ function downloadExecutiveReportDoc() {
   const cleanDev = devId === 'all' ? 'Portafolio_Global' : (getDeveloperById(devId)?.name.replace(/\s+/g, '_') || 'Desarrollador');
   const dateStr = new Date().toISOString().split('T')[0];
   const filename = `Reporte_Ejecutivo_STF_GROUP_${cleanDev}_${dateStr}.pdf`;
+
+  if (typeof html2pdf === 'undefined') {
+    showToast('Cargando motor PDF bajo demanda...');
+    try {
+      await loadScriptOnce('js/html2pdf.bundle.min.js');
+    } catch (e) {
+      showToast('Iniciando diálogo para guardar como PDF...');
+      window.print();
+      return;
+    }
+  }
 
   if (typeof html2pdf === 'undefined') {
     showToast('Iniciando diálogo para guardar como PDF...');
@@ -9133,6 +9163,7 @@ function applyTheme(theme, showNotice = false) {
       window.__lucideThemeHookInstalled = true;
       const originalCreate = window.lucide.createIcons;
       window.lucide.createIcons = function (options) {
+        if (!options && !document.querySelector('[data-lucide]')) return;
         try { originalCreate.call(this, options); } catch (e) { }
         const darkActive = document.body.classList.contains('dark-mode');
         const sunHtml = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
@@ -10017,6 +10048,16 @@ function switchView(viewName) {
     }
     if (typeof renderManualNativeView === 'function') {
       renderManualNativeView();
+    } else {
+      const manualBox = document.getElementById('manualNativeContainer');
+      if (manualBox && !manualBox.innerHTML.trim()) {
+        manualBox.innerHTML = '<div style="padding:40px;text-align:center;color:#64748B;font-weight:600;">Cargando Manual de Operaciones...</div>';
+      }
+      loadScriptOnce('js/manual.js?v=28').then(() => {
+        if (typeof renderManualNativeView === 'function') renderManualNativeView();
+      }).catch(() => {
+        if (manualBox) manualBox.innerHTML = '<div style="padding:40px;text-align:center;color:#EF4444;">No se pudo cargar el módulo de Manual.</div>';
+      });
     }
   }
 

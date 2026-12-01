@@ -51,17 +51,20 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="application-name" content="STF-AP S.A.">
 
-  <!-- Google Fonts: Plus Jakarta Sans (Modern Geometric SaaS Typography) -->
+  <!-- Google Fonts & Preconnects (Fast First Paint) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (Non-blocking) -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
 
-  <!-- Chart.js for Smooth Curves & Glow Bars -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Chart.js for Smooth Curves & Glow Bars (Non-blocking) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/styles.css?v=78">
@@ -4188,13 +4191,10 @@
     <span id="toastMessage">Operación realizada exitosamente</span>
   </div>
 
-  <!-- Application Logic Scripts -->
-  <script src="js/html2pdf.bundle.min.js"></script>
-  <script src="js/data.js?v=47"></script>
-  <script src="js/sheets-sync.js?v=53"></script>
-  <script src="js/app.js?v=73"></script>
-  <script src="js/manual.js?v=28"></script>
-  <script src="js/mobile-frame.js?v=2"></script>
+  <!-- Application Logic Scripts (Core deferred; html2pdf & manual.js lazy-loaded on demand) -->
+  <script src="js/data.js?v=48" defer></script>
+  <script src="js/sheets-sync.js?v=54" defer></script>
+  <script src="js/app.js?v=74" defer></script>
 </body>
 
 </html>

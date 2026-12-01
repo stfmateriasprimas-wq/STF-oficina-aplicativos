@@ -22,13 +22,16 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="application-name" content="STF-AP S.A.">
 
-  <!-- Google Fonts: Plus Jakarta Sans (4K Geometric Typography) -->
+  <!-- Google Fonts & Preconnects (Fast First Paint) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="prefetch" href="index.html" as="document">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (Non-blocking) -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
 
   <!-- Login Stylesheet (4K & High-DPI Optimized) -->
   <link rel="stylesheet" href="css/login.css?v=30">
@@ -52,7 +55,7 @@
   <div class="cyber-bg-container" id="cyberBgContainer">
     <!-- STF Company Headquarters Real Photography -->
     <div class="bg-building-cinematic">
-      <img src="assets/stf-headquarters-hd.jpg" alt="STF GROUP Sede Corporativa" class="bg-building-img" id="bgBuildingImg">
+      <img src="assets/stf-headquarters-hd.jpg" alt="STF GROUP Sede Corporativa" class="bg-building-img" id="bgBuildingImg" fetchpriority="high" decoding="async">
     </div>
 
     <!-- 4K Deep Midnight-Sapphire Gradient Mesh (Preserva la visibilidad de la sede) -->
@@ -403,9 +406,7 @@
     <span id="loginToastMsg">Operación completada</span>
   </div>
 
-  <!-- Interactive Logic -->
-  <script src="js/light-tunnel.js?v=9"></script>
-  <script src="js/login.js?v=23"></script>
-  <script src="js/mobile-frame.js?v=2"></script>
+  <!-- Interactive Logic (Optimized, zero dead scripts) -->
+  <script src="js/login.js?v=24" defer></script>
 </body>
 </html>
