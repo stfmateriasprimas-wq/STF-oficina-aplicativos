@@ -9618,19 +9618,6 @@ function initApp() {
     }
   });
 
-  // Desplazamiento horizontal suave con rueda del ratón en el panel de notificaciones (Solo PC)
-  const notifListWheelEl = document.getElementById('notificationsListContainer');
-  if (notifListWheelEl) {
-    notifListWheelEl.addEventListener('wheel', (e) => {
-      if (window.innerWidth > 768 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        if (notifListWheelEl.scrollWidth > notifListWheelEl.clientWidth) {
-          e.preventDefault();
-          notifListWheelEl.scrollLeft += e.deltaY;
-        }
-      }
-    }, { passive: false });
-  }
-
   // Initial renders
   ensureTaskObservationsData();
   renderStackedDeck();
