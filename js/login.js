@@ -1119,10 +1119,8 @@ function applyPreselectedUser() {
 
   if (!matched) return;
 
-  // 1. Encender la lámpara automáticamente si está apagada para iluminar la tarjeta de login
-  if (!isLampOn) {
-    toggleLampState();
-  }
+  // 1. Asegurar tarjeta de login visible
+  document.body.classList.add('lamp-on');
 
   // 2. Pre-cargar el campo de usuario con el usuario oficial
   const emailInput = document.getElementById('loginEmail');
