@@ -1500,6 +1500,18 @@ body.verifying-credentials .isometric-cube {
   .bg-tech-grid {
     display: none !important;
   }
+  /* En móvil aclaramos el velo oscuro y aumentamos la transparencia de la tarjeta para ver la fachada STF */
+  .bg-building-img {
+    filter: brightness(0.78) contrast(1.06) saturate(0.95) !important;
+  }
+  .bg-midnight-mesh {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0.48) 100%) !important;
+  }
+  .stf-terminal-card {
+    background: rgba(0, 0, 0, 0.38) !important;
+    backdrop-filter: blur(12px) saturate(120%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(120%) !important;
+  }
   .stf-card-col {
     flex: 0 0 auto !important;
     min-height: 0 !important;
