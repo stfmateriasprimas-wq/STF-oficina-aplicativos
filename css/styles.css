@@ -10163,6 +10163,32 @@ body.dark-mode .btn-modal-delete-task:hover {
   height: 13px !important;
 }
 
+/* Lucecita parpadeante color amarillo pollito en solicitudes de soporte pendientes (no aceptadas) */
+.st-pending-pulse-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #FDE047;
+  border: 1.5px solid #EAB308;
+  box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.85), 0 0 10px rgba(253, 224, 71, 0.95);
+  flex-shrink: 0;
+  animation: stChickYellowBlink 1.15s ease-in-out infinite;
+}
+
+@keyframes stChickYellowBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.85), 0 0 10px rgba(253, 224, 71, 0.95);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.22);
+    box-shadow: 0 0 0 7px rgba(250, 204, 21, 0), 0 0 14px rgba(253, 224, 71, 0.65);
+  }
+}
+
 /* ============================================================================
    CENTRO DE NOTIFICACIONES HORIZONTAL — SOLO VISTA PC / DESKTOP (>= 769px)
    (La vista móvil <= 768px conserva intacto su diseño vertical original)

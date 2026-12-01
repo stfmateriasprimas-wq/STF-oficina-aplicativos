@@ -14817,12 +14817,43 @@ function renderSupportView() {
     });
   }
 
-  // Ordenar: pendientes primero, luego por fecha descendente
+  // Ordenar estrictamente por fecha de registro (la solicitud más reciente siempre encabeza la lista)
   displayTickets.sort((a, b) => {
-    if (a.status === 'pendiente' && b.status !== 'pendiente') return -1;
-    if (a.status !== 'pendiente' && b.status === 'pendiente') return 1;
-    return new Date(b.createdAt) - new Date(a.createdAt);
+    const timeA = a && a.createdAt ? new Date(a.createdAt).getTime() : 0;
+    const timeB = b && b.createdAt ? new Date(b.createdAt).getTime() : 0;
+    return (Number.isNaN(timeB) ? 0 : timeB) - (Number.isNaN(timeA) ? 0 : timeA);
   });
+
+  // Si el usuario (Admin o Desarrollador) está visualizando el apartado de Soporte Técnico,
+  // marcar como leídas las notificaciones de esas solicitudes para quitar el indicador rojo de la campanita
+  const supportViewEl = document.getElementById('view-support');
+  if (supportViewEl && supportViewEl.classList.contains('active') && Array.isArray(scopedTickets) && scopedTickets.length > 0) {
+    try {
+      readNotificationsSet = loadUserReadNotifications();
+      let markedAny = false;
+      scopedTickets.forEach(t => {
+        if (!t || !t.id) return;
+        const adminNotifId = `notif_sup_${t.id}`;
+        const devNotifId = `notif_dev_sup_${t.id}`;
+        if (!readNotificationsSet.has(adminNotifId)) {
+          readNotificationsSet.add(adminNotifId);
+          markedAny = true;
+        }
+        if (!readNotificationsSet.has(devNotifId)) {
+          readNotificationsSet.add(devNotifId);
+          markedAny = true;
+        }
+        lastKnownNotifIds.add(adminNotifId);
+        lastKnownNotifIds.add(devNotifId);
+      });
+      if (markedAny) {
+        saveUserReadNotifications(readNotificationsSet);
+        if (typeof renderNotificationsDropdown === 'function') {
+          renderNotificationsDropdown();
+        }
+      }
+    } catch (e) {}
+  }
 
   const container = document.getElementById('supportTicketsListContainer');
   if (!container) return;
@@ -14922,6 +14953,7 @@ function renderSupportView() {
         <!-- Header -->
         <div class="st-card-header">
           <div class="st-meta-left">
+            ${isPending ? '<span class="st-pending-pulse-dot" title="Solicitud pendiente de aceptación"></span>' : ''}
             <span class="st-code-pill">${ticket.code || (ticket.id ? String(ticket.id).replace('sup_', 'STF-SUP-').toUpperCase() : 'STF-SUP-1001')}</span>
             <span class="st-app-badge" style="background: ${app.color || '#4F46E5'}18; color: ${app.color || '#4F46E5'}; border: 1.5px solid ${app.color || '#4F46E5'}35;">
               <i data-lucide="layers" style="width: 13px; height: 13px;"></i>
