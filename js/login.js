@@ -1167,9 +1167,7 @@ function applyPreselectedUser() {
 // Expose functions globally
 if (typeof window !== 'undefined') {
   window.getActiveUsersCredentials = getActiveUsersCredentials;
-  window.selectDevPreset = selectDevPreset;
   window.handleLoginSubmit = handleLoginSubmit;
-  window.renderDevChips = renderDevChips;
   window.clearPreselectedProfile = clearPreselectedProfile;
   window.applyPreselectedUser = applyPreselectedUser;
   window.initSmartUserAutocomplete = initSmartUserAutocomplete;
