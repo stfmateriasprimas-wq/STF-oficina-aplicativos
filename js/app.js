@@ -12121,6 +12121,48 @@ function renderSettingsView() {
   if (!container) return;
 
   const cfg = getGovernanceConfig();
+  if (!currentEditingPhaseWeights || currentEditingPhaseWeights.length !== 6) {
+    currentEditingPhaseWeights = [...cfg.phaseWeights];
+  }
+
+  const baseStandardPhases = (typeof STF_DATA !== 'undefined' && STF_DATA.standardPhases)
+    ? STF_DATA.standardPhases
+    : ((typeof STF_REAL_DATA !== 'undefined' && STF_REAL_DATA.standardPhases)
+      ? STF_REAL_DATA.standardPhases
+      : (window.STF_DATA ? window.STF_DATA.standardPhases : []));
+
+  const isAdmin = isCurrentSessionAdmin();
+
+  // 1. Renderizar Lista de 6 Fases y Barra Visual Multicapa
+  container.innerHTML = baseStandardPhases.map((p, idx) => {
+    const weightVal = currentEditingPhaseWeights[idx] !== undefined ? currentEditingPhaseWeights[idx] : p.weight;
+    const dotColor = STF_PHASE_PALETTE[idx % STF_PHASE_PALETTE.length];
+    return `
+      <div class="phase-setting-item">
+        <div class="phase-setting-left">
+          <span class="phase-color-dot" style="background: ${dotColor}; box-shadow: 0 0 0 3px ${dotColor}22;"></span>
+          <div class="phase-setting-info">
+            <span class="phase-setting-name">${p.name}</span>
+            <span class="phase-setting-desc" title="${p.description}">${p.description}</span>
+          </div>
+        </div>
+        ${isAdmin ? `
+          <div class="phase-weight-stepper">
+            <button type="button" class="phase-step-btn" onclick="changeSettingsPhaseWeight(${idx}, -5, false)" title="Restar 5%">−</button>
+            <input type="number" class="phase-weight-input" min="0" max="100" value="${weightVal}" onchange="changeSettingsPhaseWeight(${idx}, this.value, true)">
+            <span style="font-size: 12px; font-weight: 800; color: #64748B; margin-right: 2px;">%</span>
+            <button type="button" class="phase-step-btn" onclick="changeSettingsPhaseWeight(${idx}, 5, false)" title="Sumar 5%">+</button>
+          </div>
+        ` : `
+          <span class="phase-setting-weight">${weightVal}% Ponderación</span>
+        `}
+      </div>
+    `;
+  }).join('');
+
+  updateSettingsSdlcBarAndSum();
+
+  // 2. Poblar Inputs de Benchmarks y Switches
   const elMonthly = document.getElementById('settingMonthlyGoal');
   const elWeekly = document.getElementById('settingWeeklyGoal');
   const elQuarterly = document.getElementById('settingQuarterlyGoal');
