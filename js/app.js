@@ -968,10 +968,29 @@ function checkAndAlertNewNotifications() {
 
 // Variable global y funciones de almacenamiento por usuario para tracking de notificaciones leídas
 function getUserReadNotificationsKey() {
-  const session = (typeof getLoggedSessionUser === 'function') ? getLoggedSessionUser() : null;
-  const devId = (typeof getLoggedDevId === 'function') ? getLoggedDevId() : (session ? session.id : 'default');
-  const userId = devId || (session ? (session.username || session.id) : 'user');
+  let userId = '';
+  try {
+    const session = (typeof getLoggedSessionUser === 'function') ? getLoggedSessionUser() : null;
+    const rawDevId = (typeof getLoggedDevId === 'function') ? getLoggedDevId() : (session ? session.id : '');
+    const canon = (typeof resolveCanonicalDevId === 'function' && rawDevId) ? resolveCanonicalDevId(rawDevId) : rawDevId;
+    userId = (canon || (session && (session.username || session.id)) || localStorage.getItem('STF_ACTIVE_DEV_ID') || localStorage.getItem('STF_LOGGED_USERNAME') || 'user').toString().trim().toLowerCase();
+  } catch (e) {
+    userId = 'user';
+  }
   return `STF_READ_NOTIFS_${userId}`;
+}
+
+function getStableSupportNotifKey(ticket) {
+  if (!ticket) return '';
+  return String(ticket.code || ticket.id || '').trim().toUpperCase();
+}
+
+function parseNotifTimestamp(val) {
+  if (!val) return 0;
+  if (typeof val === 'number' && !Number.isNaN(val)) return val;
+  const str = String(val).trim();
+  const parsed = new Date(str.includes(' ') && !str.includes('T') ? str.replace(' ', 'T') : str).getTime();
+  return Number.isNaN(parsed) ? 0 : parsed;
 }
 
 function loadUserReadNotifications() {
@@ -981,10 +1000,6 @@ function loadUserReadNotifications() {
     if (raw) {
       return new Set(JSON.parse(raw));
     }
-    const legacy = localStorage.getItem('STF_READ_NOTIFICATIONS');
-    if (legacy) {
-      return new Set(JSON.parse(legacy));
-    }
   } catch (e) {}
   return new Set();
 }
@@ -993,7 +1008,6 @@ function saveUserReadNotifications(set) {
   const key = getUserReadNotificationsKey();
   try {
     localStorage.setItem(key, JSON.stringify([...set]));
-    localStorage.setItem('STF_READ_NOTIFICATIONS', JSON.stringify([...set]));
   } catch (e) {}
 }
 
@@ -1213,8 +1227,10 @@ function getNotificationsData() {
     // 3. Solicitudes de Soporte Técnico de Planta (Pendientes de Revisión)
     const pendingTickets = (appState.supportTickets || []).filter(t => t.status === 'pendiente');
     pendingTickets.forEach(ticket => {
-      notifications.unshift({
-        id: `notif_sup_${ticket.id}`,
+      const stableKey = getStableSupportNotifKey(ticket);
+      const ticketTs = parseNotifTimestamp(ticket.createdAt);
+      notifications.push({
+        id: `notif_sup_${stableKey}`,
         type: 'support_ticket',
         icon: 'headphones',
         iconBg: '#EEF2FF',
@@ -1225,6 +1241,7 @@ function getNotificationsData() {
         title: `Solicitud de Soporte: ${ticket.title}`,
         sub: `Reporta ${ticket.requester?.name || 'Operario'} (${ticket.requester?.area || 'Planta'}) · Asignado a ${ticket.devName}`,
         time: formatShortDate(ticket.createdAt),
+        timestamp: ticketTs,
         action: () => {
           if (typeof switchView === 'function') switchView('support');
           if (typeof openSupportActionModal === 'function') openSupportActionModal(ticket.id, 'aceptada');
@@ -1395,8 +1412,10 @@ function getNotificationsData() {
       t.status === 'pendiente' && isTicketAssignedToDev(t, currentDevId)
     );
     myPendingTickets.forEach(ticket => {
-      notifications.unshift({
-        id: `notif_dev_sup_${ticket.id}`,
+      const stableKey = getStableSupportNotifKey(ticket);
+      const ticketTs = parseNotifTimestamp(ticket.createdAt);
+      notifications.push({
+        id: `notif_dev_sup_${stableKey}`,
         type: 'support_ticket_dev',
         icon: 'headphones',
         iconBg: '#FEF3C7',
@@ -1407,6 +1426,7 @@ function getNotificationsData() {
         title: `Soporte Requerido: ${ticket.title}`,
         sub: `Reporta ${ticket.requester?.name || 'Operario'} (${ticket.requester?.area || 'Planta'}) en ${ticket.appName}. ¡Requiere tu atención!`,
         time: formatShortDate(ticket.createdAt),
+        timestamp: ticketTs,
         action: () => {
           if (typeof switchView === 'function') switchView('support');
           if (typeof openSupportActionModal === 'function') openSupportActionModal(ticket.id, 'aceptada');
@@ -1414,6 +1434,13 @@ function getNotificationsData() {
       });
     });
   }
+
+  // Ordenar estrictamente por fecha/hora descendente (las notificaciones más recientes siempre arriba)
+  notifications.sort((a, b) => {
+    const tsA = typeof a.timestamp === 'number' && !Number.isNaN(a.timestamp) ? a.timestamp : parseNotifTimestamp(a.time);
+    const tsB = typeof b.timestamp === 'number' && !Number.isNaN(b.timestamp) ? b.timestamp : parseNotifTimestamp(b.time);
+    return tsB - tsA;
+  });
 
   return notifications;
 }
@@ -14832,19 +14859,21 @@ function renderSupportView() {
       readNotificationsSet = loadUserReadNotifications();
       let markedAny = false;
       scopedTickets.forEach(t => {
-        if (!t || !t.id) return;
-        const adminNotifId = `notif_sup_${t.id}`;
-        const devNotifId = `notif_dev_sup_${t.id}`;
-        if (!readNotificationsSet.has(adminNotifId)) {
-          readNotificationsSet.add(adminNotifId);
-          markedAny = true;
-        }
-        if (!readNotificationsSet.has(devNotifId)) {
-          readNotificationsSet.add(devNotifId);
-          markedAny = true;
-        }
-        lastKnownNotifIds.add(adminNotifId);
-        lastKnownNotifIds.add(devNotifId);
+        if (!t) return;
+        const stableKey = getStableSupportNotifKey(t);
+        const idsToMark = [
+          stableKey ? `notif_sup_${stableKey}` : '',
+          stableKey ? `notif_dev_sup_${stableKey}` : '',
+          t.id ? `notif_sup_${t.id}` : '',
+          t.id ? `notif_dev_sup_${t.id}` : ''
+        ].filter(Boolean);
+        idsToMark.forEach(nid => {
+          if (!readNotificationsSet.has(nid)) {
+            readNotificationsSet.add(nid);
+            markedAny = true;
+          }
+          lastKnownNotifIds.add(nid);
+        });
       });
       if (markedAny) {
         saveUserReadNotifications(readNotificationsSet);
