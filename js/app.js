@@ -988,8 +988,49 @@ function getStableSupportNotifKey(ticket) {
 function parseNotifTimestamp(val) {
   if (!val) return 0;
   if (typeof val === 'number' && !Number.isNaN(val)) return val;
+  if (val instanceof Date) return Number.isNaN(val.getTime()) ? 0 : val.getTime();
   const str = String(val).trim();
-  const parsed = new Date(str.includes(' ') && !str.includes('T') ? str.replace(' ', 'T') : str).getTime();
+  if (!str) return 0;
+
+  // 1. Formato ISO / YYYY-MM-DD (con o sin hora)
+  if (/^\d{4}-\d{2}-\d{2}/.test(str)) {
+    const normalized = str.includes(' ') && !str.includes('T') ? str.replace(' ', 'T') : str;
+    const t = new Date(normalized).getTime();
+    if (!Number.isNaN(t)) return t;
+  }
+
+  // 2. Formato Latino DD/MM/YYYY (con o sin hora y a.m./p.m.)
+  const latMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?)?/i);
+  if (latMatch) {
+    const d = parseInt(latMatch[1], 10);
+    const m = parseInt(latMatch[2], 10) - 1;
+    const y = parseInt(latMatch[3], 10);
+    let hh = latMatch[4] ? parseInt(latMatch[4], 10) : 0;
+    const mm = latMatch[5] ? parseInt(latMatch[5], 10) : 0;
+    const ss = latMatch[6] ? parseInt(latMatch[6], 10) : 0;
+    const ampm = (latMatch[7] || '').toLowerCase().replace(/[\s.]/g, '');
+    if (ampm === 'pm' && hh < 12) hh += 12;
+    if (ampm === 'am' && hh === 12) hh = 0;
+    return new Date(y, m, d, hh, mm, ss).getTime();
+  }
+
+  // 3. Formato Español: "1 de dic de 2026, 02:50 p. m." o "27 de nov"
+  const esMonths = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, set: 8, oct: 9, nov: 10, dic: 11 };
+  const esMatch = str.toLowerCase().match(/(\d{1,2})\s+de\s+([a-z]{3})[a-z]*(?:\s+de\s+(\d{4}))?(?:[,\s]+(\d{1,2}):(\d{2})\s*(a\.?\s*m\.?|p\.?\s*m\.?)?)?/i);
+  if (esMatch && esMonths[esMatch[2]] !== undefined) {
+    const d = parseInt(esMatch[1], 10);
+    const m = esMonths[esMatch[2]];
+    const y = esMatch[3] ? parseInt(esMatch[3], 10) : new Date().getFullYear();
+    let hh = esMatch[4] ? parseInt(esMatch[4], 10) : 0;
+    const mm = esMatch[5] ? parseInt(esMatch[5], 10) : 0;
+    const ampm = (esMatch[6] || '').toLowerCase().replace(/[\s.]/g, '');
+    if (ampm === 'pm' && hh < 12) hh += 12;
+    if (ampm === 'am' && hh === 12) hh = 0;
+    return new Date(y, m, d, hh, mm, 0).getTime();
+  }
+
+  // 4. Fallback nativo
+  const parsed = new Date(str).getTime();
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
@@ -9588,6 +9629,8 @@ function initApp() {
     renderNotificationsDropdown();
     notifEl.classList.add('show');
     if (backdrop) backdrop.classList.add('show');
+    const listScrollReset = document.getElementById('notificationsListContainer');
+    if (listScrollReset) listScrollReset.scrollTop = 0;
 
     // Posicionamiento responsivo exacto (Horizontal en PC > 768px, Vertical intacto en Móvil <= 768px)
     if (window.innerWidth > 768 && btn) {
@@ -14846,9 +14889,9 @@ function renderSupportView() {
 
   // Ordenar estrictamente por fecha de registro (la solicitud más reciente siempre encabeza la lista)
   displayTickets.sort((a, b) => {
-    const timeA = a && a.createdAt ? new Date(a.createdAt).getTime() : 0;
-    const timeB = b && b.createdAt ? new Date(b.createdAt).getTime() : 0;
-    return (Number.isNaN(timeB) ? 0 : timeB) - (Number.isNaN(timeA) ? 0 : timeA);
+    const timeA = parseNotifTimestamp(a && a.createdAt);
+    const timeB = parseNotifTimestamp(b && b.createdAt);
+    return timeB - timeA;
   });
 
   // Si el usuario (Admin o Desarrollador) está visualizando el apartado de Soporte Técnico,
