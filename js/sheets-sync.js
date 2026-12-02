@@ -1238,10 +1238,13 @@
               stableObsId = `obs_cloud_${Math.abs(hash)}`;
             }
 
+            const parsedObsTs = (typeof window.parseNotifTimestamp === 'function' && dateStr)
+              ? (window.parseNotifTimestamp(dateStr) || Date.now())
+              : Date.now();
             const newObs = {
               id: stableObsId,
               date: dateStr || new Date().toISOString().slice(0, 16).replace('T', ' '),
-              timestamp: Date.now(),
+              timestamp: parsedObsTs,
               type: severity === 'critico' ? 'bloqueo' : (severity === 'alto' ? 'ajuste' : (obsText.includes('📅') ? 'reschedule' : 'avance')),
               severity: severity,
               author: devName || 'Desarrollador',
