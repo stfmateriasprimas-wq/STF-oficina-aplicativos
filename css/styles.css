@@ -20428,3 +20428,381 @@ body.dark-mode .callout-dev {
   user-select: none;
   -webkit-user-drag: none;
 }
+
+/* ============================================================================
+   BLOQUE DE VIDEO INSTRUCTIVO EMBEBIDO (GOOGLE DRIVE) — MANUAL DE USO (7 TABS)
+   Optimizado para PC/Web, Móvil (360-430px) y Modo Oscuro
+   ============================================================================ */
+.manual-video-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.manual-video-card.is-empty {
+  border-style: dashed;
+  border-color: #CBD5E1;
+  background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
+}
+
+.manual-video-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.manual-video-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.manual-video-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+}
+
+.manual-video-icon.is-empty {
+  background: #EEF2FF;
+  color: #4F46E5;
+  box-shadow: none;
+}
+
+.manual-video-icon svg,
+.manual-video-icon i {
+  width: 22px;
+  height: 22px;
+}
+
+.manual-video-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.mv-badge-drive,
+.mv-badge-dur {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.mv-badge-drive {
+  background: #EEF2FF;
+  color: #4338CA;
+}
+
+.mv-badge-dur {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.mv-badge-drive svg,
+.mv-badge-dur svg {
+  width: 12px;
+  height: 12px;
+}
+
+.manual-video-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.3;
+}
+
+.manual-video-sub {
+  margin: 3px 0 0 0;
+  font-size: 12.5px;
+  color: #64748B;
+  line-height: 1.4;
+}
+
+.manual-video-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mv-btn-add,
+.mv-btn-config,
+.mv-btn-external {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.mv-btn-add {
+  background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+.mv-btn-add:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+
+.mv-btn-config,
+.mv-btn-external {
+  background: #F8FAFC;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+}
+
+.mv-btn-config:hover,
+.mv-btn-external:hover {
+  background: #EEF2FF;
+  border-color: #A5B4FC;
+  color: #3730A3;
+}
+
+.mv-btn-add svg,
+.mv-btn-config svg,
+.mv-btn-external svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Reproductor 16:9 responsivo embebido */
+.manual-video-player-wrap {
+  margin-top: 14px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 480px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0F172A;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+
+.manual-video-player-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Editor Inline exclusivo de Admin */
+.manual-video-editor {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+
+.mve-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mve-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mve-field-wide {
+  grid-column: 1 / -1;
+}
+
+.mve-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.mve-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mve-input:focus {
+  border-color: #4F46E5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+.mve-hint {
+  font-size: 11.5px;
+  color: #64748B;
+  line-height: 1.4;
+}
+
+.mve-actions {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mve-btn-save,
+.mve-btn-delete,
+.mve-btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.mve-btn-save {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.mve-btn-save:hover {
+  background: #059669;
+}
+
+.mve-btn-delete {
+  background: #FEE2E2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+}
+
+.mve-btn-delete:hover {
+  background: #FCA5A5;
+}
+
+.mve-btn-cancel {
+  background: #E2E8F0;
+  color: #334155;
+}
+
+.mve-btn-save svg,
+.mve-btn-delete svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Responsive Móvil (360px - 768px) */
+@media (max-width: 768px) {
+  .manual-video-card {
+    padding: 13px 12px;
+    border-radius: 14px;
+  }
+  .manual-video-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .manual-video-header-actions {
+    width: 100%;
+  }
+  .mv-btn-add,
+  .mv-btn-config,
+  .mv-btn-external {
+    flex: 1;
+    justify-content: center;
+  }
+  .mve-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark Mode */
+body.dark-mode .manual-video-card {
+  background: #111827;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .manual-video-card.is-empty {
+  background: linear-gradient(135deg, #111827 0%, #162035 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+body.dark-mode .manual-video-title {
+  color: #F8FAFC;
+}
+
+body.dark-mode .manual-video-sub,
+body.dark-mode .mve-hint {
+  color: #94A3B8;
+}
+
+body.dark-mode .mv-badge-drive {
+  background: rgba(99, 102, 241, 0.22);
+  color: #C7D2FE;
+}
+
+body.dark-mode .mv-badge-dur {
+  background: rgba(255, 255, 255, 0.08);
+  color: #CBD5E1;
+}
+
+body.dark-mode .mv-btn-config,
+body.dark-mode .mv-btn-external {
+  background: #1E293B;
+  color: #E2E8F0;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.dark-mode .manual-video-editor {
+  background: #0F172A;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .mve-field label {
+  color: #CBD5E1;
+}
+
+body.dark-mode .mve-input {
+  background: #1E293B;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #F8FAFC;
+}
+
+body.dark-mode .mve-btn-cancel {
+  background: #1E293B;
+  color: #CBD5E1;
+}

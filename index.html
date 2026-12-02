@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <!-- Content Security Policy (CSP Defensiva) -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://drive.google.com https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';">
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://drive.google.com https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self' https://drive.google.com https://docs.google.com https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self';">
   <!-- Auth Guard: Si la aplicación se abre desde cero sin sesión autenticada, redirigir a login.html -->
   <script>
     (function () {
@@ -67,7 +67,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=79">
+  <link rel="stylesheet" href="css/styles.css?v=80">
 </head>
 
 <body>
@@ -4194,7 +4194,7 @@
   <!-- Application Logic Scripts (Core deferred; html2pdf & manual.js lazy-loaded on demand) -->
   <script src="js/data.js?v=48" defer></script>
   <script src="js/sheets-sync.js?v=54" defer></script>
-  <script src="js/app.js?v=75" defer></script>
+  <script src="js/app.js?v=76" defer></script>
 </body>
 
 </html>

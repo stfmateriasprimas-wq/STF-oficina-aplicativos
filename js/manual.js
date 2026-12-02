@@ -11,6 +11,283 @@
 let manualActiveTab = 'dashboard';
 let manualSimulatedRole = null; // null: usa rol real; 'admin' | 'desarrollador'
 let manualSimulatedDevUsername = null; // null: usa desarrollador logueado
+let manualVideoEditingTab = null; // tabKey actualmente en edición por el Admin
+
+const MANUAL_VIDEO_STORAGE_KEY = 'STF_MANUAL_DRIVE_VIDEOS_V1';
+
+// Únicamente los 7 apartados operativos habilitados para Video Instructivo (Google Drive)
+const MANUAL_VIDEO_SECTIONS = {
+  dashboard:  { title: '1. Inicio (Panel de Ingeniería / Estado de Desarrollo)', defaultSub: 'Recorrido guiado del dashboard, Curva S, métricas de sprints y notificaciones.' },
+  projects:   { title: '2. Aplicativos (Portafolio y Fases SDLC)', defaultSub: 'Cómo supervisar macro-etapas, auditar las 6 fases y promover sistemas a producción.' },
+  tasks:      { title: '3. Tareas (Entregables y Rúbrica de Calidad)', defaultSub: 'Gestión de carpetas por ingeniero, bitácoras de entrega y calificación técnica.' },
+  calendar:   { title: '4. Calendario (Entregas y Jornada Laboral STF)', defaultSub: 'Uso de vistas Mes/Semana/Día, festivos automáticos y reprogramación Drag & Drop.' },
+  developers: { title: '5. Equipo (Directorio y Perfiles)', defaultSub: 'Gestión de desarrolladores, sincronización con Sheets y actualización de foto.' },
+  analytics:  { title: '6. Métricas (Calidad QA y Balanceo de Carga)', defaultSub: 'Lectura de incidencias QA, cobertura digital de planta y capacidad por ingeniero.' },
+  support:    { title: '7. Soporte Técnico (Mesa de Ayuda y Telemetría)', defaultSub: 'Atención de solicitudes de planta, dictámenes en vivo y control de SLA.' }
+};
+
+function loadManualVideoStore() {
+  try {
+    const raw = localStorage.getItem(MANUAL_VIDEO_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveManualVideoStore(store) {
+  try {
+    localStorage.setItem(MANUAL_VIDEO_STORAGE_KEY, JSON.stringify(store || {}));
+  } catch (e) {}
+}
+
+/**
+ * Convierte cualquier enlace compartido de Google Drive (o YouTube como respaldo)
+ * en URL embebible directa para reproducir dentro del aplicativo sin salir.
+ */
+function parseManualVideoUrl(rawUrl) {
+  const clean = String(rawUrl || '').trim();
+  if (!clean) return null;
+
+  // 1. Google Drive: /file/d/FILE_ID/..., ?id=FILE_ID, /open?id=FILE_ID, /uc?id=FILE_ID
+  const driveFileMatch = clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]{10,})/);
+  const driveIdParam = clean.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]{10,})/);
+  const driveId = (driveFileMatch && driveFileMatch[1]) || (driveIdParam && driveIdParam[1]);
+  if (driveId) {
+    return {
+      provider: 'drive',
+      label: 'Google Drive Corporativo',
+      embedUrl: `https://drive.google.com/file/d/${driveId}/preview`,
+      openUrl: `https://drive.google.com/file/d/${driveId}/view`
+    };
+  }
+
+  // 2. Respaldo compatible con YouTube si el Admin pega un enlace de YouTube
+  const ytWatch = clean.match(/(?:youtube\.com\/watch\?[^#]*v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+  if (ytWatch && ytWatch[1]) {
+    return {
+      provider: 'youtube',
+      label: 'Video Instructivo',
+      embedUrl: `https://www.youtube-nocookie.com/embed/${ytWatch[1]}?rel=0`,
+      openUrl: `https://www.youtube.com/watch?v=${ytWatch[1]}`
+    };
+  }
+
+  return null;
+}
+
+function getManualVideoEntry(tabKey, isAdminView) {
+  const store = loadManualVideoStore();
+  const roleKey = isAdminView ? 'admin' : 'dev';
+  const sectionEntry = store[tabKey];
+  if (!sectionEntry) return null;
+  // Prioriza el video específico del perfil; si no existe, usa el general ('both' o 'admin')
+  return sectionEntry[roleKey] || sectionEntry.both || sectionEntry.admin || null;
+}
+
+function escapeManualAttr(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderManualVideoBlock(tabKey, isAdminView, isRealAdmin) {
+  const meta = MANUAL_VIDEO_SECTIONS[tabKey];
+  if (!meta) return '';
+
+  const entry = getManualVideoEntry(tabKey, isAdminView);
+  const parsed = entry && entry.url ? parseManualVideoUrl(entry.url) : null;
+  const isEditing = isRealAdmin && manualVideoEditingTab === tabKey;
+  const roleLabel = isAdminView ? 'Administrador' : 'Desarrollador';
+  const currentUrl = entry ? (entry.url || '') : '';
+  const currentTitle = entry && entry.title ? entry.title : `Video Instructivo · ${meta.title}`;
+  const currentDuration = entry && entry.duration ? entry.duration : '';
+
+  const editorHtml = isEditing ? `
+    <div class="manual-video-editor">
+      <div class="mve-grid">
+        <div class="mve-field mve-field-wide">
+          <label for="mveUrlInput_${tabKey}">Enlace de Google Drive del Video *</label>
+          <input type="url" id="mveUrlInput_${tabKey}" class="mve-input"
+            placeholder="https://drive.google.com/file/d/ID_DEL_VIDEO/view?usp=sharing"
+            value="${escapeManualAttr(currentUrl)}">
+          <span class="mve-hint">En Google Drive, comparte el video como <strong>"Cualquier persona con el enlace (Lector)"</strong> y pega aquí el link. Se reproducirá directamente dentro del sistema.</span>
+        </div>
+        <div class="mve-field">
+          <label for="mveTitleInput_${tabKey}">Título del Video (opcional)</label>
+          <input type="text" id="mveTitleInput_${tabKey}" class="mve-input"
+            placeholder="Ej: Guía paso a paso de ${escapeManualAttr(meta.title)}"
+            value="${escapeManualAttr(entry && entry.title ? entry.title : '')}">
+        </div>
+        <div class="mve-field">
+          <label for="mveDurationInput_${tabKey}">Duración (opcional)</label>
+          <input type="text" id="mveDurationInput_${tabKey}" class="mve-input"
+            placeholder="Ej: 3 min"
+            value="${escapeManualAttr(currentDuration)}">
+        </div>
+        <div class="mve-field">
+          <label for="mveScopeSelect_${tabKey}">Mostrar video en</label>
+          <select id="mveScopeSelect_${tabKey}" class="mve-input">
+            <option value="both">Ambos perfiles (Admin y Desarrollador)</option>
+            <option value="${isAdminView ? 'admin' : 'dev'}">Solo perfil ${roleLabel}</option>
+          </select>
+        </div>
+      </div>
+      <div class="mve-actions">
+        <button type="button" class="mve-btn-save" onclick="saveManualVideoEntry('${tabKey}', ${isAdminView})">
+          <i data-lucide="save"></i>
+          <span>Guardar Video</span>
+        </button>
+        ${parsed ? `
+          <button type="button" class="mve-btn-delete" onclick="clearManualVideoEntry('${tabKey}', ${isAdminView})">
+            <i data-lucide="trash-2"></i>
+            <span>Quitar Video</span>
+          </button>
+        ` : ''}
+        <button type="button" class="mve-btn-cancel" onclick="toggleManualVideoEditor(null)">
+          <span>Cancelar</span>
+        </button>
+      </div>
+    </div>
+  ` : '';
+
+  if (parsed) {
+    return `
+      <div class="manual-video-card has-video">
+        <div class="manual-video-header">
+          <div class="manual-video-title-wrap">
+            <div class="manual-video-icon">
+              <i data-lucide="play-circle"></i>
+            </div>
+            <div>
+              <div class="manual-video-badges">
+                <span class="mv-badge-drive"><i data-lucide="hard-drive"></i> ${parsed.label}</span>
+                ${currentDuration ? `<span class="mv-badge-dur"><i data-lucide="clock"></i> ${escapeManualAttr(currentDuration)}</span>` : ''}
+              </div>
+              <h4 class="manual-video-title">${escapeManualAttr(currentTitle)}</h4>
+            </div>
+          </div>
+          <div class="manual-video-header-actions">
+            <a href="${escapeManualAttr(parsed.openUrl)}" target="_blank" rel="noopener noreferrer" class="mv-btn-external" title="Abrir video en una pestaña nueva">
+              <i data-lucide="external-link"></i>
+              <span>Abrir en Drive</span>
+            </a>
+            ${isRealAdmin ? `
+              <button type="button" class="mv-btn-config" onclick="toggleManualVideoEditor('${tabKey}')" title="Cambiar o quitar el enlace de Google Drive">
+                <i data-lucide="settings-2"></i>
+                <span>Cambiar Video</span>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+        ${editorHtml}
+        <div class="manual-video-player-wrap">
+          <iframe
+            src="${escapeManualAttr(parsed.embedUrl)}"
+            title="${escapeManualAttr(currentTitle)}"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer">
+          </iframe>
+        </div>
+      </div>
+    `;
+  }
+
+  // Estado sin video aún vinculado (espacio limpio y listo para vincular en 1 clic por el Admin)
+  return `
+    <div class="manual-video-card is-empty">
+      <div class="manual-video-header">
+        <div class="manual-video-title-wrap">
+          <div class="manual-video-icon is-empty">
+            <i data-lucide="video"></i>
+          </div>
+          <div>
+            <div class="manual-video-badges">
+              <span class="mv-badge-drive"><i data-lucide="hard-drive"></i> Video Instructivo · Google Drive</span>
+            </div>
+            <h4 class="manual-video-title">Video Instructivo de ${escapeManualAttr(meta.title)}</h4>
+            <p class="manual-video-sub">${isRealAdmin
+              ? 'Espacio listo para reproducir el video interno desde Google Drive sin salir del aplicativo.'
+              : 'Video instructivo de este apartado próximamente disponible por la Dirección de Aplicativos.'}</p>
+          </div>
+        </div>
+        ${isRealAdmin ? `
+          <div class="manual-video-header-actions">
+            <button type="button" class="mv-btn-add" onclick="toggleManualVideoEditor('${tabKey}')">
+              <i data-lucide="plus-circle"></i>
+              <span>${isEditing ? 'Ocultar Editor' : 'Vincular Video Drive'}</span>
+            </button>
+          </div>
+        ` : ''}
+      </div>
+      ${editorHtml}
+    </div>
+  `;
+}
+
+function toggleManualVideoEditor(tabKey) {
+  manualVideoEditingTab = (manualVideoEditingTab === tabKey) ? null : tabKey;
+  renderManualNativeView();
+}
+
+function saveManualVideoEntry(tabKey, isAdminView) {
+  const urlInput = document.getElementById(`mveUrlInput_${tabKey}`);
+  const titleInput = document.getElementById(`mveTitleInput_${tabKey}`);
+  const durationInput = document.getElementById(`mveDurationInput_${tabKey}`);
+  const scopeSelect = document.getElementById(`mveScopeSelect_${tabKey}`);
+
+  const rawUrl = (urlInput ? urlInput.value : '').trim();
+  const parsed = parseManualVideoUrl(rawUrl);
+  if (!parsed) {
+    if (typeof showToast === 'function') {
+      showToast('⚠️ Pega un enlace válido de Google Drive (ej. https://drive.google.com/file/d/.../view).', 'warning');
+    }
+    if (urlInput) urlInput.focus();
+    return;
+  }
+
+  const scope = scopeSelect ? scopeSelect.value : 'both';
+  const entry = {
+    url: rawUrl,
+    title: (titleInput ? titleInput.value : '').trim(),
+    duration: (durationInput ? durationInput.value : '').trim(),
+    updatedAt: new Date().toISOString()
+  };
+
+  const store = loadManualVideoStore();
+  if (!store[tabKey]) store[tabKey] = {};
+  if (scope === 'both') {
+    store[tabKey].both = entry;
+    store[tabKey].admin = entry;
+    store[tabKey].dev = entry;
+  } else {
+    store[tabKey][scope] = entry;
+  }
+  saveManualVideoStore(store);
+
+  manualVideoEditingTab = null;
+  renderManualNativeView();
+  if (typeof showToast === 'function') {
+    showToast('✅ Video instructivo de Google Drive vinculado y listo para reproducir.', 'success');
+  }
+}
+
+function clearManualVideoEntry(tabKey, isAdminView) {
+  const store = loadManualVideoStore();
+  if (store[tabKey]) {
+    delete store[tabKey];
+    saveManualVideoStore(store);
+  }
+  manualVideoEditingTab = null;
+  renderManualNativeView();
+  if (typeof showToast === 'function') {
+    showToast('🗑️ Video instructivo removido de este apartado.', 'info');
+  }
+}
+
+window.toggleManualVideoEditor = toggleManualVideoEditor;
+window.saveManualVideoEntry = saveManualVideoEntry;
+window.clearManualVideoEntry = clearManualVideoEntry;
 
 /**
  * Función principal para renderizar la vista nativa del manual
@@ -201,11 +478,17 @@ function renderManualNativeView() {
       contentHtml = renderManualSectionDashboard(isAdminView, allSystems, myAssignedApps, devNameForFilter);
   }
 
+  // 4.5 Bloque de Video Instructivo (Google Drive) únicamente en los 7 apartados operativos
+  const videoBlockHtml = MANUAL_VIDEO_SECTIONS[manualActiveTab]
+    ? renderManualVideoBlock(manualActiveTab, isAdminView, isRealAdmin)
+    : '';
+
   // 5. Inyectar en el contenedor principal
   container.innerHTML = `
     ${topBarHtml}
     ${navTabsHtml}
     <div class="manual-content-body">
+      ${videoBlockHtml}
       ${contentHtml}
     </div>
   `;

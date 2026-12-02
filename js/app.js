@@ -10053,7 +10053,7 @@ function switchView(viewName) {
       if (manualBox && !manualBox.innerHTML.trim()) {
         manualBox.innerHTML = '<div style="padding:40px;text-align:center;color:#64748B;font-weight:600;">Cargando Manual de Operaciones...</div>';
       }
-      loadScriptOnce('js/manual.js?v=28').then(() => {
+      loadScriptOnce('js/manual.js?v=29').then(() => {
         if (typeof renderManualNativeView === 'function') renderManualNativeView();
       }).catch(() => {
         if (manualBox) manualBox.innerHTML = '<div style="padding:40px;text-align:center;color:#EF4444;">No se pudo cargar el módulo de Manual.</div>';
