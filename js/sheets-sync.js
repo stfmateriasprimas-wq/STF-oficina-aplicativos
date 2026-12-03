@@ -136,6 +136,60 @@
     },
 
     /**
+     * Normaliza cualquier fecha a 'YYYY-MM-DD' sin desfase UTC (-1 día en Colombia UTC-5)
+     */
+    normalizeDateYMD(val) {
+      if (!val) return '';
+      if (val instanceof Date) {
+        if (isNaN(val.getTime())) return '';
+        const y = val.getFullYear();
+        const m = String(val.getMonth() + 1).padStart(2, '0');
+        const d = String(val.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      const str = String(val).trim();
+      if (!str) return '';
+      if (str.includes('Mon Nov') || str.includes('Nov 09') || str.includes('Nov 9')) {
+        return '2026-11-09';
+      }
+      // ISO con hora no-medianoche y zona explícita (ej. 2026-12-04T02:15:00.000Z -> 2026-12-03 en Colombia)
+      if (/^\d{4}-\d{2}-\d{2}T(?!00:00:00)\d{2}:\d{2}/.test(str) && /(?:Z|[+-]\d{2}:?\d{2})$/i.test(str)) {
+        const dIso = new Date(str);
+        if (!isNaN(dIso.getTime())) {
+          const y = dIso.getFullYear();
+          const m = String(dIso.getMonth() + 1).padStart(2, '0');
+          const d = String(dIso.getDate()).padStart(2, '0');
+          return `${y}-${m}-${d}`;
+        }
+      }
+      // Fecha YYYY-MM-DD o YYYY/MM/DD (con o sin hora local o T00:00:00Z): extraer directo sin shift UTC
+      const mYMD = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:$|[T\s])/);
+      if (mYMD) {
+        const y = mYMD[1];
+        const m = String(parseInt(mYMD[2], 10)).padStart(2, '0');
+        const d = String(parseInt(mYMD[3], 10)).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      // Fecha latina DD/MM/YYYY o DD-MM-YYYY
+      const mDMY = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:$|[T\s])/);
+      if (mDMY) {
+        const d = String(parseInt(mDMY[1], 10)).padStart(2, '0');
+        const m = String(parseInt(mDMY[2], 10)).padStart(2, '0');
+        const y = mDMY[3];
+        return `${y}-${m}-${d}`;
+      }
+      // Fallback para cadenas tipo Date.toString()
+      const dObj = new Date(str);
+      if (!isNaN(dObj.getTime())) {
+        const y = dObj.getFullYear();
+        const m = String(dObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      return str.split('T')[0].split(' ')[0];
+    },
+
+    /**
      * Probar conexión con la URL de Google Apps Script
      */
     async testConnection(testUrl) {
@@ -220,20 +274,7 @@
         }
       } catch (e) { }
 
-      let cleanDeadline = data.deadline || '';
-      if (cleanDeadline) {
-        if (cleanDeadline.includes('Mon Nov') || cleanDeadline.includes('Nov 09') || cleanDeadline.includes('Nov 9')) {
-          cleanDeadline = '2026-11-09';
-        } else {
-          const dObj = new Date(cleanDeadline);
-          if (!isNaN(dObj.getTime())) {
-            const y = dObj.getFullYear();
-            const m = String(dObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dObj.getDate()).padStart(2, '0');
-            cleanDeadline = `${y}-${m}-${d}`;
-          }
-        }
-      }
+      const cleanDeadline = this.normalizeDateYMD(data.deadline);
 
       const payload = {
         action: 'log_task',
@@ -452,20 +493,7 @@
         const app = targetState.applications ? targetState.applications.find(a => a.id === item.appId) : null;
         const dev = targetState.developers ? targetState.developers.find(d => d.id === item.devId) : null;
 
-        let cleanDeadline = item.deadline || '';
-        if (cleanDeadline) {
-          if (cleanDeadline.includes('Mon Nov') || cleanDeadline.includes('Nov 09') || cleanDeadline.includes('Nov 9')) {
-            cleanDeadline = '2026-11-09';
-          } else {
-            const dObj = new Date(cleanDeadline);
-            if (!isNaN(dObj.getTime())) {
-              const y = dObj.getFullYear();
-              const m = String(dObj.getMonth() + 1).padStart(2, '0');
-              const d = String(dObj.getDate()).padStart(2, '0');
-              cleanDeadline = `${y}-${m}-${d}`;
-            }
-          }
-        }
+        const cleanDeadline = this.normalizeDateYMD(item.deadline);
 
         return {
           id: item.id,
@@ -993,23 +1021,20 @@
         const rawStatus = String(task.status || task.Estado || '').toLowerCase();
         const isEval = rawStatus.includes('audit') || rawStatus.includes('aprob') || rawStatus === 'evaluated';
 
-        // Fecha de referencia actual del sistema STF
+        // Fecha de referencia actual del sistema STF (siempre en hora local Colombia, sin shift UTC)
         const systemTodayStr = (typeof getSystemReferenceDate === 'function')
-          ? getSystemReferenceDate().toISOString().substring(0, 10)
-          : '2026-11-18';
+          ? this.normalizeDateYMD(getSystemReferenceDate())
+          : this.normalizeDateYMD(new Date());
 
         // 1. Obtener y normalizar Fecha y Hora de Creación / Registro Real
         let rawRegDate = task.createdDate || task.Fecha_Registro || task.created_at || '';
         let cleanCreatedDate = '';
         let cleanCreatedDay = '';
         if (rawRegDate) {
-          const dReg = new Date(rawRegDate);
-          if (!isNaN(dReg.getTime())) {
+          const normalizedRegDay = this.normalizeDateYMD(rawRegDate);
+          if (normalizedRegDay) {
             cleanCreatedDate = String(rawRegDate).trim();
-            const y = dReg.getFullYear();
-            const m = String(dReg.getMonth() + 1).padStart(2, '0');
-            const d = String(dReg.getDate()).padStart(2, '0');
-            cleanCreatedDay = `${y}-${m}-${d}`;
+            cleanCreatedDay = normalizedRegDay;
           }
         }
         if (!cleanCreatedDay) {
@@ -1018,22 +1043,13 @@
         }
 
         // 2. Fecha de inicio (startDate): La fecha real de creación, nunca 19 de octubre fijo
-        let cleanStartDate = task.startDate;
+        let cleanStartDate = this.normalizeDateYMD(task.startDate);
         if (!cleanStartDate || cleanStartDate === '2026-10-19') {
           cleanStartDate = cleanCreatedDay;
         }
 
-        // 3. Normalizar fecha de entrega a YYYY-MM-DD
-        let cleanDeadline = task.deadline || task.Fecha_Entrega;
-        if (cleanDeadline) {
-          const dObj = new Date(cleanDeadline);
-          if (!isNaN(dObj.getTime())) {
-            const y = dObj.getFullYear();
-            const m = String(dObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dObj.getDate()).padStart(2, '0');
-            cleanDeadline = `${y}-${m}-${d}`;
-          }
-        }
+        // 3. Normalizar fecha de entrega a YYYY-MM-DD (estrictamente sin desfase UTC)
+        let cleanDeadline = this.normalizeDateYMD(task.deadline || task.Fecha_Entrega);
 
         // 4. Hora oficial de la reunión de entrega
         let cleanDeliveryTime = task.deliveryTime || task.Hora_Entrega || '13:00';

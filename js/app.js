@@ -13526,7 +13526,7 @@ function getScopedCalendarIntegrations() {
   if (calDeliveryStatusFilter === 'risk') {
     list = list.filter(i => {
       if (i.status === 'evaluated') return false;
-      const diag = getSTFDeadlineDiagnosis(i.deadline);
+      const diag = getSTFDeadlineDiagnosis(i.deadline, getSystemReferenceDate(), i.deliveryTime, i.createdDate);
       return diag.isOverdue || diag.status === 'risk';
     });
   } else if (calDeliveryStatusFilter === 'done') {
@@ -13926,7 +13926,7 @@ function renderCalendarWeekGrid(container, currentDate, refDate) {
 function renderOripioEventCard(task, dayIso, timeSlotLabel) {
   const isAdmin = isCurrentSessionAdmin();
   const dev = getDeveloperById(task.devId) || { name: task.devName || 'Desarrollador', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100' };
-  const diag = getSTFDeadlineDiagnosis(task.deadline);
+  const diag = getSTFDeadlineDiagnosis(task.deadline, getSystemReferenceDate(), task.deliveryTime, task.createdDate);
   const dateRangeStr = formatTaskDateRange(task);
   const meetingTime12h = formatTime12h(task.deliveryTime || '13:00');
 
@@ -14075,7 +14075,7 @@ function renderCalendarMonthGrid(container, currentDate, refDate) {
 
         <div class="o-month-cell-tasks-wrap">
           ${cellTasks.map(t => {
-      const diag = getSTFDeadlineDiagnosis(t.deadline);
+      const diag = getSTFDeadlineDiagnosis(t.deadline, refDate, t.deliveryTime, t.createdDate);
       const dateRangeStr = formatTaskDateRange(t);
       let themeClass = 'card-theme-blue';
       if (t.status === 'evaluated') themeClass = 'card-theme-green';
@@ -14554,7 +14554,7 @@ function updateCalendarFooterStats(integrations, weekDays) {
   const done = integrations.filter(i => i.status === 'evaluated').length;
   const risk = integrations.filter(i => {
     if (i.status === 'evaluated') return false;
-    const diag = getSTFDeadlineDiagnosis(i.deadline);
+    const diag = getSTFDeadlineDiagnosis(i.deadline, getSystemReferenceDate(), i.deliveryTime, i.createdDate);
     return diag.isOverdue || diag.status === 'risk';
   }).length;
   const active = total - done;
